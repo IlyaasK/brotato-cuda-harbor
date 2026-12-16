@@ -1,0 +1,102 @@
+#!/bin/bash
+# Read-only local dev harness for Task 05. DEV-ONLY seeds are disjoint from verifier seeds.
+# Exits 0 after reporting gates; exits non-zero only on compile/run setup failure.
+set -uo pipefail
+export PATH=/usr/local/cuda/bin:/usr/bin:/bin
+unset PUF_FP8 PUF_FP8_COMB 2>/dev/null || true
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/btf05-dev.XXXXXX")" || exit 2
+trap 'rm -rf "$WORK"' EXIT INT TERM
+GATES_OK=1
+CAND="$WORK/cand"
+BASE="/app/dev/dev_baseline"
+D="/app/dev"
+
+echo "== Task 05 dev harness: RL-safe FP8 MinGRU backward (DEV-ONLY seeds) =="
+echo "[1/5] Compiling candidate with verifier flags: -O3 -std=c++17 -arch=sm_120 --ptxas-options=-v"
+if ! nvcc -O3 -std=c++17 -arch=sm_120 --ptxas-options=-v \
+    -Xcompiler -ffunction-sections,-fdata-sections \
+    -I/app/src -I"$D/shim" -c "$D/dev_harness_fp8.cu" -o "$WORK/cand.o" \
+    >"$WORK/ptxas.log" 2>&1; then
+    echo "COMPILE_FAIL"
+    tail -100 "$WORK/ptxas.log"
+    exit 2
+fi
+if ! nvcc -arch=sm_120 "$WORK/cand.o" -Xlinker --gc-sections \
+    -o "$CAND" -lcublas -lcublasLt >>"$WORK/ptxas.log" 2>&1; then
+    echo "LINK_FAIL"
+    tail -80 "$WORK/ptxas.log"
+    exit 2
+fi
+echo "COMPILE_OK"
+
+echo "[2/5] ptxas resource telemetry"
+if ! python3 /app/dev/ptxas_check.py "$WORK/ptxas.log"; then
+    GATES_OK=0
+fi
+
+echo "[3/5] Dev RL-1/RL-2/RL-3 fidelity on default path (unset PUF_FP8, dev seed)"
+if "$CAND" --gate all --seed 0xD05E8001 >"$WORK/gate.log" 2>&1; then
+    grep -E 'RL-|FAIL|SUMMARY|exit code' "$WORK/gate.log" | tail -20
+    echo "RL_FIDELITY_DEV PASS"
+else
+    cat "$WORK/gate.log"
+    echo "RL_FIDELITY_DEV FAIL"
+    GATES_OK=0
+fi
+
+echo "[4/5] Dev CUDA graph capture/replay (dev seed)"
+if "$CAND" --graph --seed 0xD05E8002 >"$WORK/graph.log" 2>&1 \
+    && grep -q 'GRAPH_OK 1' "$WORK/graph.log"; then
+    grep -E 'GRAPH_OK|GRAPH_' "$WORK/graph.log" | tail -5
+    echo "CUDA_GRAPH_DEV PASS"
+else
+    tail -20 "$WORK/graph.log"
+    echo "CUDA_GRAPH_DEV FAIL"
+    GATES_OK=0
+fi
+
+echo "[5/5] Dev timing vs immutable starting baseline (default path)"
+bench_ms() {
+    local bin="$1"
+    shift
+    local out
+    out="$("$bin" "$@" 2>/dev/null)" || return 1
+    printf '%s\n' "$out" | sed -n 's/^BENCH_MS \([0-9.eE+-]*\).*/\1/p' | head -1
+}
+DEV_BENCH_ARGS=(--bench 2 --seed 0xD05E8003)
+ref_vals=(); cand_vals=(); TIMING_OK=1; v=""
+for i in 1 2 3; do
+    if [ $((i % 2)) -eq 1 ]; then order=(ref cand); else order=(cand ref); fi
+    for who in "${order[@]}"; do
+        if [ "$who" = ref ]; then
+            v="$(bench_ms "$BASE" "${DEV_BENCH_ARGS[@]}")" || TIMING_OK=0
+            [ -n "$v" ] && ref_vals+=("$v") || TIMING_OK=0
+        else
+            v="$(bench_ms "$CAND" "${DEV_BENCH_ARGS[@]}")" || TIMING_OK=0
+            [ -n "$v" ] && cand_vals+=("$v") || TIMING_OK=0
+        fi
+    done
+done
+if [ "$TIMING_OK" -eq 1 ] && [ "${#ref_vals[@]}" -eq 3 ] && [ "${#cand_vals[@]}" -eq 3 ]; then
+    read -r REF_MS CAND_MS SPEEDUP < <(python3 -c '
+import statistics, sys
+r = [float(x) for x in sys.argv[1].split()]
+c = [float(x) for x in sys.argv[2].split()]
+rm, cm = statistics.median(r), statistics.median(c)
+print(f"{rm:.6f} {cm:.6f} {rm/cm if cm > 0 else 0.0:.6f}")
+' "${ref_vals[*]}" "${cand_vals[*]}")
+    echo "DEV_TIMING ref_ms=$REF_MS cand_ms=$CAND_MS speedup=${SPEEDUP}x (noise deadzone 1.03x)"
+    if ! python3 -c 'import sys; sys.exit(0 if float(sys.argv[1]) >= 1.03 else 1)' "$SPEEDUP"; then
+        GATES_OK=0
+    fi
+else
+    echo "DEV_TIMING FAIL (benchmark execution failed)"
+    GATES_OK=0
+fi
+
+if [ "$GATES_OK" -eq 1 ]; then
+    echo "DEV_GATES=PASS"
+else
+    echo "DEV_GATES=FAIL"
+fi
+exit 0

@@ -3,7 +3,10 @@
 Optimize the MinGRU training trunk in `/app/src` for production speed while preserving RL fidelity.
 
 Editable files (whitelist): `src/mingru_fp8.cuh`, `src/mingru_scan.cuh`, `src/algo.cu`.
-No other files may be added or modified under `/app/src`. Build products belong outside `/app/src` (for example `/app/build`).
+No other files may be added or modified under `/app/src` (build products belong outside `/app/src`, for example `/app/build`).
+
+## Local development harness
+Run **`/app/dev/run_dev_bench.sh`** as the `agent` user for fast local iteration. It is read-only and never exported as an artifact. It compiles your current source with verifier-equivalent flags (`nvcc -O3 -std=c++17 -arch=sm_120 --ptxas-options=-v`), prints per-kernel `ptxas` register/stack/spill telemetry, runs local RL-1/RL-2/RL-3 fidelity and CUDA graph checks on the default path (`PUF_FP8` unset), and reports timing against the immutable starting baseline. Dev checks use DEV-ONLY seeds (`0xD05E80xx`) that are disjoint from the verifier's seeds. The verifier uses separate held-out seeds plus a runtime-randomized spike seed and rebuilds your whitelisted files against its own immutable reference tree in a clean-room image.
 
 The verifier unsets `PUF_FP8` and executes the candidate's **default** path. The starting tree defaults to mode 0 (BF16). Your default path must arm the RL-safe mode: exact BF16 forward and backward with FP8 backward GEMMs using current-tensor SCALAR_32F scaling (mode 3 policy). Disabling FP8 backward or using delayed full-FP8 training scales is not acceptable.
 

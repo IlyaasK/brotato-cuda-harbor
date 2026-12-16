@@ -5,6 +5,9 @@ Rewrite the Brotato Fast GPU environment in `/app/ocean/brotato_fast` from the c
 Editable files (whitelist): `ocean/brotato_fast/brotato_fast.cu` and `ocean/brotato_fast/brotato_fast_gpu.cuh`.
 No other files may be added or modified. The verifier receives only those two files and overlays them onto an immutable copy of the starting tree.
 
+## Local development harness
+Run **`/app/dev/run_dev_bench.sh`** as the `agent` user for fast local iteration. It is read-only and never exported as an artifact. It compiles your current source with verifier-equivalent flags (`nvcc -O3 -std=c++17 -arch=sm_120 --ptxas-options=-v`), prints per-kernel `ptxas` register/stack/spill telemetry, runs local correctness/gate checks (including self-determinism and CUDA graph replay), and reports timing against the immutable starting baseline. Dev checks use DEV-ONLY seeds (`0xD01E51xx`) that are disjoint from the verifier's seeds. The verifier uses separate held-out seeds plus a runtime-randomized seed and rebuilds your whitelisted files against its own immutable reference tree in a clean-room image.
+
 The harness includes `brotato_fast.cu` into its own translation unit and drives the public API:
 `puf_bind_stream`, `puf_bind_action_mask`, `puf_vec_create`, `puf_init`, `puf_reset`, `puf_step`, `puf_close`.
 Keep those symbols and the existing `BtFastState` POD layout (from immutable `brotato_fast_state.h`) and the module state `g_btf.d_cold` intact. Do not modify or depend on changes to `brotato_fast.h`, `brotato_fast_core.h`, `brotato_fast_state.h`, `pufferenv.h`, `../brotato/*.h`, or `config/brotato_fast.ini`.
