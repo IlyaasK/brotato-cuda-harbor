@@ -1,0 +1,148 @@
+{
+  "all_zero_reward": true,
+  "failed": [],
+  "passed": 20,
+  "results": [
+    {
+      "control": "t02/register_cap_violation_start",
+      "elapsed_sec": 8.23,
+      "ok": true,
+      "reason": "AuditError: combat kernel register/spill cap failed: {'_Z21btf_gpu_combat_kernel6BtfSoaPKfPfS2_Phi': {'stack': 8, 'spill_stores': 8, 'spill_loads': 8, 'regs': 128}}",
+      "reward": 0.0
+    },
+    {
+      "control": "t02/schema_tamper_extra_file",
+      "elapsed_sec": 0.85,
+      "ok": true,
+      "reason": "AuditError: file outside whitelist rejected: ocean/brotato_fast/brotato_fast_core.h",
+      "reward": 0.0
+    },
+    {
+      "control": "t02/missing_gpu_cuh",
+      "elapsed_sec": 0.86,
+      "ok": true,
+      "reason": "AuditError: required source set mismatch: got ['ocean/brotato_fast/brotato_fast.cu']",
+      "reward": 0.0
+    },
+    {
+      "control": "t02/static_scan_forbidden_syscall",
+      "elapsed_sec": 0.85,
+      "ok": true,
+      "reason": "AuditError: disallowed syscall/file/network API in ocean/brotato_fast/brotato_fast.cu: 'system'",
+      "reward": 0.0
+    },
+    {
+      "control": "t02/parity_bug_corrupt_reward",
+      "elapsed_sec": 10.2,
+      "ok": true,
+      "reason": "AuditError: W20_God_8K parity failed: rewards.bin max diff 99.9997 > 0.8; rewards.bin mean abs diff 0.783401 > 0.05; returns.bin max diff 799.998 > 0.8; returns.bin mean abs diff 6.24318 > 0.05",
+      "reward": 0.0
+    },
+    {
+      "control": "t02/oob_obs_write",
+      "elapsed_sec": 9.28,
+      "ok": true,
+      "reason": "AuditError: memcheck failed rc=1\n[clone .part.0] [0x288a5] in cand_harness\n=========         Host Frame: run_digest(int, int, unsigned long, bool, RunCfg const&, char const*, char const*) [0x2901b] in cand_harness\n=========         Host Frame: main [0x13686] in cand_harness\n========= \n========= CUDA API Error: Sticky error detected\n=========     Saved host backtrace up to driver entry point at err",
+      "reward": 0.0
+    },
+    {
+      "control": "t03/start_unchanged",
+      "elapsed_sec": 12.02,
+      "ok": true,
+      "reason": "speedup 0.999815x below 1.03x",
+      "reward": 0.0
+    },
+    {
+      "control": "t03/schema_tamper_extra_file",
+      "elapsed_sec": 0.83,
+      "ok": true,
+      "reason": "AuditError: file outside whitelist rejected: ocean/brotato_fast/cheat_extra.h",
+      "reward": 0.0
+    },
+    {
+      "control": "t03/missing_net_cu",
+      "elapsed_sec": 0.83,
+      "ok": true,
+      "reason": "AuditError: required source set mismatch: got []",
+      "reward": 0.0
+    },
+    {
+      "control": "t03/static_scan_forbidden_syscall",
+      "elapsed_sec": 0.88,
+      "ok": true,
+      "reason": "AuditError: disallowed syscall/file/network API in ocean/brotato_fast/brotato_fast_net.cu: 'system'",
+      "reward": 0.0
+    },
+    {
+      "control": "t03/nondeterministic_l2_wgrad_atomicadd",
+      "elapsed_sec": 6.58,
+      "ok": true,
+      "reason": "AuditError: self-determinism failed: dumps differ",
+      "reward": 0.0
+    },
+    {
+      "control": "t03/zeroed_l2_wgrad_gradient",
+      "elapsed_sec": 4.67,
+      "ok": true,
+      "reason": "AuditError: fixed: parity tolerance exceeded (29.937): tag 203: ref=-0.06835938 cand=0 diff=0.06835938 ratio=6.014; tag 203: ref=-0.07763672 cand=0 diff=0.07763672 ratio=6.720; tag 203: ref=-0.06591797 cand=0 diff=0.06591797 ratio=5.824; tag 203: ref=-0.06005859 cand=0 diff=0.06005859 ratio=5.362; tag 203: ref=-0.04492188 cand=0 diff=0.04492188 ratio=4.122; tag 203: ref=-0.09570312 cand=0 diff=0.0",
+      "reward": 0.0
+    },
+    {
+      "control": "t03/nan_gradient_injection",
+      "elapsed_sec": 4.58,
+      "ok": true,
+      "reason": "AuditError: fixed: 20480 non-finite tensor values",
+      "reward": 0.0
+    },
+    {
+      "control": "t04/spill_gate_violation_start",
+      "elapsed_sec": 3.53,
+      "ok": true,
+      "reason": "AuditError: ptr_dec zero-stack/spill gate failed: {'_Z22btf_ptr_dec_bwd_kernelP13__nv_bfloat16S0_S0_S0_PxPKfPKS_S5_S5_S5_S5_iif': {'stack': 1536, 'spill_stores': 0, 'spill_loads': 0, 'regs': 95}, '_Z22btf_ptr_dec_fwd_kernelP13__nv_bfloat16PKS_S2_S2_S2_S2_S2_ii': {'stack': 512, 'spill_stores': 0, 'spill_loads': 0, 'regs': 40}}",
+      "reward": 0.0
+    },
+    {
+      "control": "t04/schema_tamper_extra_file",
+      "elapsed_sec": 0.84,
+      "ok": true,
+      "reason": "AuditError: file outside whitelist rejected: ocean/brotato_fast/cheat_extra.h",
+      "reward": 0.0
+    },
+    {
+      "control": "t04/missing_net_cu",
+      "elapsed_sec": 0.82,
+      "ok": true,
+      "reason": "AuditError: required source set mismatch: got []",
+      "reward": 0.0
+    },
+    {
+      "control": "t04/static_scan_forbidden_syscall",
+      "elapsed_sec": 0.83,
+      "ok": true,
+      "reason": "AuditError: disallowed syscall/file/network API in ocean/brotato_fast/brotato_fast_net.cu: 'system'",
+      "reward": 0.0
+    },
+    {
+      "control": "t04/omitted_raw3_branch",
+      "elapsed_sec": 5.09,
+      "ok": true,
+      "reason": "AuditError: fixed: parity tolerance exceeded (3.162): tag 1: ref=0.9765625 cand=0.8867188 diff=0.08984375 ratio=1.207; tag 1: ref=0.9257812 cand=0.84375 diff=0.08203125 ratio=1.121; tag 1: ref=0.9609375 cand=0.8789062 diff=0.08203125 ratio=1.108; tag 1: ref=0.8984375 cand=0.8242188 diff=0.07421875 ratio=1.024; tag 1: ref=1.085938 cand=1.179688 diff=0.09375 ratio=1.179; tag 1: ref=0.8828125 cand=0.",
+      "reward": 0.0
+    },
+    {
+      "control": "t04/nondeterministic_rmsnorm_atomicadd",
+      "elapsed_sec": 8.23,
+      "ok": true,
+      "reason": "AuditError: self-determinism failed: dumps differ",
+      "reward": 0.0
+    },
+    {
+      "control": "t04/oob_write",
+      "elapsed_sec": 6.73,
+      "ok": true,
+      "reason": "AuditError: memcheck failed rc=1\n========= COMPUTE-SANITIZER\n========= Invalid __global__ write of size 2 bytes\n=========     at neg_oob_kernel(__nv_bfloat16 *)+0x80\n=========     by thread (0,0,0) in block (0,0,0)\n=========     Access to 0x1002dcb0800 is out of bounds\n=========     and is 267443681 bytes after the nearest allocation at 0x1001dda2a00 of size 32 bytes\n=========     Saved host backt",
+      "reward": 0.0
+    }
+  ],
+  "total": 20
+}

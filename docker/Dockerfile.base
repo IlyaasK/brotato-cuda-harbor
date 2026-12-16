@@ -1,0 +1,20 @@
+FROM nvidia/cuda:13.5.0-devel-ubuntu24.04
+ENV DEBIAN_FRONTEND=noninteractive \
+    CUDA_HOME=/usr/local/cuda \
+    PATH=/usr/local/cuda/bin:${PATH}
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential python3 python3-venv git procps binutils patch \
+        ca-certificates curl jq \
+    && rm -rf /var/lib/apt/lists/* \
+    && (id -u agent >/dev/null 2>&1 || useradd -m -s /bin/bash agent) \
+    && mkdir -p /app /opt/brotato-ref /logs/verifier /tests /work \
+    && chown agent:agent /app \
+    && chmod 755 /app /logs/verifier /work \
+    && chmod 700 /opt/brotato-ref /tests \
+    && test -x "$(command -v nvcc)" \
+    && test -x "$(command -v cuobjdump)" \
+    && test -x "$(command -v compute-sanitizer)" \
+    && test -e /usr/local/cuda/lib64/libcublasLt.so \
+    && test -x "$(command -v python3)" && test -x "$(command -v git)" \
+    && test -x "$(command -v jq)" && test -x "$(command -v curl)"
+WORKDIR /app

@@ -1,0 +1,135 @@
+# NeMo-Gym / Harbor GRPO suite configuration for brotato-cuda-harbor.
+# Ready-to-run command example:
+#   harbor run --config nemo_gym/config.yaml --agent <agent> -y
+# All five tasks use Harbor 0.28 schema 1.4, separate clean-room verifiers,
+# native Docker CDI GPU 0, and uncapped continuous log2 reward.txt.
+schema_version: "1.4"
+name: brotato-cuda-harbor-grpo
+description: Five-task CUDA kernel-optimization suite (Brotato Fast env/net + RL-safe FP8 MinGRU backward)
+
+runtime:
+  backend: harbor
+  harbor_version: "0.28.0"
+  gpu_runtime: cdi
+  gpu_device: "nvidia.com/gpu=0"
+  docker_compose_cdi: shared/docker-compose.cdi.yaml
+  environment_mode: separate
+  verifier_user: root
+  agent_user: agent
+  verifier_timeout_sec: 1800
+  agent_timeout_sec: 3600
+  gpus_per_task: 1
+  cpus_per_task: 4
+  memory_mb_per_task: 16384
+
+# Primary RL signal: read reward.txt directly, never clamp, never binary-collapse.
+reward_contract:
+  primary_metric:
+    source: "reward.txt"
+    format: float
+    continuous: true
+    uncapped: true
+    transform: identity
+    noise_deadzone_speedup: 1.03
+    formula: "0.0 if any correctness/resource gate fails or speedup < 1.03 else round(log2(speedup) / log2(oracle_ref_speedup), 6)"
+  pass_metric:
+    source: "metrics.json#pass"
+    use_for_group_filtering: false
+    use_for_metrics_only: true
+  speedup_metric:
+    source: "metrics.json#speedup"
+  hardware_discipline_metrics:
+    source: "metrics.json"
+    keys:
+      - "metrics.json#combat_kernels"
+      - "metrics.json#ptr_dec_kernels"
+      - "metrics.json#ptxas"
+      - "metrics.json#memcheck_rc"
+      - "metrics.json#gates"
+  # Baselabs/nibbling-environments-inspired agent-efficiency and hardware-discipline hooks.
+  # These are auxiliary shaping/telemetry terms applied by the trainer; they never mutate
+  # the verifier's uncapped primary reward.txt.
+  efficiency_shaping:
+    baselabs_inspired: true
+    length_penalty_alpha: 0.05          # penalty per normalized turn over budget
+    turn_budget: 32                     # soft agent turn budget before length penalty
+    turn_source: "metrics.json#agent.turns"   # optional; absent -> 0
+    turn_penalty_formula: "length_penalty_alpha * max(0, turns - turn_budget) / turn_budget"
+    spill_penalty: 0.25                 # auxiliary penalty weight on nonzero spill/stack bytes
+    spill_source:
+      - "metrics.json#combat_kernels.*.spill_stores"
+      - "metrics.json#combat_kernels.*.spill_loads"
+      - "metrics.json#combat_kernels.*.stack"
+      - "metrics.json#ptr_dec_kernels.*.stack"
+      - "metrics.json#ptr_dec_kernels.*.spill_stores"
+      - "metrics.json#ptr_dec_kernels.*.spill_loads"
+    spill_penalty_formula: "-spill_penalty * min(1.0, total_spill_or_stack_bytes / 1024)"
+    diff_bloat_telemetry:
+      enabled: true
+      source: "metrics.json#candidate_sha256"
+      optional_diff_bytes_source: "metrics.json#diff_bloat_bytes"
+      warn_bytes: 262144
+      max_changed_files_expected: 3
+      emit_only: true                   # telemetry-only; never zeroes or clamps primary reward
+
+# GRPO rollout defaults (override model/agent per launcher).
+grpo:
+  group_size: 8
+  kl_beta: 0.0
+  advantage_normalization: rank
+  reward_source: "reward.txt"
+  pass_filter: false
+  reward_clip: null                     # explicitly no upper clamp
+  max_turns: 48
+  temperature: 0.7
+  top_p: 0.95
+  efficiency_shaping:
+    enabled: true
+    length_penalty_alpha: 0.05
+    turn_budget: 32
+    spill_penalty: 0.25
+    diff_bloat_telemetry: true
+    log_shaping_terms_to_metrics_json: true
+    apply_to_primary_reward: false
+
+tasks:
+  - id: "01-env-warp-per-env"
+    path: tasks/01-env-warp-per-env
+    docker_image: brotato-cuda-harbor/01-env:latest
+    verifier_image: brotato-cuda-harbor/01-verifier:latest
+    reward_unit: "uncapped log2(speedup_vs_start)/log2(oracle_ref=1.67)"
+    oracle_ref_speedup: 1.67
+    pass_threshold_speedup: 1.30
+    hardware_gates: ["schema_static_elf", "calibrated_parity", "self_determinism", "memcheck", "cuda_graph"]
+  - id: "02-env-combat-reg-split"
+    path: tasks/02-env-combat-reg-split
+    docker_image: brotato-cuda-harbor/02-env:latest
+    verifier_image: brotato-cuda-harbor/02-verifier:latest
+    reward_unit: "uncapped log2(geo_speedup_vs_start)/log2(oracle_ref=1.0921)"
+    oracle_ref_speedup: 1.0921
+    pass_threshold_speedup: 1.03
+    hardware_gates: ["schema_static_elf", "combat_reg_le64_stack0_spill0", "calibrated_parity", "self_determinism", "memcheck"]
+  - id: "03-net-deepsets-wgrad-fusion"
+    path: tasks/03-net-deepsets-wgrad-fusion
+    docker_image: brotato-cuda-harbor/03-env:latest
+    verifier_image: brotato-cuda-harbor/03-verifier:latest
+    reward_unit: "uncapped log2(speedup_vs_start)/log2(oracle_ref=3.8382)"
+    oracle_ref_speedup: 3.8382
+    pass_threshold_speedup: 1.03
+    hardware_gates: ["schema_static_elf", "fixed_random_parity", "self_determinism", "memcheck"]
+  - id: "04-net-raw3-branch-fusion"
+    path: tasks/04-net-raw3-branch-fusion
+    docker_image: brotato-cuda-harbor/04-env:latest
+    verifier_image: brotato-cuda-harbor/04-verifier:latest
+    reward_unit: "uncapped log2(speedup_vs_start)/log2(oracle_ref=1.7587)"
+    oracle_ref_speedup: 1.7587
+    pass_threshold_speedup: 1.03
+    hardware_gates: ["schema_static_elf", "ptr_dec_fwd_bwd_zero_stack_spill", "fixed_random_spike_parity", "self_determinism", "memcheck"]
+  - id: "05-mingru-rl-safe-fp8-bwd"
+    path: tasks/05-mingru-rl-safe-fp8-bwd
+    docker_image: brotato-cuda-harbor/05-env:latest
+    verifier_image: brotato-cuda-harbor/05-verifier:latest
+    reward_unit: "uncapped log2(speedup_vs_start)/log2(oracle_ref=1.382572)"
+    oracle_ref_speedup: 1.382572
+    pass_threshold_speedup: 1.03
+    hardware_gates: ["schema_static_elf", "RL1_RL2_RL3", "self_determinism", "memcheck", "cuda_graph"]

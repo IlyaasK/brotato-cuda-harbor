@@ -1,0 +1,39 @@
+schema_version = "1.4"
+
+[task]
+name = "brotato-cuda-harbor/04-net-raw3-branch-fusion"
+version = "1.0.0"
+description = "Fuse the Brotato Fast raw3 encoder path and pointer-decoder rmsnorm branches while eliminating ptr_dec stack/spill pressure and preserving BF16 parity."
+keywords = ["cuda", "kernel-optimization", "network", "spill", "brotato"]
+
+[metadata]
+category = "cuda-kernel-optimization"
+difficulty = "hard"
+reward_type = "continuous"
+verification_explanation = "Separate clean-room verifier overlays whitelisted brotato_fast_net.cu onto the immutable start tree, compiles as nobody, enforces schema/static/ELF audits, ptxas zero-stack/zero-spill gate on btf_ptr_dec_fwd_kernel and btf_ptr_dec_bwd_kernel, calibrated fixed/random/spike parity, strict SHA-256 self-determinism, memcheck=0, and 3-pair interleaved B=8192 H=256 forward+backward speedup."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+user = "root"
+
+[verifier.environment]
+docker_image = "brotato-cuda-harbor/04-verifier:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+docker_image = "brotato-cuda-harbor/04-env:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 1800.0
+
+[[artifacts]]
+source = "/app/ocean/brotato_fast/brotato_fast_net.cu"

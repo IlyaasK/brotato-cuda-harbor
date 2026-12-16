@@ -1,0 +1,24 @@
+FROM brotato-cuda-harbor-base:latest
+
+# Clean-room verifier image. Build context is the repository root.
+COPY shared/_exec_sandbox.py shared/reward_utils.py /opt/brotato-ref/lib/
+COPY tasks/05-mingru-rl-safe-fp8-bwd/oracle/src /opt/brotato-ref/ref_root/src
+COPY tasks/05-mingru-rl-safe-fp8-bwd/tests/harness_fp8_gate_and_bench.cu /opt/brotato-ref/harness_fp8_gate_and_bench.cu
+COPY tasks/05-mingru-rl-safe-fp8-bwd/tests/shim /opt/brotato-ref/shim
+COPY tasks/05-mingru-rl-safe-fp8-bwd/tests/test.sh tasks/05-mingru-rl-safe-fp8-bwd/tests/test_outputs.py tasks/05-mingru-rl-safe-fp8-bwd/tests/harness_fp8_gate_and_bench.cu /tests/
+RUN set -eux; \
+    sed -i 's/mode = e ? atoi(e) : 3;/mode = e ? atoi(e) : 0;/' /opt/brotato-ref/ref_root/src/mingru_fp8.cuh; \
+    chmod -R a-w /opt/brotato-ref; \
+    chmod -R go-rwx /opt/brotato-ref; \
+    chmod 700 /opt/brotato-ref; \
+    nvcc -O3 -std=c++17 -arch=sm_120 \
+        -Xcompiler -ffunction-sections,-fdata-sections \
+        -I/opt/brotato-ref/ref_root/src -I/opt/brotato-ref/shim \
+        /opt/brotato-ref/harness_fp8_gate_and_bench.cu \
+        -Xlinker --gc-sections \
+        -o /opt/brotato-ref/ref_harness -lcublas -lcublasLt; \
+    chmod 700 /opt/brotato-ref/ref_harness; \
+    chmod 700 /opt/brotato-ref/lib; \
+    chmod 700 /tests; chmod 700 /tests/test.sh; chmod 600 /tests/test_outputs.py /tests/harness_fp8_gate_and_bench.cu; \
+    rm -rf /app/*; chmod 755 /app
+WORKDIR /app

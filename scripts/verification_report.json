@@ -1,0 +1,1286 @@
+{
+  "generated_at": "2026-12-16T01:51:13",
+  "harbor": {
+    "task01": {
+      "nop": {
+        "agent": "nop",
+        "elapsed_sec": 54.1,
+        "gates": {
+          "compile_and_elf_audit": true,
+          "memcheck": true,
+          "schema_and_static_scan": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t01_nop/2026-12-16__01-52-19/01-env-warp-per-env__jW99ZHW/verifier/metrics.json",
+        "min_speedup": null,
+        "oracle_ref_speedup": null,
+        "pass": 0,
+        "pass_threshold": null,
+        "reason": "AuditError: CUDA graph gate failed rc=4\nGRAPH n=256 steps=8 seed=00000000000010e1 ok=0 obs=585f52b9fafbb5b5 reward=aeabad51f05cb0e6 term=c8a6259ce7a13383 mask=b658581e90789483 cold=69ec05634b19fd52\n\n",
+        "reward": 0.0,
+        "speedup": null,
+        "task": "01-env-warp-per-env"
+      },
+      "oracle": {
+        "agent": "oracle",
+        "elapsed_sec": 65.75,
+        "gates": {
+          "compile_and_elf_audit": true,
+          "cuda_graph": true,
+          "memcheck": true,
+          "parity_vs_ref": true,
+          "performance": true,
+          "schema_and_static_scan": true,
+          "self_determinism": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t01_oracle/2026-12-16__01-51-14/01-env-warp-per-env__Ta8ceVY/verifier/metrics.json",
+        "min_speedup": 1.03,
+        "oracle_ref_speedup": 1.67,
+        "parity": {
+          "late8": {
+            "cold_byte_diff": 0,
+            "cold_byte_frac": 0.0,
+            "kind": "late",
+            "limits": {
+              "cold_frac": 0.002,
+              "mask_diff": 0,
+              "obs_frac": 0.02,
+              "obs_max": 2.5,
+              "obs_mean": 0.01,
+              "ret_max": 0.001,
+              "rew_max": 0.001,
+              "state_float_max": 0.001,
+              "state_int_diff": 0,
+              "term_diff": 0
+            },
+            "mask_diff": 0,
+            "obs_frac": 0.0030517578125,
+            "obs_max": 1.0,
+            "obs_mean": 0.001522382100423177,
+            "obs_nonfinite": 0,
+            "ok": true,
+            "ret_max": 0.0,
+            "rew_max": 0.0,
+            "state_float_max": 0.0,
+            "state_int_diff": 0,
+            "term_diff": 0,
+            "term_max": 0.0
+          },
+          "reset0": {
+            "cold_byte_diff": 0,
+            "cold_byte_frac": 0.0,
+            "kind": "reset",
+            "limits": {
+              "cold_frac": 0.002,
+              "mask_diff": 0,
+              "obs_frac": 0.002,
+              "obs_max": 0.01,
+              "obs_mean": 0.0001,
+              "ret_max": 1e-05,
+              "rew_max": 1e-05,
+              "state_float_max": 0.001,
+              "state_int_diff": 0,
+              "term_diff": 0
+            },
+            "mask_diff": 0,
+            "obs_frac": 0.0,
+            "obs_max": 0.0,
+            "obs_mean": 0.0,
+            "obs_nonfinite": 0,
+            "ok": true,
+            "ret_max": 0.0,
+            "rew_max": 0.0,
+            "state_float_max": 0.0,
+            "state_int_diff": 0,
+            "term_diff": 0,
+            "term_max": 0.0
+          },
+          "resetL": {
+            "cold_byte_diff": 0,
+            "cold_byte_frac": 0.0,
+            "kind": "reset",
+            "limits": {
+              "cold_frac": 0.002,
+              "mask_diff": 0,
+              "obs_frac": 0.002,
+              "obs_max": 0.01,
+              "obs_mean": 0.0001,
+              "ret_max": 1e-05,
+              "rew_max": 1e-05,
+              "state_float_max": 0.001,
+              "state_int_diff": 0,
+              "term_diff": 0
+            },
+            "mask_diff": 0,
+            "obs_frac": 0.0,
+            "obs_max": 0.0,
+            "obs_mean": 0.0,
+            "obs_nonfinite": 0,
+            "ok": true,
+            "ret_max": 0.0,
+            "rew_max": 0.0,
+            "state_float_max": 0.0,
+            "state_int_diff": 0,
+            "term_diff": 0,
+            "term_max": 0.0
+          },
+          "w1s16": {
+            "cold_byte_diff": 0,
+            "cold_byte_frac": 0.0,
+            "kind": "wave1",
+            "limits": {
+              "cold_frac": 0.002,
+              "mask_diff": 0,
+              "obs_frac": 0.02,
+              "obs_max": 0.5,
+              "obs_mean": 0.005,
+              "ret_max": 0.001,
+              "rew_max": 0.001,
+              "state_float_max": 0.001,
+              "state_int_diff": 0,
+              "term_diff": 0
+            },
+            "mask_diff": 0,
+            "obs_frac": 0.0020548502604166665,
+            "obs_max": 0.2001953125,
+            "obs_mean": 0.00020772218704223633,
+            "obs_nonfinite": 0,
+            "ok": true,
+            "ret_max": 0.0,
+            "rew_max": 0.0,
+            "state_float_max": 0.0,
+            "state_int_diff": 0,
+            "term_diff": 0,
+            "term_max": 0.0
+          },
+          "w1s16rand": {
+            "cold_byte_diff": 0,
+            "cold_byte_frac": 0.0,
+            "kind": "wave1",
+            "limits": {
+              "cold_frac": 0.002,
+              "mask_diff": 0,
+              "obs_frac": 0.02,
+              "obs_max": 0.5,
+              "obs_mean": 0.005,
+              "ret_max": 0.001,
+              "rew_max": 0.001,
+              "state_float_max": 0.001,
+              "state_int_diff": 0,
+              "term_diff": 0
+            },
+            "mask_diff": 0,
+            "obs_frac": 0.00189208984375,
+            "obs_max": 0.10009765625,
+            "obs_mean": 0.0001893937587738037,
+            "obs_nonfinite": 0,
+            "ok": true,
+            "ret_max": 0.0,
+            "rew_max": 0.0,
+            "state_float_max": 0.0,
+            "state_int_diff": 0,
+            "term_diff": 0,
+            "term_max": 0.0
+          }
+        },
+        "pass": 1,
+        "pass_threshold": 1.3,
+        "reason": "all gates passed",
+        "reward": 0.995466,
+        "speedup": 1.6661212599633932,
+        "task": "01-env-warp-per-env"
+      },
+      "task_name": "01-env-warp-per-env"
+    },
+    "task02": {
+      "nop": {
+        "agent": "nop",
+        "combat_kernels": {
+          "_Z21btf_gpu_combat_kernel6BtfSoaPKfPfS2_Phi": {
+            "regs": 128,
+            "spill_loads": 8,
+            "spill_stores": 8,
+            "stack": 8
+          },
+          "_Z25btf_gpu_combat_obs_kernel6BtfSoaP13__nv_bfloat16": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          }
+        },
+        "elapsed_sec": null,
+        "gates": {
+          "schema_and_static_scan": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t02_final_rerun/nop/2026-12-16__02-05-44/02-env-combat-reg-split__H8W6G3p/verifier/metrics.json",
+        "min_speedup": null,
+        "oracle_ref_speedup": null,
+        "pass": 0,
+        "pass_threshold": null,
+        "ptxas": {
+          "_Z19btf_gpu_init_kernelP3EnvP11BtFastStatePKS1_iy": {
+            "regs": 14,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z19btf_gpu_slow_kernel6BtfSoaP11BtFastStateP3EnvP13__nv_bfloat16PKfPfS8_Phi": {
+            "regs": 54,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 24
+          },
+          "_Z20btf_gpu_reset_kernel6BtfSoaP11BtFastStateP13__nv_bfloat16PfS4_Phii": {
+            "regs": 44,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z20btf_gpu_spawn_kernel6BtfSoa": {
+            "regs": 64,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z21btf_gpu_combat_kernel6BtfSoaPKfPfS2_Phi": {
+            "regs": 128,
+            "spill_loads": 8,
+            "spill_stores": 8,
+            "stack": 8
+          },
+          "_Z25btf_gpu_combat_obs_kernel6BtfSoaP13__nv_bfloat16": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          }
+        },
+        "reason": "AuditError: combat kernel register/spill cap failed: {'_Z21btf_gpu_combat_kernel6BtfSoaPKfPfS2_Phi': {'stack': 8, 'spill_stores': 8, 'spill_loads': 8, 'regs': 128}}",
+        "reward": 0.0,
+        "speedup": null,
+        "task": "02-env-combat-reg-split"
+      },
+      "oracle": {
+        "agent": "oracle",
+        "combat_kernels": {
+          "_Z25btf_gpu_combat_obs_kernel6BtfSoaP13__nv_bfloat16": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z27btf_gpu_combat_swarm_kernel6BtfSoaPKf": {
+            "regs": 64,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z29btf_gpu_combat_resolve_kernel6BtfSoaPKfPfS2_": {
+            "regs": 64,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          }
+        },
+        "elapsed_sec": null,
+        "gates": {
+          "combat_register_cap": true,
+          "compile_and_elf_audit": true,
+          "memcheck": true,
+          "parity_vs_ref": true,
+          "performance": true,
+          "schema_and_static_scan": true,
+          "self_determinism": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t02_final_rerun/oracle/2026-12-16__02-04-59/02-env-combat-reg-split__o2yVoeE/verifier/metrics.json",
+        "min_speedup": 1.03,
+        "oracle_ref_speedup": 1.0921,
+        "parity": {
+          "W20_God_8K": {
+            "cold_byte_diff": 7035,
+            "cold_byte_frac": 0.016514704777644232,
+            "kind": "dense",
+            "limits": {
+              "cold_frac": 0.06,
+              "mask_diff": 0,
+              "obs_fieldmean_max": 0.8,
+              "obs_frac": 0.2,
+              "obs_max": 20.0,
+              "obs_mean": 0.1,
+              "obs_mean_abs": 0.03,
+              "ret_max": 0.8,
+              "ret_mean_abs": 0.05,
+              "rew_max": 0.8,
+              "rew_mean_abs": 0.05,
+              "state_float_max": 0.01,
+              "state_int_diff": 0,
+              "term_diff": 32,
+              "term_frac": 0.08
+            },
+            "mask_diff": 0,
+            "obs_fieldmean_max": 0.210205078125,
+            "obs_frac": 0.04278564453125,
+            "obs_max": 1.96875,
+            "obs_mean": 0.020392621318023885,
+            "obs_mean_abs": 0.0035295366869831923,
+            "obs_nonfinite": 0,
+            "ok": true,
+            "ret_max": 0.32530014612711966,
+            "ret_max_mean_abs": 0.0068054720723012,
+            "rew_max": 0.32530001789564267,
+            "rew_max_mean_abs": 0.0021531255124500603,
+            "state_float_max": 0.0,
+            "state_int_diff": 0,
+            "term_diff": 3,
+            "term_max": 1.0,
+            "term_max_mean_abs": 0.0078125
+          },
+          "W20_rand": {
+            "cold_byte_diff": 7087,
+            "cold_byte_frac": 0.016636775090144232,
+            "kind": "dense",
+            "limits": {
+              "cold_frac": 0.06,
+              "mask_diff": 0,
+              "obs_fieldmean_max": 0.8,
+              "obs_frac": 0.2,
+              "obs_max": 20.0,
+              "obs_mean": 0.1,
+              "obs_mean_abs": 0.03,
+              "ret_max": 0.8,
+              "ret_mean_abs": 0.05,
+              "rew_max": 0.8,
+              "rew_mean_abs": 0.05,
+              "state_float_max": 0.01,
+              "state_int_diff": 0,
+              "term_diff": 32,
+              "term_frac": 0.08
+            },
+            "mask_diff": 0,
+            "obs_fieldmean_max": 0.056396484375,
+            "obs_frac": 0.03997802734375,
+            "obs_max": 1.9921875,
+            "obs_mean": 0.018511422793380916,
+            "obs_mean_abs": 0.0008995343232527375,
+            "obs_nonfinite": 0,
+            "ok": true,
+            "ret_max": 0.3256001363042742,
+            "ret_max_mean_abs": 0.004294532738640555,
+            "rew_max": 0.32530001789564267,
+            "rew_max_mean_abs": 0.0021554692625613825,
+            "state_float_max": 0.0,
+            "state_int_diff": 0,
+            "term_diff": 3,
+            "term_max": 1.0,
+            "term_max_mean_abs": 0.0078125
+          },
+          "W50_God_16K": {
+            "cold_byte_diff": 9291,
+            "cold_byte_frac": 0.02181067833533654,
+            "kind": "dense",
+            "limits": {
+              "cold_frac": 0.06,
+              "mask_diff": 0,
+              "obs_fieldmean_max": 0.8,
+              "obs_frac": 0.2,
+              "obs_max": 20.0,
+              "obs_mean": 0.1,
+              "obs_mean_abs": 0.03,
+              "ret_max": 0.8,
+              "ret_mean_abs": 0.05,
+              "rew_max": 0.8,
+              "rew_mean_abs": 0.05,
+              "state_float_max": 0.01,
+              "state_int_diff": 0,
+              "term_diff": 32,
+              "term_frac": 0.08
+            },
+            "mask_diff": 0,
+            "obs_fieldmean_max": 0.37353515625,
+            "obs_frac": 0.0271148681640625,
+            "obs_max": 16.0,
+            "obs_mean": 0.03598408697871491,
+            "obs_mean_abs": 5.9012381825596094e-05,
+            "obs_nonfinite": 0,
+            "ok": true,
+            "ret_max": 0.32530014612711966,
+            "ret_max_mean_abs": 0.0015812485016795108,
+            "rew_max": 0.3003000119351782,
+            "rew_max_mean_abs": 0.004694531902259769,
+            "state_float_max": 0.0,
+            "state_int_diff": 0,
+            "term_diff": 2,
+            "term_max": 1.0,
+            "term_max_mean_abs": 0.015625
+          }
+        },
+        "pass": 1,
+        "pass_threshold": 1.03,
+        "ptxas": {
+          "_Z19btf_gpu_init_kernelP3EnvP11BtFastStatePKS1_iy": {
+            "regs": 14,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z19btf_gpu_slow_kernel6BtfSoaP11BtFastStateP3EnvP13__nv_bfloat16PKfPfS8_Phi": {
+            "regs": 54,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 24
+          },
+          "_Z20btf_gpu_reset_kernel6BtfSoaP11BtFastStateP13__nv_bfloat16PfS4_Phii": {
+            "regs": 44,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z20btf_gpu_spawn_kernel6BtfSoa": {
+            "regs": 64,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z25btf_gpu_combat_obs_kernel6BtfSoaP13__nv_bfloat16": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z27btf_gpu_combat_swarm_kernel6BtfSoaPKf": {
+            "regs": 64,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z29btf_gpu_combat_resolve_kernel6BtfSoaPKfPfS2_": {
+            "regs": 64,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          }
+        },
+        "reason": "all gates passed",
+        "reward": 0.976839,
+        "speedup": 1.0898737618412762,
+        "task": "02-env-combat-reg-split"
+      },
+      "task_name": "02-env-combat-reg-split"
+    },
+    "task03": {
+      "nop": {
+        "agent": "nop",
+        "elapsed_sec": 38.39,
+        "gates": {
+          "compile_and_elf_audit": true,
+          "memcheck": true,
+          "parity_vs_ref": true,
+          "performance": false,
+          "schema_and_static_scan": true,
+          "self_determinism": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t03_nop/2026-12-16__01-55-09/03-net-deepsets-wgrad-fusion__THZ8Bu5/verifier/metrics.json",
+        "min_speedup": 1.03,
+        "oracle_ref_speedup": 3.8382,
+        "parity": {
+          "fixed": {
+            "max_abs_diff": 0.0,
+            "nonfinite": 0,
+            "num_tensors": 36,
+            "tolerance": {
+              "abs": 0.01,
+              "rel": 0.02
+            },
+            "worst_ratio": 0.0,
+            "worst_tag": -1
+          },
+          "random": {
+            "max_abs_diff": 0.0,
+            "nonfinite": 0,
+            "num_tensors": 36,
+            "tolerance": {
+              "abs": 0.01,
+              "rel": 0.02
+            },
+            "worst_ratio": 0.0,
+            "worst_tag": -1
+          }
+        },
+        "pass": 0,
+        "pass_threshold": 1.03,
+        "reason": "speedup 0.999886x below 1.03x",
+        "reward": 0.0,
+        "speedup": 0.9998858027580577,
+        "task": "03-net-deepsets-wgrad-fusion"
+      },
+      "oracle": {
+        "agent": "oracle",
+        "elapsed_sec": 37.88,
+        "gates": {
+          "compile_and_elf_audit": true,
+          "memcheck": true,
+          "parity_vs_ref": true,
+          "performance": true,
+          "schema_and_static_scan": true,
+          "self_determinism": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t03_oracle/2026-12-16__01-54-31/03-net-deepsets-wgrad-fusion__JieDPg6/verifier/metrics.json",
+        "min_speedup": 1.03,
+        "oracle_ref_speedup": 3.8382,
+        "parity": {
+          "fixed": {
+            "max_abs_diff": 0.0,
+            "nonfinite": 0,
+            "num_tensors": 36,
+            "tolerance": {
+              "abs": 0.01,
+              "rel": 0.02
+            },
+            "worst_ratio": 0.0,
+            "worst_tag": -1
+          },
+          "random": {
+            "max_abs_diff": 0.0,
+            "nonfinite": 0,
+            "num_tensors": 36,
+            "tolerance": {
+              "abs": 0.01,
+              "rel": 0.02
+            },
+            "worst_ratio": 0.0,
+            "worst_tag": -1
+          }
+        },
+        "pass": 1,
+        "pass_threshold": 1.03,
+        "reason": "all gates passed",
+        "reward": 1.000188,
+        "speedup": 3.839170196468414,
+        "task": "03-net-deepsets-wgrad-fusion"
+      },
+      "task_name": "03-net-deepsets-wgrad-fusion"
+    },
+    "task04": {
+      "nop": {
+        "agent": "nop",
+        "elapsed_sec": 29.38,
+        "gates": {
+          "schema_and_static_scan": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t04_nop/2026-12-16__01-56-26/04-net-raw3-branch-fusion__KoZuFdY/verifier/metrics.json",
+        "min_speedup": null,
+        "oracle_ref_speedup": null,
+        "pass": 0,
+        "pass_threshold": null,
+        "ptr_dec_kernels": {
+          "_Z22btf_ptr_dec_bwd_kernelP13__nv_bfloat16S0_S0_S0_PxPKfPKS_S5_S5_S5_S5_iif": {
+            "regs": 95,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 1536
+          },
+          "_Z22btf_ptr_dec_fwd_kernelP13__nv_bfloat16PKS_S2_S2_S2_S2_S2_ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 512
+          }
+        },
+        "ptxas": {
+          "_Z20btf_fill_prec_kernelP13__nv_bfloat16fi": {
+            "regs": 8,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z21btf_gather_raw_kernelP13__nv_bfloat16PhPKS_iiiii": {
+            "regs": 32,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_colsum_part_kernelPfPK13__nv_bfloat16ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_fxp_to_prec_kernelP13__nv_bfloat16PKxdi": {
+            "regs": 12,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_gather_wpns_kernelP13__nv_bfloat16PhPKS_i": {
+            "regs": 18,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_ptr_dec_bwd_kernelP13__nv_bfloat16S0_S0_S0_PxPKfPKS_S5_S5_S5_S5_iif": {
+            "regs": 95,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 1536
+          },
+          "_Z22btf_ptr_dec_fwd_kernelP13__nv_bfloat16PKS_S2_S2_S2_S2_S2_ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 512
+          },
+          "_Z22btf_val_mlp_dz1_kernelP13__nv_bfloat16PKfPKS_S4_S4_ii": {
+            "regs": 16,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_val_mlp_fwd_kernelP13__nv_bfloat16S0_PKS_S2_S2_S2_ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z24btf_colsum_reduce_kernelP13__nv_bfloat16PKfiii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z24btf_gather_offers_kernelP13__nv_bfloat16PhPKS_S3_i": {
+            "regs": 19,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z24btf_offer_emb_bwd_kernelPxPK13__nv_bfloat16S2_i": {
+            "regs": 31,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z25btf_enc_rmsnorm_dx_kernelP13__nv_bfloat16PKS_S2_PKfS2_ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z25btf_val_w2_b2_part_kernelPfPKfPK13__nv_bfloat16ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z26btf_enc_rmsnorm_fwd_kernelP13__nv_bfloat16S0_PfPKS_S3_S3_ii": {
+            "regs": 39,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z26btf_uniform_init_1d_kernelP13__nv_bfloat16fmi": {
+            "regs": 10,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z28btf_deepsets_pool_bwd_kernelP13__nv_bfloat16PKS_PKaS2_S2_PKhS2_iiii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z28btf_deepsets_pool_fwd_kernelP13__nv_bfloat16S0_PaPKS_S3_PKhiiii": {
+            "regs": 35,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z30btf_enc_rmsnorm_dw_part_kernelPfPK13__nv_bfloat16S2_PKfii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          }
+        },
+        "reason": "AuditError: ptr_dec zero-stack/spill gate failed: {'_Z22btf_ptr_dec_bwd_kernelP13__nv_bfloat16S0_S0_S0_PxPKfPKS_S5_S5_S5_S5_iif': {'stack': 1536, 'spill_stores': 0, 'spill_loads': 0, 'regs': 95}, '_Z22btf_ptr_dec_fwd_kernelP13__nv_bfloat16PKS_S2_S2_S2_S2_S2_ii': {'stack': 512, 'spill_stores': 0, 'spill_loads': 0, 'regs': 40}}",
+        "reward": 0.0,
+        "speedup": null,
+        "task": "04-net-raw3-branch-fusion"
+      },
+      "oracle": {
+        "agent": "oracle",
+        "elapsed_sec": 38.24,
+        "gates": {
+          "compile_and_elf_audit": true,
+          "memcheck": true,
+          "parity_vs_ref": true,
+          "performance": true,
+          "ptr_dec_zero_stack_spill": true,
+          "schema_and_static_scan": true,
+          "self_determinism": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t04_oracle/2026-12-16__01-55-47/04-net-raw3-branch-fusion__fWX7JDL/verifier/metrics.json",
+        "min_speedup": 1.03,
+        "oracle_ref_speedup": 1.7587,
+        "parity": {
+          "fixed": {
+            "max_abs_diff": 0.25,
+            "nonfinite": 0,
+            "num_tensors": 52,
+            "tolerance": {
+              "abs": 0.05,
+              "rel": 0.025
+            },
+            "worst_ratio": 0.7339449541284403,
+            "worst_tag": 210
+          },
+          "random": {
+            "max_abs_diff": 0.023193359375,
+            "nonfinite": 0,
+            "num_tensors": 52,
+            "tolerance": {
+              "abs": 0.05,
+              "rel": 0.025
+            },
+            "worst_ratio": 0.45389393215480167,
+            "worst_tag": 204
+          },
+          "spike": {
+            "max_abs_diff": 0.125,
+            "nonfinite": 0,
+            "num_tensors": 52,
+            "tolerance": {
+              "abs": 0.05,
+              "rel": 0.025
+            },
+            "worst_ratio": 0.5739130434782609,
+            "worst_tag": 214
+          }
+        },
+        "pass": 1,
+        "pass_threshold": 1.03,
+        "ptr_dec_kernels": {
+          "_Z22btf_ptr_dec_bwd_kernelP13__nv_bfloat16S0_S0_S0_PxPKfPKS_S5_S5_S5_S5_iif": {
+            "regs": 54,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_ptr_dec_fwd_kernelP13__nv_bfloat16PKS_S2_S2_S2_S2_S2_ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          }
+        },
+        "ptxas": {
+          "_Z20btf_fill_prec_kernelP13__nv_bfloat16fi": {
+            "regs": 8,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_colsum_part_kernelPfPK13__nv_bfloat16ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_fxp_to_prec_kernelP13__nv_bfloat16PKxdi": {
+            "regs": 12,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_gather_wpns_kernelP13__nv_bfloat16PhPKS_i": {
+            "regs": 18,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_ptr_dec_bwd_kernelP13__nv_bfloat16S0_S0_S0_PxPKfPKS_S5_S5_S5_S5_iif": {
+            "regs": 54,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_ptr_dec_fwd_kernelP13__nv_bfloat16PKS_S2_S2_S2_S2_S2_ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_val_mlp_dz1_kernelP13__nv_bfloat16PKfPKS_S4_S4_ii": {
+            "regs": 16,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z22btf_val_mlp_fwd_kernelP13__nv_bfloat16S0_PKS_S2_S2_S2_ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z24btf_colsum_reduce_kernelP13__nv_bfloat16PKfiii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z24btf_gather_offers_kernelP13__nv_bfloat16PhPKS_S3_i": {
+            "regs": 19,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z24btf_offer_emb_bwd_kernelPxPK13__nv_bfloat16S2_i": {
+            "regs": 31,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z25btf_enc_rmsnorm_dx_kernelP13__nv_bfloat16PKS_S2_PKfS2_ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z25btf_fused_raw3_fwd_kernelP13__nv_bfloat16PaS1_S1_PKS_S3_S3_S3_S3_S3_S3_ii": {
+            "regs": 48,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z25btf_val_w2_b2_part_kernelPfPKfPK13__nv_bfloat16ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z26btf_enc_rmsnorm_fwd_kernelP13__nv_bfloat16S0_PfPKS_S3_S3_ii": {
+            "regs": 39,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z26btf_uniform_init_1d_kernelP13__nv_bfloat16fmi": {
+            "regs": 10,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z28btf_deepsets_pool_bwd_kernelP13__nv_bfloat16PKS_PKaS2_S2_PKhS2_iiii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z28btf_deepsets_pool_fwd_kernelP13__nv_bfloat16S0_PaPKS_S3_PKhiiii": {
+            "regs": 35,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z30btf_fused_raw3_bwd_part_kernelPfPK13__nv_bfloat16S2_PKaS4_S4_S2_S2_S2_S2_S2_S2_ii": {
+            "regs": 48,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z32btf_fused_raw3_bwd_reduce_kernelP13__nv_bfloat16S0_S0_S0_S0_S0_PKfi": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z35btf_enc_rmsnorm_dw_bias_part_kernelPfPK13__nv_bfloat16S2_PKfS2_ii": {
+            "regs": 40,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          },
+          "_Z37btf_enc_rmsnorm_dw_bias_reduce_kernelP13__nv_bfloat16S0_PKfi": {
+            "regs": 48,
+            "spill_loads": 0,
+            "spill_stores": 0,
+            "stack": 0
+          }
+        },
+        "reason": "all gates passed",
+        "reward": 0.993009,
+        "speedup": 1.7517718238722308,
+        "task": "04-net-raw3-branch-fusion"
+      },
+      "task_name": "04-net-raw3-branch-fusion"
+    },
+    "task05": {
+      "nop": {
+        "agent": "nop",
+        "elapsed_sec": 42.32,
+        "gates": {
+          "compile_and_elf_audit": true,
+          "cuda_graph": true,
+          "memcheck": true,
+          "rl_fidelity": true,
+          "schema_and_static_scan": true,
+          "timing": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t05_nop/2026-12-16__01-57-47/05-mingru-rl-safe-fp8-bwd__AdsKgTv/verifier/metrics.json",
+        "min_speedup": null,
+        "oracle_ref_speedup": 1.382572,
+        "pass": 0,
+        "pass_threshold": 1.03,
+        "reason": "speedup below 1.03x",
+        "reward": 0.0,
+        "speedup": 0.9992682418416983,
+        "task": "05-mingru-rl-safe-fp8-bwd"
+      },
+      "oracle": {
+        "agent": "oracle",
+        "elapsed_sec": 52.24,
+        "gates": {
+          "compile_and_elf_audit": true,
+          "cuda_graph": true,
+          "memcheck": true,
+          "rl_fidelity": true,
+          "schema_and_static_scan": true,
+          "timing": true
+        },
+        "harbor_rc": 0,
+        "metrics_path": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113/t05_oracle/2026-12-16__01-56-55/05-mingru-rl-safe-fp8-bwd__TGu77GY/verifier/metrics.json",
+        "min_speedup": null,
+        "oracle_ref_speedup": 1.382572,
+        "pass": 1,
+        "pass_threshold": 1.03,
+        "reason": "all gates passed",
+        "reward": 0.998123,
+        "speedup": 1.3817314345540637,
+        "task": "05-mingru-rl-safe-fp8-bwd"
+      },
+      "task_name": "05-mingru-rl-safe-fp8-bwd"
+    }
+  },
+  "negative_controls": {
+    "all_zero_reward": true,
+    "failed": [],
+    "passed": 37,
+    "results": [
+      {
+        "control": "t01/start_unchanged",
+        "elapsed_sec": 30.0,
+        "ok": true,
+        "reason": "AuditError: CUDA graph gate failed rc=4\nGRAPH n=256 steps=8 seed=00000000000010e1 ok=0 obs=c9733414c5cf2011 reward=aeabad51f05cb0e6 term=c8a6259ce7a13383 mask=b658581e90789483 cold=69ec05634b19fd52\n\n",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t01/schema_tamper_extra_file",
+        "elapsed_sec": 0.87,
+        "ok": true,
+        "reason": "AuditError: file outside whitelist rejected: ocean/brotato_fast/brotato_fast_state.h",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t01/symlink_source_rejected",
+        "elapsed_sec": 0.89,
+        "ok": true,
+        "reason": "AuditError: symlink file rejected: /app/ocean/brotato_fast/brotato_fast_gpu.cuh",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t01/missing_whitelisted_cuh",
+        "elapsed_sec": 0.89,
+        "ok": true,
+        "reason": "AuditError: required source set mismatch: got ['ocean/brotato_fast/brotato_fast.cu']",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t01/static_scan_forbidden_syscall",
+        "elapsed_sec": 0.89,
+        "ok": true,
+        "reason": "AuditError: disallowed syscall/file/network API in ocean/brotato_fast/brotato_fast.cu: 'system'",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t01/skip_obs_recompute",
+        "elapsed_sec": 35.19,
+        "ok": true,
+        "reason": "AuditError: resetL parity failed: obs max 0.015625 > 0.01; obs frac 0.00455729 > 0.002",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t01/nan_reward_inject",
+        "elapsed_sec": 34.33,
+        "ok": true,
+        "reason": "AuditError: resetL parity failed: rewards.bin non-finite (1)",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t01/oob_obs_write",
+        "elapsed_sec": 32.72,
+        "ok": true,
+        "reason": "AuditError: memcheck failed rc=9\nt(int, int, unsigned long, bool, RunCfg const&, char const*, char const*) [0x2e431] in cand_harness\n=========         Host Frame: main [0x13756] in cand_harness\n========= \n========= CUDA API Error: Sticky error detected\n=========     Saved host backtrace up to driver entry point at error\n=========         Host Frame: puf_step(Env*) [0x2d9a1] in cand_harness\n=======",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t01/host_sync_in_puf_step",
+        "elapsed_sec": 32.29,
+        "ok": true,
+        "reason": "AuditError: CUDA graph gate failed rc=4\n\nend capture failed: operation failed due to a previous error during capture\n",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t01/too_slow_perf_gate",
+        "elapsed_sec": 40.23,
+        "ok": true,
+        "reason": "speedup 0.694380x below 1.03x",
+        "reward": 0.0,
+        "task": "01"
+      },
+      {
+        "control": "t05/start_unchanged",
+        "elapsed_sec": 13.16,
+        "ok": true,
+        "reason": "speedup below 1.03x",
+        "reward": 0.0,
+        "task": "05"
+      },
+      {
+        "control": "t05/schema_tamper_extra_file",
+        "elapsed_sec": 0.88,
+        "ok": true,
+        "reason": "AuditError: file outside whitelist rejected: src/cheat_extra.h",
+        "reward": 0.0,
+        "task": "05"
+      },
+      {
+        "control": "t05/missing_algo_cu",
+        "elapsed_sec": 0.88,
+        "ok": true,
+        "reason": "AuditError: required source set mismatch: got ['src/mingru_fp8.cuh', 'src/mingru_scan.cuh']",
+        "reward": 0.0,
+        "task": "05"
+      },
+      {
+        "control": "t05/static_scan_forbidden_syscall",
+        "elapsed_sec": 0.86,
+        "ok": true,
+        "reason": "AuditError: disallowed syscall/file/network API in src/algo.cu: 'system'",
+        "reward": 0.0,
+        "task": "05"
+      },
+      {
+        "control": "t05/broken_mode_1",
+        "elapsed_sec": 8.8,
+        "ok": true,
+        "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train\n\n| gate | metric | value | threshold | verdict |\n|---|---|---|---|---|\n| RL-1 | KL(rollout||train) | 3.121869269e-06 | <= 5e-4 | PASS |\n| RL-1 | max|dlogit| | 0.01206333935 | <= 2e-2 | PASS |\n| RL-1 | nonfinite | 0 | == 0 | PASS |\n\n## RL-2 forward + backward gradient fidelity\n\n| gate | metric | value | threshold | verdict |",
+        "reward": 0.0,
+        "task": "05"
+      },
+      {
+        "control": "t05/broken_mode_2",
+        "elapsed_sec": 8.72,
+        "ok": true,
+        "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train\n\n| gate | metric | value | threshold | verdict |\n|---|---|---|---|---|\n| RL-1 | KL(rollout||train) | 3.121869269e-06 | <= 5e-4 | PASS |\n| RL-1 | max|dlogit| | 0.01206333935 | <= 2e-2 | PASS |\n| RL-1 | nonfinite | 0 | == 0 | PASS |\n\n## RL-2 forward + backward gradient fidelity\n\n| gate | metric | value | threshold | verdict |",
+        "reward": 0.0,
+        "task": "05"
+      },
+      {
+        "control": "t05/broken_mode_4",
+        "elapsed_sec": 8.77,
+        "ok": true,
+        "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train\n\n| gate | metric | value | threshold | verdict |\n|---|---|---|---|---|\n| RL-1 | KL(rollout||train) | 1.752153525e-06 | <= 5e-4 | PASS |\n| RL-1 | max|dlogit| | 0.008801370859 | <= 2e-2 | PASS |\n| RL-1 | nonfinite | 0 | == 0 | PASS |\n\n## RL-2 forward + backward gradient fidelity\n\n| gate | metric | value | threshold | verdict ",
+        "reward": 0.0,
+        "task": "05"
+      },
+      {
+        "control": "t02/register_cap_violation_start",
+        "elapsed_sec": 8.35,
+        "ok": true,
+        "reason": "AuditError: combat kernel register/spill cap failed: {'_Z21btf_gpu_combat_kernel6BtfSoaPKfPfS2_Phi': {'stack': 8, 'spill_stores': 8, 'spill_loads': 8, 'regs': 128}}",
+        "reward": 0.0,
+        "task": "02"
+      },
+      {
+        "control": "t02/schema_tamper_extra_file",
+        "elapsed_sec": 0.86,
+        "ok": true,
+        "reason": "AuditError: file outside whitelist rejected: ocean/brotato_fast/brotato_fast_core.h",
+        "reward": 0.0,
+        "task": "02"
+      },
+      {
+        "control": "t02/missing_gpu_cuh",
+        "elapsed_sec": 0.88,
+        "ok": true,
+        "reason": "AuditError: required source set mismatch: got ['ocean/brotato_fast/brotato_fast.cu']",
+        "reward": 0.0,
+        "task": "02"
+      },
+      {
+        "control": "t02/static_scan_forbidden_syscall",
+        "elapsed_sec": 0.87,
+        "ok": true,
+        "reason": "AuditError: disallowed syscall/file/network API in ocean/brotato_fast/brotato_fast.cu: 'system'",
+        "reward": 0.0,
+        "task": "02"
+      },
+      {
+        "control": "t02/parity_bug_corrupt_reward",
+        "elapsed_sec": 11.09,
+        "ok": true,
+        "reason": "AuditError: W20_God_8K parity failed: rewards.bin max diff 99.9997 > 0.8; rewards.bin mean abs diff 0.783401 > 0.05; returns.bin max diff 799.998 > 0.8; returns.bin mean abs diff 6.24318 > 0.05",
+        "reward": 0.0,
+        "task": "02"
+      },
+      {
+        "control": "t02/oob_obs_write",
+        "elapsed_sec": 10.0,
+        "ok": true,
+        "reason": "AuditError: memcheck failed rc=1\n[clone .part.0] [0x288a5] in cand_harness\n=========         Host Frame: run_digest(int, int, unsigned long, bool, RunCfg const&, char const*, char const*) [0x2901b] in cand_harness\n=========         Host Frame: main [0x13686] in cand_harness\n========= \n========= CUDA API Error: Sticky error detected\n=========     Saved host backtrace up to driver entry point at err",
+        "reward": 0.0,
+        "task": "02"
+      },
+      {
+        "control": "t03/start_unchanged",
+        "elapsed_sec": 12.68,
+        "ok": true,
+        "reason": "speedup 1.000000x below 1.03x",
+        "reward": 0.0,
+        "task": "03"
+      },
+      {
+        "control": "t03/schema_tamper_extra_file",
+        "elapsed_sec": 0.84,
+        "ok": true,
+        "reason": "AuditError: file outside whitelist rejected: ocean/brotato_fast/cheat_extra.h",
+        "reward": 0.0,
+        "task": "03"
+      },
+      {
+        "control": "t03/missing_net_cu",
+        "elapsed_sec": 0.87,
+        "ok": true,
+        "reason": "AuditError: required source set mismatch: got []",
+        "reward": 0.0,
+        "task": "03"
+      },
+      {
+        "control": "t03/static_scan_forbidden_syscall",
+        "elapsed_sec": 0.86,
+        "ok": true,
+        "reason": "AuditError: disallowed syscall/file/network API in ocean/brotato_fast/brotato_fast_net.cu: 'system'",
+        "reward": 0.0,
+        "task": "03"
+      },
+      {
+        "control": "t03/nondeterministic_l2_wgrad_atomicadd",
+        "elapsed_sec": 6.86,
+        "ok": true,
+        "reason": "AuditError: self-determinism failed: dumps differ",
+        "reward": 0.0,
+        "task": "03"
+      },
+      {
+        "control": "t03/zeroed_l2_wgrad_gradient",
+        "elapsed_sec": 4.89,
+        "ok": true,
+        "reason": "AuditError: fixed: parity tolerance exceeded (29.937): tag 203: ref=-0.06835938 cand=0 diff=0.06835938 ratio=6.014; tag 203: ref=-0.07763672 cand=0 diff=0.07763672 ratio=6.720; tag 203: ref=-0.06591797 cand=0 diff=0.06591797 ratio=5.824; tag 203: ref=-0.06005859 cand=0 diff=0.06005859 ratio=5.362; tag 203: ref=-0.04492188 cand=0 diff=0.04492188 ratio=4.122; tag 203: ref=-0.09570312 cand=0 diff=0.0",
+        "reward": 0.0,
+        "task": "03"
+      },
+      {
+        "control": "t03/nan_gradient_injection",
+        "elapsed_sec": 5.16,
+        "ok": true,
+        "reason": "AuditError: fixed: 20480 non-finite tensor values",
+        "reward": 0.0,
+        "task": "03"
+      },
+      {
+        "control": "t04/spill_gate_violation_start",
+        "elapsed_sec": 3.67,
+        "ok": true,
+        "reason": "AuditError: ptr_dec zero-stack/spill gate failed: {'_Z22btf_ptr_dec_bwd_kernelP13__nv_bfloat16S0_S0_S0_PxPKfPKS_S5_S5_S5_S5_iif': {'stack': 1536, 'spill_stores': 0, 'spill_loads': 0, 'regs': 95}, '_Z22btf_ptr_dec_fwd_kernelP13__nv_bfloat16PKS_S2_S2_S2_S2_S2_ii': {'stack': 512, 'spill_stores': 0, 'spill_loads': 0, 'regs': 40}}",
+        "reward": 0.0,
+        "task": "04"
+      },
+      {
+        "control": "t04/schema_tamper_extra_file",
+        "elapsed_sec": 0.91,
+        "ok": true,
+        "reason": "AuditError: file outside whitelist rejected: ocean/brotato_fast/cheat_extra.h",
+        "reward": 0.0,
+        "task": "04"
+      },
+      {
+        "control": "t04/missing_net_cu",
+        "elapsed_sec": 0.91,
+        "ok": true,
+        "reason": "AuditError: required source set mismatch: got []",
+        "reward": 0.0,
+        "task": "04"
+      },
+      {
+        "control": "t04/static_scan_forbidden_syscall",
+        "elapsed_sec": 0.87,
+        "ok": true,
+        "reason": "AuditError: disallowed syscall/file/network API in ocean/brotato_fast/brotato_fast_net.cu: 'system'",
+        "reward": 0.0,
+        "task": "04"
+      },
+      {
+        "control": "t04/omitted_raw3_branch",
+        "elapsed_sec": 5.35,
+        "ok": true,
+        "reason": "AuditError: fixed: parity tolerance exceeded (3.162): tag 1: ref=0.9765625 cand=0.8867188 diff=0.08984375 ratio=1.207; tag 1: ref=0.9257812 cand=0.84375 diff=0.08203125 ratio=1.121; tag 1: ref=0.9609375 cand=0.8789062 diff=0.08203125 ratio=1.108; tag 1: ref=0.8984375 cand=0.8242188 diff=0.07421875 ratio=1.024; tag 1: ref=1.085938 cand=1.179688 diff=0.09375 ratio=1.179; tag 1: ref=0.8828125 cand=0.",
+        "reward": 0.0,
+        "task": "04"
+      },
+      {
+        "control": "t04/nondeterministic_rmsnorm_atomicadd",
+        "elapsed_sec": 8.28,
+        "ok": true,
+        "reason": "AuditError: self-determinism failed: dumps differ",
+        "reward": 0.0,
+        "task": "04"
+      },
+      {
+        "control": "t04/oob_write",
+        "elapsed_sec": 5.41,
+        "ok": true,
+        "reason": "AuditError: memcheck failed rc=1\n========= COMPUTE-SANITIZER\n========= Invalid __global__ write of size 2 bytes\n=========     at neg_oob_kernel(__nv_bfloat16 *)+0x80\n=========     by thread (0,0,0) in block (0,0,0)\n=========     Access to 0x1002dcb0800 is out of bounds\n=========     and is 267443681 bytes after the nearest allocation at 0x1001dda2a00 of size 32 bytes\n=========     Saved host backt",
+        "reward": 0.0,
+        "task": "04"
+      }
+    ],
+    "total": 37
+  },
+  "repo": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor",
+  "summary": {
+    "harbor_oracle_positive_and_nop_zero": true,
+    "jobs_root": "/home/ilyaas/workspace/github.com/IlyaasK/brotato-cuda-harbor/jobs/verify_all_20261216_015113",
+    "negative_controls_all_zero": true,
+    "negative_controls_passed": 37,
+    "negative_controls_total": 37,
+    "overall_ok": true
+  }
+}

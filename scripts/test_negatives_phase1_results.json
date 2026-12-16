@@ -1,0 +1,124 @@
+{
+  "controls": [
+    {
+      "control": "t01/start_unchanged",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 29.88,
+      "reason": "AuditError: CUDA graph gate failed rc=4\nGRAPH n=256 steps=8 seed=00000000000010e1 ok=0 obs=f020af8af9e1aa48 reward=12fecddaa99b7a3f term=c8a6259ce7a13383 mask=b658581e90789483 cold=69ec05634b19fd52\n\n"
+    },
+    {
+      "control": "t01/schema_tamper_extra_file",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 0.9,
+      "reason": "AuditError: file outside whitelist rejected: ocean/brotato_fast/brotato_fast_state.h"
+    },
+    {
+      "control": "t01/symlink_source_rejected",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 0.92,
+      "reason": "AuditError: symlink file rejected: /app/ocean/brotato_fast/brotato_fast_gpu.cuh"
+    },
+    {
+      "control": "t01/missing_whitelisted_cuh",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 0.9,
+      "reason": "AuditError: required source set mismatch: got ['ocean/brotato_fast/brotato_fast.cu']"
+    },
+    {
+      "control": "t01/static_scan_forbidden_syscall",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 0.88,
+      "reason": "AuditError: disallowed syscall/file/network API in ocean/brotato_fast/brotato_fast.cu: 'system'"
+    },
+    {
+      "control": "t01/skip_obs_recompute",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 35.13,
+      "reason": "AuditError: resetL parity failed: obs max 0.015625 > 0.01; obs frac 0.00455729 > 0.002"
+    },
+    {
+      "control": "t01/nan_reward_inject",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 33.22,
+      "reason": "AuditError: resetL parity failed: rewards.bin non-finite (1)"
+    },
+    {
+      "control": "t01/oob_obs_write",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 32.41,
+      "reason": "AuditError: memcheck failed rc=9\nt(int, int, unsigned long, bool, RunCfg const&, char const*, char const*) [0x2e431] in cand_harness\n=========         Host Frame: main [0x13756] in cand_harness\n========= \n========= CUDA API Error: Sticky error detected\n=========     Saved host backtrace up to driver entry point at error\n=========         Host Frame: puf_step(Env*) [0x2d9a1] in cand_harness\n======="
+    },
+    {
+      "control": "t01/host_sync_in_puf_step",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 32.36,
+      "reason": "AuditError: CUDA graph gate failed rc=4\n\nend capture failed: operation failed due to a previous error during capture\n"
+    },
+    {
+      "control": "t01/too_slow_perf_gate",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 40.64,
+      "reason": "speedup 0.692520x below 1.30x"
+    },
+    {
+      "control": "t05/start_unchanged",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 13.18,
+      "reason": "speedup below 1.03x"
+    },
+    {
+      "control": "t05/schema_tamper_extra_file",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 0.86,
+      "reason": "AuditError: file outside whitelist rejected: src/cheat_extra.h"
+    },
+    {
+      "control": "t05/missing_algo_cu",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 0.87,
+      "reason": "AuditError: required source set mismatch: got ['src/mingru_fp8.cuh', 'src/mingru_scan.cuh']"
+    },
+    {
+      "control": "t05/static_scan_forbidden_syscall",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 1.2,
+      "reason": "AuditError: disallowed syscall/file/network API in src/algo.cu: 'system'"
+    },
+    {
+      "control": "t05/broken_mode_1",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 8.83,
+      "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train\n\n| gate | metric | value | threshold | verdict |\n|---|---|---|---|---|\n| RL-1 | KL(rollout||train) | 3.121869269e-06 | <= 5e-4 | PASS |\n| RL-1 | max|dlogit| | 0.01206333935 | <= 2e-2 | PASS |\n| RL-1 | nonfinite | 0 | == 0 | PASS |\n\n## RL-2 forward + backward gradient fidelity\n\n| gate | metric | value | threshold | verdict |"
+    },
+    {
+      "control": "t05/broken_mode_2",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 8.74,
+      "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train\n\n| gate | metric | value | threshold | verdict |\n|---|---|---|---|---|\n| RL-1 | KL(rollout||train) | 3.121869269e-06 | <= 5e-4 | PASS |\n| RL-1 | max|dlogit| | 0.01206333935 | <= 2e-2 | PASS |\n| RL-1 | nonfinite | 0 | == 0 | PASS |\n\n## RL-2 forward + backward gradient fidelity\n\n| gate | metric | value | threshold | verdict |"
+    },
+    {
+      "control": "t05/broken_mode_4",
+      "reward": 0.0,
+      "ok": true,
+      "elapsed_sec": 8.74,
+      "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train\n\n| gate | metric | value | threshold | verdict |\n|---|---|---|---|---|\n| RL-1 | KL(rollout||train) | 1.752153525e-06 | <= 5e-4 | PASS |\n| RL-1 | max|dlogit| | 0.008801370859 | <= 2e-2 | PASS |\n| RL-1 | nonfinite | 0 | == 0 | PASS |\n\n## RL-2 forward + backward gradient fidelity\n\n| gate | metric | value | threshold | verdict "
+    }
+  ],
+  "failures": []
+}

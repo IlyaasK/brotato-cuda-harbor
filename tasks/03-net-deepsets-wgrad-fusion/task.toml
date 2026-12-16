@@ -1,0 +1,39 @@
+schema_version = "1.4"
+
+[task]
+name = "brotato-cuda-harbor/03-net-deepsets-wgrad-fusion"
+version = "1.0.0"
+description = "Fuse the Brotato Fast DeepSets FP32 wgrad path and deterministic split reduction in the network kernels while preserving BF16 parity."
+keywords = ["cuda", "kernel-optimization", "network", "brotato"]
+
+[metadata]
+category = "cuda-kernel-optimization"
+difficulty = "hard"
+reward_type = "continuous"
+verification_explanation = "Separate clean-room verifier overlays the whitelisted brotato_fast_net.cu onto the immutable start tree, compiles as nobody against the public-API harness, enforces schema/static/ELF audits, tight fixed+random parity, strict SHA-256 self-determinism, memcheck=0, and 3-pair interleaved B=16384 H=256 forward+backward speedup."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+user = "root"
+
+[verifier.environment]
+docker_image = "brotato-cuda-harbor/03-verifier:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+docker_image = "brotato-cuda-harbor/03-env:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 1800.0
+
+[[artifacts]]
+source = "/app/ocean/brotato_fast/brotato_fast_net.cu"

@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+[task]
+name = "brotato-cuda-harbor/02-env-combat-reg-split"
+version = "1.0.0"
+description = "Split the Brotato Fast SoA combat kernel into a zero-spill <=64-register warp-per-env swarm/resolve pair while preserving multi-wave dense-combat behavior."
+keywords = ["cuda", "kernel-optimization", "register-pressure", "brotato"]
+
+[metadata]
+category = "cuda-kernel-optimization"
+difficulty = "hard"
+reward_type = "continuous"
+verification_explanation = "Separate clean-room verifier overlays whitelisted env kernel files onto the immutable v15 start tree, compiles as nobody, enforces schema/static/ELF audits, ptxas register<=64 and zero-spill/zero-stack telemetry on every btf_gpu_combat* kernel, calibrated multi-wave dense-combat parity, strict SHA-256 self-determinism, memcheck=0, graph replay equivalence, and 3-pair interleaved W20_God 8K + W50_God 16K geometric-mean speedup."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+user = "root"
+
+[verifier.environment]
+docker_image = "brotato-cuda-harbor/02-verifier:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+docker_image = "brotato-cuda-harbor/02-env:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 1800.0
+
+[[artifacts]]
+source = "/app/ocean/brotato_fast/brotato_fast.cu"
+
+[[artifacts]]
+source = "/app/ocean/brotato_fast/brotato_fast_gpu.cuh"

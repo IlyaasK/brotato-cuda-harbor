@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brotato RL — Demon Danger-5 Endless (WebAssembly)</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #121010;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    canvas.emscripten {
+      border: 0;
+      display: block;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      outline: none;
+      background: #121010;
+    }
+    #loader {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #161312;
+      color: #eee;
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+    #loader.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .bar-wrap {
+      width: min(320px, 75vw);
+      height: 8px;
+      border-radius: 99px;
+      background: #2b2625;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 12%;
+      background: linear-gradient(90deg, #e04858, #58d8a8);
+      transition: width 0.15s ease;
+    }
+    .sub {
+      color: #a8a29e;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div style="font-weight:600;font-size:15px;">Loading Brotato RL (100B Demon Policy · WebAssembly)</div>
+    <div class="bar-wrap"><div class="bar-fill" id="bar"></div></div>
+    <div class="sub" id="status">Downloading simulator &amp; sprites…</div>
+  </div>
+  <canvas class="emscripten" id="canvas" width="1280" height="720" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+  <script>
+    (function () {
+      function norm(e) {
+        if (e.detail === undefined) {
+          try { Object.defineProperty(e, 'detail', { value: 0, configurable: true }); } catch (_) {}
+        }
+      }
+      window.addEventListener('resize', norm, true);
+      window.addEventListener('scroll', norm, true);
+    })();
+    const canvasEl = document.getElementById('canvas');
+    const loaderEl = document.getElementById('loader');
+    const barEl = document.getElementById('bar');
+    const statusEl = document.getElementById('status');
+
+    window.addEventListener('keydown', function(e) {
+      if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space',' '].includes(e.key)) {
+        if (document.activeElement === canvasEl || window === window.top) {
+          e.preventDefault();
+        }
+      }
+    }, { passive: false });
+
+    canvasEl.addEventListener('pointerdown', function() {
+      canvasEl.focus();
+    });
+
+    var Module = {
+      canvas: canvasEl,
+      locateFile: function(path, prefix) {
+        return (prefix || '') + path + '?v=20261211heroes';
+      },
+      setStatus: function(text) {
+        if (!text) {
+          barEl.style.width = '100%';
+          loaderEl.classList.add('done');
+          return;
+        }
+        statusEl.textContent = text;
+        const m = text.match(/\((\d+(?:\.\d+)?)\/(\d+)\)/);
+        if (m) {
+          const pct = Math.min(100, Math.max(8, (parseFloat(m[1]) / parseFloat(m[2])) * 100));
+          barEl.style.width = pct.toFixed(1) + '%';
+        }
+      },
+      onRuntimeInitialized: function() {
+        loaderEl.classList.add('done');
+        window.btfReady = true;
+        syncMouseScale();
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({ type: 'btf_ready' }, '*');
+        }
+      }
+    };
+
+    function syncMouseScale() {
+      if (!window.btfReady || !Module._btf_web_set_mouse_xform) return;
+      /* Canvas CSS box is strictly 16:9 matching its 1280x720 backing store;
+       * Raylib's Emscripten GLFW backend already maps CSS coords -> 1280x720. */
+      Module._btf_web_set_mouse_xform(0.0, 0.0, 1.0, 1.0);
+    }
+    window.addEventListener('resize', syncMouseScale);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(syncMouseScale).observe(canvasEl);
+
+    function postStatusNow() {
+      if (!window.btfReady || !Module._btf_web_get_status) return;
+      const st = Module._btf_web_get_status();
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({
+          type: 'btf_status',
+          speed: st & 7,
+          autopilot: !!((st >> 3) & 1),
+          brain: !!((st >> 4) & 1),
+          camera: !!((st >> 5) & 1),
+          argmax: !!((st >> 6) & 1),
+          phase: (st >> 7) & 3,
+          wave: (st >> 9) & 0x7FFF,
+          coop: !!((st >> 24) & 1),
+          selecting: !!((st >> 25) & 1)
+        }, '*');
+      }
+    }
+
+    window.addEventListener('message', function(ev) {
+      const d = ev.data;
+      if (!d || typeof d !== 'object' || !window.btfReady) return;
+      if (d.cmd === 'speed' && Module._btf_web_set_speed) Module._btf_web_set_speed(d.val | 0);
+      else if (d.cmd === 'jump' && Module._btf_web_jump_wave) Module._btf_web_jump_wave(d.val | 0);
+      else if (d.cmd === 'autopilot' && Module._btf_web_set_autopilot) Module._btf_web_set_autopilot(d.val ? 1 : 0);
+      else if (d.cmd === 'coop' && Module._btf_web_set_coop) Module._btf_web_set_coop(d.val ? 1 : 0);
+      else if (d.cmd === 'heroes' && Module._btf_web_open_char_select) Module._btf_web_open_char_select();
+      else if (d.cmd === 'brain' && Module._btf_web_set_brain) Module._btf_web_set_brain(d.val ? 1 : 0);
+      else if (d.cmd === 'camera' && Module._btf_web_set_camera) Module._btf_web_set_camera(d.val ? 1 : 0);
+      else if (d.cmd === 'argmax' && Module._btf_web_set_argmax) Module._btf_web_set_argmax(d.val ? 1 : 0);
+      postStatusNow();
+      canvasEl.focus();
+    });
+
+    setInterval(postStatusNow, 80);
+  </script>
+  {{{ SCRIPT }}}
+</body>
+</html>

@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+[[artifacts]]
+source = "/app/src"
+exclude = ["build", "build/**", "*.o", "*.so", "*.bin", "*.a", "a.out"]
+
+[task]
+name = "brotato-cuda-harbor/05-mingru-rl-safe-fp8-bwd"
+version = "1.0.0"
+description = "Implement Rung-7b RL-safe FP8 MinGRU backward (default mode 3: exact BF16 forward + current-tensor SCALAR_32F FP8 backward) with production speedup."
+keywords = ["cuda", "fp8", "mingru", "kernel-optimization", "rl"]
+
+[metadata]
+category = "cuda-kernel-optimization"
+difficulty = "hard"
+reward_type = "continuous"
+verification_explanation = "Separate clean-room verifier overlays whitelisted src files onto immutable oracle-mode0 BF16 reference, compiles as nobody, enforces RL-1/RL-2/RL-3 plus randomized spike seed, memcheck=0, CUDA graph capture/replay, and 3-pair interleaved timing."
+
+[verifier]
+timeout_sec = 1200.0
+environment_mode = "separate"
+network_mode = "no-network"
+user = "root"
+
+[verifier.environment]
+docker_image = "brotato-cuda-harbor/05-verifier:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+network_mode = "no-network"
+build_timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+docker_image = "brotato-cuda-harbor/05-env:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 1800.0

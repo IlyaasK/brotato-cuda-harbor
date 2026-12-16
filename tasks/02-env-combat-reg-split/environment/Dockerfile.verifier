@@ -1,0 +1,22 @@
+FROM brotato-cuda-harbor-base:latest
+
+# Clean-room verifier image. Build context is the repository root.
+COPY shared/_exec_sandbox.py shared/reward_utils.py /opt/brotato-ref/lib/
+COPY tasks/02-env-combat-reg-split/start/ocean /opt/brotato-ref/start/ocean
+COPY tasks/02-env-combat-reg-split/start/config /opt/brotato-ref/start/config
+COPY tasks/02-env-combat-reg-split/tests/harness_reg.cu /opt/brotato-ref/harness_reg.cu
+COPY tasks/02-env-combat-reg-split/tests/test.sh tasks/02-env-combat-reg-split/tests/test_outputs.py /tests/
+RUN set -eux; \
+    chmod -R a-w /opt/brotato-ref; \
+    chmod -R go-rwx /opt/brotato-ref; \
+    chmod 700 /opt/brotato-ref; \
+    nvcc -O3 -std=c++17 -arch=sm_120 \
+        -I/opt/brotato-ref/start/ocean/brotato_fast \
+        -I/opt/brotato-ref/start/ocean/brotato \
+        /opt/brotato-ref/harness_reg.cu \
+        -o /opt/brotato-ref/ref_harness -lcuda; \
+    chmod 700 /opt/brotato-ref/ref_harness; \
+    chmod 700 /opt/brotato-ref/lib; \
+    chmod 700 /tests; chmod 700 /tests/test.sh; chmod 600 /tests/test_outputs.py; \
+    rm -rf /app/*; chmod 755 /app
+WORKDIR /app

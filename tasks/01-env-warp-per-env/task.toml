@@ -1,0 +1,42 @@
+schema_version = "1.4"
+
+[task]
+name = "brotato-cuda-harbor/01-env-warp-per-env"
+version = "1.0.0"
+description = "Rewrite the Brotato Fast CUDA environment (cold slow path + combat) to 1-warp-per-env with deterministic numerical parity."
+keywords = ["cuda", "kernel-optimization", "brotato"]
+
+[metadata]
+category = "cuda-kernel-optimization"
+difficulty = "hard"
+reward_type = "continuous"
+verification_explanation = "Separate clean-room verifier overlays whitelisted kernel files onto immutable start reference, compiles as nobody, enforces schema/static/ELF audit, calibrated reset/combat parity, strict two-run self-determinism, memcheck=0, CUDA graph capture/replay equality, and interleaved heavy late-wave combat speedup."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+user = "root"
+
+[verifier.environment]
+docker_image = "brotato-cuda-harbor/01-verifier:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 1800.0
+
+[agent]
+timeout_sec = 1800.0
+user = "agent"
+
+[environment]
+docker_image = "brotato-cuda-harbor/01-env:latest"
+gpus = 1
+cpus = 4
+memory_mb = 16384
+build_timeout_sec = 1800.0
+
+[[artifacts]]
+source = "/app/ocean/brotato_fast/brotato_fast.cu"
+
+[[artifacts]]
+source = "/app/ocean/brotato_fast/brotato_fast_gpu.cuh"

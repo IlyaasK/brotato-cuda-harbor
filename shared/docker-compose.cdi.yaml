@@ -1,0 +1,13 @@
+# Host Docker 29 native CDI override: pin the RTX 5070 via nvidia.com/gpu=0.
+# Harbor detects this explicit GPU reservation and suppresses its nvidia-driver override.
+services:
+  main:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: cdi
+              device_ids:
+                - "nvidia.com/gpu=0"
+              capabilities:
+                - gpu
