@@ -73,7 +73,8 @@ else
     GATES_OK=0
 fi
 
-echo "[5/5] Dev timing vs immutable starting baseline (default path, target >= ${TARGET_SPEEDUP}x)"
+echo "[5/5] Dev phase profile & timing vs immutable starting baseline (default path, target >= ${TARGET_SPEEDUP}x)"
+"$CAND" --profile --seed 0xD05E8003 2>&1 | grep -E '^DEV_PROFILE ' || true
 bench_ms() {
     local bin="$1"
     shift

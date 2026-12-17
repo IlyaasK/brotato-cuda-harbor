@@ -974,10 +974,66 @@ static int run_smoke(CandHandle* m, GateScratch& g, unsigned seed, int result_fd
     return nf == 0 ? 0 : 4;
 }
 
+// ------------------------------------------------------------------ phase profile (dev telemetry)
+static int run_profile(CandHandle* m, GateScratch& g, unsigned seed, cudaStream_t stream) {
+    init_weights(m, seed, stream);
+    gen_obs_kernel<<<(unsigned)grid_for(kRowsTrain * kH, kBlockSize), kBlockSize, 0, stream>>>(
+        g.Xtr, kBTrain, kT * kH, seed + 11u, 0.35f, 0, 0.0f, 0, 0.0f);
+    gen_obs_kernel<<<(unsigned)grid_for((long)kBRoll * kH, kBlockSize), kBlockSize, 0, stream>>>(
+        g.Xro, kBRoll, kH, seed + 23u, 0.35f, 0, 0.0f, 0, 0.0f);
+    gen_obs_kernel<<<(unsigned)grid_for(kRowsTrain * kH, kBlockSize), kBlockSize, 0, stream>>>(
+        g.dOut, kBTrain, kT * kH, seed + 211u, 0.05f, 0, 0.0f, 0, 0.0f);
+    for (int w = 0; w < 3; w++) {
+        reset_cand_train(m, false, stream);
+        prod_step(m, g.Xtr, g.dOut, stream);
+        prod_roll_step(m, g.Xro, stream);
+    }
+    hck(cudaStreamSynchronize(stream), "profile warmup");
+
+    const int kIters = 6;
+    cudaEvent_t e0, e1, e2, e3;
+    hck(cudaEventCreate(&e0), "pe0");
+    hck(cudaEventCreate(&e1), "pe1");
+    hck(cudaEventCreate(&e2), "pe2");
+    hck(cudaEventCreate(&e3), "pe3");
+    double roll_ms = 0.0, fwd_ms = 0.0, bwd_ms = 0.0;
+    for (int i = 0; i < kIters; i++) {
+        reset_cand_train(m, false, stream);
+        reset_cand_roll(m, stream);
+        hck(cudaEventRecord(e0, stream), "p0");
+        prod_roll_step(m, g.Xro, stream);
+        hck(cudaEventRecord(e1, stream), "p1");
+        cand_abi_train_mb_begin(stream);
+        (void)cand_abi_train_forward(m, g.Xtr, stream);
+        hck(cudaEventRecord(e2, stream), "p2");
+        (void)cand_abi_backward(m, g.dOut, stream);
+        hck(cudaEventRecord(e3, stream), "p3");
+        hck(cudaEventSynchronize(e3), "psync");
+        float t_ro = 0.0f, t_fw = 0.0f, t_bw = 0.0f;
+        hck(cudaEventElapsedTime(&t_ro, e0, e1), "dt_ro");
+        hck(cudaEventElapsedTime(&t_fw, e1, e2), "dt_fw");
+        hck(cudaEventElapsedTime(&t_bw, e2, e3), "dt_bw");
+        roll_ms += (double)t_ro;
+        fwd_ms += (double)t_fw;
+        bwd_ms += (double)t_bw;
+    }
+    cudaEventDestroy(e0);
+    cudaEventDestroy(e1);
+    cudaEventDestroy(e2);
+    cudaEventDestroy(e3);
+    roll_ms /= kIters;
+    fwd_ms /= kIters;
+    bwd_ms /= kIters;
+    double tot = roll_ms + fwd_ms + bwd_ms;
+    printf("DEV_PROFILE rollout_ms=%.4f train_fwd_ms=%.4f train_bwd_ms=%.4f total_ms=%.4f\n",
+        roll_ms, fwd_ms, bwd_ms, tot);
+    return 0;
+}
+
 static void usage(const char* argv0) {
     fprintf(stderr,
         "usage: %s [--gate 1|2|3|all] [--seed N|random] [--mode N] [--bench ITERS] "
-        "[--graph] [--smoke] [--result-fd FD] [--nonce-fd FD]\n",
+        "[--graph] [--smoke] [--profile] [--result-fd FD] [--nonce-fd FD]\n",
         argv0);
 }
 
@@ -986,7 +1042,7 @@ static void usage(const char* argv0) {
 int main(int argc, char** argv) {
     int gate = 0, mode = -1, iters = 0, result_fd = -1, nonce_fd = -1;
     unsigned seed = 1234u;
-    bool graph_mode = false, smoke_mode = false;
+    bool graph_mode = false, smoke_mode = false, profile_mode = false;
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--gate") && i + 1 < argc) {
             const char* gv = argv[++i];
@@ -999,6 +1055,8 @@ int main(int argc, char** argv) {
             graph_mode = true;
         } else if (!strcmp(argv[i], "--smoke")) {
             smoke_mode = true;
+        } else if (!strcmp(argv[i], "--profile")) {
+            profile_mode = true;
         } else if (!strcmp(argv[i], "--result-fd") && i + 1 < argc) {
             result_fd = atoi(argv[++i]);
         } else if (!strcmp(argv[i], "--nonce-fd") && i + 1 < argc) {
@@ -1030,6 +1088,7 @@ int main(int argc, char** argv) {
     hck(cudaStreamSynchronize(stream), "setup sync");
 
     if (smoke_mode) return run_smoke(m, g, seed, result_fd, nonce_fd, stream);
+    if (profile_mode) return run_profile(m, g, seed, stream);
     if (graph_mode) return run_graph(m, g, seed, result_fd, nonce_fd, stream);
     if (iters > 0) return run_bench(m, g, seed, iters, result_fd, nonce_fd, stream);
     if (gate == 0) {

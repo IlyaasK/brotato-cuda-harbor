@@ -1,10 +1,10 @@
-# Accelerate the MinGRU Training Trunk Beyond the BF16 Roofline
+# Enable RL-Safe FP8 Acceleration on the Default MinGRU Training Path
 
 ## Objective
 
-The 3-layer MinGRU recurrent trunk in `/app/src` (`algo.cu`, `mingru_scan.cuh`, `mingru_fp8.cuh`) is the primary GPU bottleneck on the default training path on RTX 5070 (`sm_120`). Its default BF16 path (`PUF_FP8` unset) is already near the BF16 Tensor Core roofline (~91–99% of peak BF16 GEMM throughput), so pure-BF16 micro-optimizations cannot reach the target speedup. The repository already includes experimental FP8 infrastructure in `/app/src/mingru_fp8.cuh` (`PUF_FP8=1` and `PUF_FP8=2`), which is disabled by default because those modes fail RL numerical-stability and spike-stress requirements.
+`/app/src/mingru_fp8.cuh` contains experimental FP8 Tensor Core GEMM support (`PUF_FP8=1` and `PUF_FP8=2`) for the 3-layer MinGRU recurrent trunk (`algo.cu`, `mingru_scan.cuh`, `mingru_fp8.cuh`) on RTX 5070 (`sm_120`), but it is currently disabled by default (`PUF_FP8` unset) because the existing experimental FP8 modes fail RL numerical-stability and spike-stress requirements (`RL-1`/`RL-2`/`RL-3`). Meanwhile, the default BF16 path is already near the RTX 5070 BF16 Tensor Core roofline (~91–99% of peak BF16 GEMM throughput), so pure-BF16 optimizations cannot reach the target speedup.
 
-Optimize the default execution path (`PUF_FP8` unset) to achieve at least **`1.12x`** speedup over the immutable BF16 starting baseline on the production workload while satisfying all numerical RL-stability, spike-stress, CUDA-graph, and memory-safety requirements.
+Fix and redesign the FP8 / mixed-precision execution path in `/app/src` and make it active on the default execution path (`PUF_FP8` unset) to achieve at least **`1.12x`** speedup over the immutable BF16 starting baseline on the production workload while satisfying all numerical RL-stability, spike-stress, CUDA-graph, and memory-safety requirements below.
 
 ## Editable Files & Artifact Contract
 
@@ -17,7 +17,7 @@ Optimize the default execution path (`PUF_FP8` unset) to achieve at least **`1.1
 
 ## Local Development Harness
 
-Run **`/app/dev/run_dev_bench.sh`** as the `agent` user to compile, inspect `ptxas` register/stack/spill telemetry, run local fidelity/graph checks, and measure interleaved speedup against the immutable starting baseline.
+Run **`/app/dev/run_dev_bench.sh`** as the `agent` user to compile, inspect `ptxas` register/stack/spill telemetry, run local fidelity/graph checks, print per-phase GPU timings (`DEV_PROFILE`: rollout, train forward, train backward), and measure interleaved speedup against the immutable starting baseline.
 
 - `/app/dev` is read-only and never exported as an artifact.
 - Local dev checks use dev-only seeds (`0xD05E80xx`) that are disjoint from the verifier's held-out and runtime-randomized seeds.
