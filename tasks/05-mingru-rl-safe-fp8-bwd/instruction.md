@@ -2,7 +2,7 @@
 
 ## Objective
 
-The 3-layer MinGRU recurrent trunk in `/app/src` (`mingru_forward`, `mingru_forward_train`, and `mingru_backward`) is the primary GPU bottleneck on the default training path. Optimize its default execution path (`PUF_FP8` unset) to achieve at least **`1.20x`** speedup over the immutable starting baseline on the production workload while satisfying all numerical RL-stability, CUDA-graph, and memory-safety requirements.
+The 3-layer MinGRU recurrent trunk in `/app/src` (`algo.cu`, `mingru_scan.cuh`, `mingru_fp8.cuh`) is the primary GPU bottleneck on the default training path. The repo currently defaults to BF16 when `PUF_FP8` is unset because the existing experimental FP8 modes (`PUF_FP8=1/2` in `mingru_fp8.cuh`) fail RL numerical stability. Optimize the default execution path (`PUF_FP8` unset — you may use FP8, mixed precision, `cuBLASLt`, custom CUDA kernels, or any valid technique in `/app/src`) to achieve at least **`1.20x`** speedup over the immutable starting baseline on the production workload while satisfying all numerical RL-stability, CUDA-graph, and memory-safety requirements.
 
 ## Editable Files & Artifact Contract
 
