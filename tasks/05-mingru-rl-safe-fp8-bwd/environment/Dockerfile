@@ -23,6 +23,7 @@ RUN set -eux; \
     find /app/src -type f -exec chmod 0644 {} +; \
     chmod -R a-w /app/dev; \
     chmod 0555 /app/dev /app/dev/run_dev_bench.sh /app/dev/dev_baseline; \
-    find /app/dev -type f -exec chmod a+r {} +
+    find /app/dev -type f -exec chmod a+r {} +; \
+    su -s /bin/bash agent -c 'cd /app && git init -q && git config user.email "dev@local" && git config user.name "dev" && printf "build/\n*.o\n" > /app/.gitignore && git add .gitignore src && git commit -qm "baseline"'
 WORKDIR /app
 USER agent
