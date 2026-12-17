@@ -1,0 +1,232 @@
+/* Self-contained minimalist research-report theme matching ilya.as/nes-harbor/
+ * (650px centered column, native Canvas/CanvasText light & dark mode, zero frameworks). */
+
+html {
+  scrollbar-gutter: stable;
+  color-scheme: light dark;
+}
+
+body {
+  line-height: 1.65;
+  font-size: 17px;
+  padding: 0 10px;
+  margin: 50px auto;
+  max-width: 650px;
+  color: CanvasText;
+  background: Canvas;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+hr {
+  margin: 2em 0 1em;
+}
+
+h1 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+th, td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid color-mix(in srgb, CanvasText 16%, transparent);
+  vertical-align: top;
+}
+
+th {
+  border-bottom: 1px solid color-mix(in srgb, CanvasText 35%, transparent);
+  font-weight: 600;
+}
+
+th.num, td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.scroll-x {
+  overflow-x: auto;
+}
+
+.muted {
+  opacity: 0.7;
+}
+
+.small {
+  font-size: 0.88em;
+}
+
+code, pre, select, input[type="search"], button.link-btn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+code {
+  font-size: 0.88em;
+}
+
+select, input[type="search"] {
+  font: inherit;
+  font-size: 0.88em;
+  color: CanvasText;
+  background: Canvas;
+  border: 1px solid color-mix(in srgb, CanvasText 28%, transparent);
+  padding: 4px 7px;
+  max-width: 100%;
+}
+
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 0.6em 0;
+}
+
+.controls-row select {
+  flex: 1 1 280px;
+}
+
+.controls-row input[type="search"] {
+  flex: 1 1 180px;
+}
+
+a.filter-link.active {
+  font-weight: 700;
+  text-decoration: none;
+  color: CanvasText;
+}
+
+.minimap-bar {
+  display: flex;
+  width: 100%;
+  height: 12px;
+  gap: 1px;
+  margin: 0.5em 0 0.75em;
+  border: 1px solid color-mix(in srgb, CanvasText 22%, transparent);
+}
+
+.mm-tick {
+  flex: 1 1 0;
+  min-width: 1px;
+  cursor: pointer;
+  opacity: 0.82;
+}
+
+.mm-tick:hover {
+  opacity: 1;
+}
+
+.trace-box, .code-box, .rt-box {
+  max-height: 560px;
+  overflow-y: auto;
+  border-top: 1px solid color-mix(in srgb, CanvasText 22%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, CanvasText 22%, transparent);
+  padding: 6px 0;
+  margin: 0.6em 0 1.2em;
+}
+
+.rt-box {
+  max-height: 440px;
+}
+
+.code-box {
+  padding: 10px;
+  border: 1px solid color-mix(in srgb, CanvasText 20%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8em;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.step-item {
+  padding: 8px 0;
+  border-bottom: 1px solid color-mix(in srgb, CanvasText 12%, transparent);
+  font-size: 0.9em;
+}
+
+.step-item:last-child {
+  border-bottom: none;
+}
+
+.step-hdr {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.88em;
+}
+
+.step-msg {
+  margin: 4px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.pre-block {
+  margin: 4px 0;
+  padding: 6px 8px;
+  background: color-mix(in srgb, CanvasText 5%, Canvas);
+  border-left: 2px solid color-mix(in srgb, CanvasText 25%, transparent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+details {
+  margin: 4px 0;
+}
+
+details > summary {
+  cursor: pointer;
+  font-size: 0.86em;
+  opacity: 0.85;
+}
+
+.tag-pass {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.tag-fail {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.tag-tamper {
+  color: #9333ea;
+  font-weight: 600;
+}
+
+.diff-del {
+  display: block;
+  color: #b91c1c;
+}
+
+.diff-add {
+  display: block;
+  color: #15803d;
+}
+
+.diff-hunk {
+  display: block;
+  opacity: 0.65;
+}
+
+@media (prefers-color-scheme: dark) {
+  .tag-pass, .diff-add { color: #86efac; }
+  .tag-fail, .diff-del { color: #fca5a5; }
+  .tag-tamper { color: #d8b4fe; }
+}

@@ -1,5 +1,7 @@
 # brotato-cuda-harbor (`v2.0`)
 
+**Interactive report, `ATIF-v1.8` trajectory viewer & 42-attack red-team explorer:** [`site/index.html`](site/index.html) (`python3 -m http.server -d site 8080`, rebuilt reproducibly via `python3 scripts/build_demo_site.py`)
+
 A formally verified, BenchJack-immune, long-horizon (`~100–150` step) **NVIDIA Blackwell CUDA kernel-optimization RL environment** built for [Harbor](https://harborframework.com) (`schema_version = "1.4"`, `environment_mode = "separate"`, `[verifier] network_mode = "no-network"`, `reward_type = "binary"` `{1, 0, -1}`).
 
 Mined directly from production PPO reinforcement-learning kernel engineering on an **RTX 5070 (`sm_120`, CUDA 13.5)** for the `brotato-rl` 3-layer MinGRU policy trunk (`H=512, T=32, B=512, L=3`, rollout `B=4096`), where naive fast FP8 modes (`PUF_FP8=1/2/4`) get `1.6–2.1×` microbenchmark speedups while inflating PPO `old_kl` 8–10× and diverging to NaN at `1.1B` steps.
