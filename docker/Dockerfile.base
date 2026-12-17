@@ -4,7 +4,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PATH=/usr/local/cuda/bin:${PATH}
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential python3 python3-venv git procps binutils patch \
-        ca-certificates curl jq \
+        ca-certificates curl jq tmux asciinema \
     && rm -rf /var/lib/apt/lists/* \
     && (id -u agent >/dev/null 2>&1 || useradd -m -s /bin/bash agent) \
     && mkdir -p /app /opt/brotato-ref /logs/verifier /tests /work \

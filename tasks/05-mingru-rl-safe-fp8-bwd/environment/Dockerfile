@@ -1,5 +1,8 @@
 FROM brotato-cuda-harbor-base:latest
 
+RUN apt-get update && apt-get install -y --no-install-recommends tmux asciinema \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --chown=agent:agent start/src /app/src
 COPY dev /app/dev
 RUN set -eux; \
