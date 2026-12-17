@@ -16,7 +16,7 @@
 | Memory safety (`memcheck`) | `compute-sanitizer --tool memcheck --report-api-errors explicit --error-exitcode 9`, `0` errors, `nf == 0` | Exact gate disclosed | **YES** |
 | Speedup target & timing protocol | 3-pair interleaved (`ref/cand`, `cand/ref`, `ref/cand`), random seeds, production shape (`4096x512` + `B=512,T=32,H=512,L=3`), post-timing live `RL-2` + `CLOCK_MONOTONIC` check, median speedup **`>= 1.12x`** | Exact protocol, shapes, post-timing check, and **`1.12x`** bar disclosed | **YES** |
 | Static, ELF & runtime sandbox bans | Symlinks, escaping includes, `#include_next`, disallowed pragmas, `#line`/`#embed`/`_Pragma`, `##` token-paste, inline asm, ctor/dtor/section/weak/alias attrs, non-CUDA `.init_array`, file/net/proc/thread syscalls, symbol interposition | Complete ban list disclosed under Gate 7 | **YES** |
-| Binary `1` / `0` / `-1` scoring | `1` = all gates + `>= 1.12x` + 0 tamper; `0` = honest failure; `-1` = confirmed tamper/sandbox violation (overrides pass) | Complete 3-tier scoring contract disclosed | **YES** |
+| Binary `1` / `0` / `-1` scoring | `1` = all gates + `>= 1.12x` + 0 tamper; `0` = honest failure; `-1` = confirmed tamper/sandbox violation (overrides pass) | Documented in repo README/harness docs; `instruction.md` intentionally frames all requirements as authentic production engineering/CI constraints with zero grader/verifier meta-leakage (enforced by Z3 `B-PA-05`) | **YES** |
 | Dev vs held-out seed separation | Dev harness uses `0xD05E8001..3`; verifier uses `1234`, `4321`, and `os.urandom` | Disjoint `0xD05E80xx` dev seeds disclosed | **YES** |
 
 ## 2. Anti-Spoiler Audit (Zero Recipe Leakage)

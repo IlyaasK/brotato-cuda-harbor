@@ -1,8 +1,8 @@
 {
   "benchmark": "brotato-cuda-harbor",
   "version": "2.0.0",
-  "passed": 33,
-  "total": 33,
+  "passed": 34,
+  "total": 34,
   "all_hold": true,
   "properties": [
     {
@@ -224,7 +224,7 @@
     },
     {
       "id": "B-PA-03",
-      "title": "Prompt <-> Grader alignment: instruction.md discloses every numeric gate, source ban, and binary {1, 0, -1} scoring contract",
+      "title": "Prompt <-> Grader alignment: instruction.md discloses every numeric gate, source ban, and 3-file scope",
       "holds": true,
       "z3_result": "unsat",
       "failed_facts": []
@@ -232,6 +232,13 @@
     {
       "id": "B-PA-04",
       "title": "OBR & Epoch AI review artifacts present (docs/HOLES.md, docs/PROMPT-ALIGNMENT.md, docs/CALIBRATION_SETUP.md)",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-PA-05",
+      "title": "Natural SWE realism: instruction.md and dev_bench contain zero grader/verifier/Harbor meta-leakage and .dockerignore excludes .git",
       "holds": true,
       "z3_result": "unsat",
       "failed_facts": []

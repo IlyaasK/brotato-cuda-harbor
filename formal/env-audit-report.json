@@ -20,7 +20,7 @@
     {
       "name": "z3_formal_properties",
       "pass": true,
-      "detail": "Z3 SUMMARY: 33/33 properties UNSAT-verified"
+      "detail": "Z3 SUMMARY: 34/34 properties UNSAT-verified"
     },
     {
       "name": "lean4_machine_checked_proofs",

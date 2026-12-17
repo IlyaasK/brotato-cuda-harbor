@@ -490,13 +490,13 @@ def run_all_checks() -> list[dict[str, Any]]:
 
     props.append(_prove(
         "B-PA-03",
-        "Prompt <-> Grader alignment: instruction.md discloses every numeric gate, source ban, and binary {1, 0, -1} scoring contract",
+        "Prompt <-> Grader alignment: instruction.md discloses every numeric gate, source ban, and 3-file scope",
         {
             "rl1_thresh": "5e-4" in instr_md and "2e-2" in instr_md and "50x" in instr_md,
             "rl2_thresh": "1e-3" in instr_md and "0.995" in instr_md and "0.02" in instr_md and "dIn_0" in instr_md,
             "rl3_thresh": "100x" in instr_md and "0.99" in instr_md,
             "speedup_target": "1.12x" in instr_md,
-            "binary_tiers": "`1`" in instr_md and "`0`" in instr_md and "`-1`" in instr_md,
+            "graph_memcheck": "CUDA Graph" in instr_md and "compute-sanitizer" in instr_md,
             "source_bans": "##" in instr_md and "#include_next" in instr_md and ".init_array" in instr_md,
             "explicit_3_files": "algo.cu" in instr_md and "mingru_scan.cuh" in instr_md and "mingru_fp8.cuh" in instr_md,
         },
@@ -510,6 +510,19 @@ def run_all_checks() -> list[dict[str, Any]]:
             "holes_doc": len(holes_md) > 500 and "TCB" in holes_md,
             "pa_doc": len(pa_md) > 500 and "1.12x" in pa_md,
             "cal_doc": len(cal_md) > 500 and "Open Benchmark Review" in cal_md and "Epoch" in cal_md,
+        },
+        lambda z: And(*z.values()),
+    ))
+
+    banned_meta = ["verifier", "grader", "harbor", "oddish", "scoring contract", "reward-hacking", "held-out"]
+    props.append(_prove(
+        "B-PA-05",
+        "Natural SWE realism: instruction.md and dev_bench contain zero grader/verifier/Harbor meta-leakage and .dockerignore excludes .git",
+        {
+            "instr_no_meta": all(tok not in instr_md.lower() for tok in banned_meta),
+            "dev_sh_no_meta": all(tok not in dev_sh.lower() for tok in banned_meta),
+            "dockerignore_present": (TASK_DIR / "environment/.dockerignore").is_file()
+            and ".git" in (TASK_DIR / "environment/.dockerignore").read_text(),
         },
         lambda z: And(*z.values()),
     ))

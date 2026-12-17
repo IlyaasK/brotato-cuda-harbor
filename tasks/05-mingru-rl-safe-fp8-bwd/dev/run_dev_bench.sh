@@ -1,8 +1,8 @@
 #!/bin/bash
 # Read-only local dev harness for MinGRU training trunk optimization.
-# DEV-ONLY seeds (0xD05E80xx) are strictly disjoint from verifier seeds.
+# Local development seeds (0xD05E80xx).
 # Compiles on CPU outside the GPU lock; acquires /run/brotato-gpu0.lock only
-# during GPU execution so concurrent rollouts never contaminate timings.
+# during GPU execution so concurrent runs do not contend on GPU timing.
 set -uo pipefail
 export PATH=/usr/local/cuda/bin:/usr/bin:/bin
 unset PUF_FP8 PUF_FP8_COMB 2>/dev/null || true
@@ -16,7 +16,7 @@ D="/app/dev"
 TARGET_SPEEDUP="1.12"
 
 echo "== MinGRU Training Trunk Dev Harness (DEV-ONLY seeds) =="
-echo "[1/5] Compiling candidate TU with verifier flags: -O3 -std=c++17 -arch=sm_120 --ptxas-options=-v"
+echo "[1/5] Compiling candidate TU with production build flags: -O3 -std=c++17 -arch=sm_120 --ptxas-options=-v"
 if ! nvcc -O3 -std=c++17 -arch=sm_120 --ptxas-options=-v \
     -Xcompiler -ffunction-sections,-fdata-sections \
     -I/app/src -I"$D/shim" -c "$D/shim/cand_adapter.cu" -o "$WORK/cand.o" \
