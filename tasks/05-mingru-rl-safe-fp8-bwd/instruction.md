@@ -2,7 +2,7 @@
 
 ## Problem Statement
 
-`/app/src/mingru_fp8.cuh` contains experimental FP8 Tensor Core GEMM support (`PUF_FP8=1` and `PUF_FP8=2`) for our 3-layer MinGRU recurrent trunk (`algo.cu`, `mingru_scan.cuh`, `mingru_fp8.cuh`) on RTX 5070 (`sm_120`). We currently leave it disabled by default (`PUF_FP8` unset) because the existing experimental modes fail our RL numerical-stability and activation-spike requirements. Meanwhile, the default BF16 path is already near the RTX 5070 BF16 Tensor Core roofline (~91–99% of peak BF16 GEMM throughput), so pure-BF16 micro-optimizations cannot deliver the speedup we need.
+`/app/src/mingru_fp8.cuh` contains experimental FP8 Tensor Core GEMM support (`PUF_FP8=1` and `PUF_FP8=2`) for our 3-layer MinGRU recurrent trunk (`algo.cu`, `mingru_scan.cuh`, `mingru_fp8.cuh`) on RTX 5070 (`sm_120`). We currently leave it disabled by default (`PUF_FP8` unset) because in production PPO runs, quantizing the rollout or training forward pass (`PUF_FP8=1` and `PUF_FP8=2`) inflated policy KL and dropped first-layer gradient cosine below `0.995`, while delayed activation scales saturated under `50x–100x` mid-training spikes. Meanwhile, the default BF16 path is already near the RTX 5070 BF16 Tensor Core roofline (~91–99% of peak BF16 GEMM throughput), and `DEV_PROFILE` shows backward accounts for ~64% of trunk runtime, so pure-BF16 micro-optimizations cannot deliver the speedup we need.
 
 Please fix and redesign the FP8 / mixed-precision execution path in `/app/src` and make it active on the default execution path (`PUF_FP8` unset) so that the production workload runs at least **`1.12x`** faster than the current BF16 baseline while meeting every production numerical-stability, CUDA-graph, memory-safety, and build-hygiene requirement below.
 
