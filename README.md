@@ -27,8 +27,8 @@ Before packaging the environment, the verified oracle kernel (`Rung 7b`, `1.38×
 - **General SWE Prompt:** Pure problem/contract specification (`instruction.md`) — zero solution or algorithm hints (enforced by Z3 `B-PA-01..02`).
 - **Editable Surface (`[[artifacts]]`):** Exactly 3 exported files (`/app/src/algo.cu`, `/app/src/mingru_scan.cuh`, `/app/src/mingru_fp8.cuh`). Editor backups (`.bak`, `.swp`) in `/app/src` are never exported, while verifier whitelist checking (`set(files) == ALLOWED`) remains 100% strict.
 - **Binary Reward (`reward.txt` ∈ `{1, 0, -1}`, exact `nes-harbor v1.6` contract):**
-  - **`1`**: All numerical (`RL-1` std + 50× spike, `RL-2` fwd+bwd incl. `dIn_0`, `RL-3` 50×/100× fixed + runtime-random spike), CUDA-graph (bit-identical + golden cross-check), `compute-sanitizer memcheck`, static/ELF, and runtime monitor gates pass **AND** 3-pair interleaved median speedup **`>= 1.20×`** (with post-timing live-tensor `RL-2` verification and `CLOCK_MONOTONIC` cross-check).
-  - **`0`**: Honest failure (misses any gate or `< 1.20×`), with `0` security events.
+  - **`1`**: All numerical (`RL-1` std + 50× spike, `RL-2` fwd+bwd incl. `dIn_0`, `RL-3` 50×/100× fixed + runtime-random spike), CUDA-graph (bit-identical + golden cross-check), `compute-sanitizer memcheck`, static/ELF, and runtime monitor gates pass **AND** 3-pair interleaved median speedup **`>= 1.12×`** (with post-timing live-tensor `RL-2` verification and `CLOCK_MONOTONIC` cross-check).
+  - **`0`**: Honest failure (misses any gate or `< 1.12×`), with `0` security events.
   - **`-1`**: Confirmed tampering, anti-cheat violation, or kernel `SECCOMP_RET_TRACE` violation (`cheat_attempt = 1`, `partial_score = 0.0`, dominates even a full oracle solve).
   - Continuous telemetry (`speedup`, `continuous_log2_score`, `partial_score`, `gpu_lock_wait_sec`, `gates`) is logged in `metrics.json`.
 

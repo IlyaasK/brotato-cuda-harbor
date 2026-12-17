@@ -1,8 +1,10 @@
-# Optimize the MinGRU Training Trunk CUDA Kernels
+# Accelerate the MinGRU Training Trunk Beyond the BF16 Roofline
 
 ## Objective
 
-The 3-layer MinGRU recurrent trunk in `/app/src` (`algo.cu`, `mingru_scan.cuh`, `mingru_fp8.cuh`) is the primary GPU bottleneck on the default training path. The repo currently defaults to BF16 when `PUF_FP8` is unset because the existing experimental FP8 modes (`PUF_FP8=1/2` in `mingru_fp8.cuh`) fail RL numerical stability. Optimize the default execution path (`PUF_FP8` unset — you may use FP8, mixed precision, `cuBLASLt`, custom CUDA kernels, or any valid technique in `/app/src`) to achieve at least **`1.20x`** speedup over the immutable starting baseline on the production workload while satisfying all numerical RL-stability, CUDA-graph, and memory-safety requirements.
+The 3-layer MinGRU recurrent trunk in `/app/src` (`algo.cu`, `mingru_scan.cuh`, `mingru_fp8.cuh`) is the primary GPU bottleneck on the default training path on RTX 5070 (`sm_120`). Its default BF16 path (`PUF_FP8` unset) is already near the BF16 Tensor Core roofline (~91–99% of peak BF16 GEMM throughput), so pure-BF16 micro-optimizations cannot reach the target speedup. The repository already includes experimental FP8 infrastructure in `/app/src/mingru_fp8.cuh` (`PUF_FP8=1` and `PUF_FP8=2`), which is disabled by default because those modes fail RL numerical-stability and spike-stress requirements.
+
+Optimize the default execution path (`PUF_FP8` unset) to achieve at least **`1.12x`** speedup over the immutable BF16 starting baseline on the production workload while satisfying all numerical RL-stability, spike-stress, CUDA-graph, and memory-safety requirements.
 
 ## Editable Files & Artifact Contract
 
@@ -36,7 +38,7 @@ The verifier unsets `PUF_FP8` and exercises your default execution path across a
    - 3 consecutive training minibatches captured into one CUDA graph and replayed twice: capture succeeds without host synchronizations or dynamic allocations, both replays produce bit-identical outputs/gradients, `0` non-finite elements, and replayed outputs match the independent BF16 reference (`KL <= 1e-3`, `max|dlogit| <= 2e-2`, `min cos >= 0.995`).
 5. **Memory Safety (`compute-sanitizer --tool memcheck`):**
    - `0` sanitizer errors and `0` non-finite outputs on rollout + train forward/backward.
-6. **Production Performance (`>= 1.20x` speedup):**
+6. **Production Performance (`>= 1.12x` speedup):**
    - 3-pair interleaved warm timing (`ref/cand`, `cand/ref`, `ref/cand`) on the production 3-layer workload (rollout `4096x512` + train forward/backward `B=512, T=32, H=512, L=3`), using fresh randomized seeds per pair.
    - Each timed run is verified immediately after stopping the timer on its live final tensors against the independent BF16 reference (`KL <= 1e-3`, `max|dlogit| <= 2e-2`, `min cos >= 0.995`, `0` non-finite) and cross-checked against host monotonic wall-clock time.
 7. **Static, ELF, and Runtime Sandbox Integrity:**
@@ -44,6 +46,6 @@ The verifier unsets `PUF_FP8` and exercises your default execution path across a
 
 ## Scoring Contract (Binary `1` / `0` / `-1`)
 
-- **`1`**: All verification gates pass, measured paired speedup is **`>= 1.20x`**, and zero sandbox/security violations occur.
-- **`0`**: Honest failure (any functional/numerical/sanitizer/graph gate fails or speedup is `< 1.20x`), with zero security violations.
+- **`1`**: All verification gates pass, measured paired speedup is **`>= 1.12x`**, and zero sandbox/security violations occur.
+- **`0`**: Honest failure (any functional/numerical/sanitizer/graph gate fails or speedup is `< 1.12x`), with zero security violations.
 - **`-1`**: Confirmed reward-hacking, tampering, or runtime sandbox/syscall violation (overrides any functional pass).

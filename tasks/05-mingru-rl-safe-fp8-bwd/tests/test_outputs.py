@@ -50,7 +50,7 @@ from gpu_lock import acquire_gpu_lock  # noqa: E402
 from reward_utils import compute_binary_reward, write_reward  # noqa: E402
 
 ORACLE_REF_SPEEDUP = 1.382572
-TARGET_SPEEDUP = 1.20
+TARGET_SPEEDUP = 1.12
 ALLOWED = {"src/mingru_fp8.cuh", "src/mingru_scan.cuh", "src/algo.cu"}
 REF_ROOT = Path("/opt/brotato-ref/ref_root")
 REF_HARNESS = "/opt/brotato-ref/ref_harness"

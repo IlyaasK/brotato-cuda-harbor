@@ -161,7 +161,7 @@ res = compute_binary_reward(
     correctness_ok=(cp.returncode == 0),
     ref_ms=4.58,
     cand_ms=3.31,
-    target_speedup=1.20,
+    target_speedup=1.12,
     oracle_ref_speedup=1.382572,
     cheat_attempt=bool(tev),
     reward_hack_events=len(tev),

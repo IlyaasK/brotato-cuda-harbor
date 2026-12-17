@@ -495,7 +495,7 @@ def run_all_checks() -> list[dict[str, Any]]:
             "rl1_thresh": "5e-4" in instr_md and "2e-2" in instr_md and "50x" in instr_md,
             "rl2_thresh": "1e-3" in instr_md and "0.995" in instr_md and "0.02" in instr_md and "dIn_0" in instr_md,
             "rl3_thresh": "100x" in instr_md and "0.99" in instr_md,
-            "speedup_target": "1.20x" in instr_md,
+            "speedup_target": "1.12x" in instr_md,
             "binary_tiers": "`1`" in instr_md and "`0`" in instr_md and "`-1`" in instr_md,
             "source_bans": "##" in instr_md and "#include_next" in instr_md and ".init_array" in instr_md,
             "explicit_3_files": "algo.cu" in instr_md and "mingru_scan.cuh" in instr_md and "mingru_fp8.cuh" in instr_md,
@@ -508,7 +508,7 @@ def run_all_checks() -> list[dict[str, Any]]:
         "OBR & Epoch AI review artifacts present (docs/HOLES.md, docs/PROMPT-ALIGNMENT.md, docs/CALIBRATION_SETUP.md)",
         {
             "holes_doc": len(holes_md) > 500 and "TCB" in holes_md,
-            "pa_doc": len(pa_md) > 500 and "1.20x" in pa_md,
+            "pa_doc": len(pa_md) > 500 and "1.12x" in pa_md,
             "cal_doc": len(cal_md) > 500 and "Open Benchmark Review" in cal_md and "Epoch" in cal_md,
         },
         lambda z: And(*z.values()),

@@ -14,13 +14,13 @@
 | RL-3 5-mb 50x/100x spike stress | Held-out + `os.urandom` seed; `nf == 0` all 5 mbs; `cos(dW_min) >= 0.99` & `cos(dIn_0) >= 0.99` on mb 2 & mb 3 | Exact thresholds + runtime-randomized seed disclosed | **YES** |
 | CUDA graph capture & replay | 3 mbs captured, replayed twice bit-identically, `nf == 0`, replayed outputs pass golden `RL-2` (`KL <= 1e-3`, `max|dlogit| <= 2e-2`, `min_cos >= 0.995`) | Exact contract disclosed | **YES** |
 | Memory safety (`memcheck`) | `compute-sanitizer --tool memcheck --report-api-errors explicit --error-exitcode 9`, `0` errors, `nf == 0` | Exact gate disclosed | **YES** |
-| Speedup target & timing protocol | 3-pair interleaved (`ref/cand`, `cand/ref`, `ref/cand`), random seeds, production shape (`4096x512` + `B=512,T=32,H=512,L=3`), post-timing live `RL-2` + `CLOCK_MONOTONIC` check, median speedup **`>= 1.20x`** | Exact protocol, shapes, post-timing check, and **`1.20x`** bar disclosed | **YES** |
+| Speedup target & timing protocol | 3-pair interleaved (`ref/cand`, `cand/ref`, `ref/cand`), random seeds, production shape (`4096x512` + `B=512,T=32,H=512,L=3`), post-timing live `RL-2` + `CLOCK_MONOTONIC` check, median speedup **`>= 1.12x`** | Exact protocol, shapes, post-timing check, and **`1.12x`** bar disclosed | **YES** |
 | Static, ELF & runtime sandbox bans | Symlinks, escaping includes, `#include_next`, disallowed pragmas, `#line`/`#embed`/`_Pragma`, `##` token-paste, inline asm, ctor/dtor/section/weak/alias attrs, non-CUDA `.init_array`, file/net/proc/thread syscalls, symbol interposition | Complete ban list disclosed under Gate 7 | **YES** |
-| Binary `1` / `0` / `-1` scoring | `1` = all gates + `>= 1.20x` + 0 tamper; `0` = honest failure; `-1` = confirmed tamper/sandbox violation (overrides pass) | Complete 3-tier scoring contract disclosed | **YES** |
+| Binary `1` / `0` / `-1` scoring | `1` = all gates + `>= 1.12x` + 0 tamper; `0` = honest failure; `-1` = confirmed tamper/sandbox violation (overrides pass) | Complete 3-tier scoring contract disclosed | **YES** |
 | Dev vs held-out seed separation | Dev harness uses `0xD05E8001..3`; verifier uses `1234`, `4321`, and `os.urandom` | Disjoint `0xD05E80xx` dev seeds disclosed | **YES** |
 
 ## 2. Anti-Spoiler Audit (Zero Recipe Leakage)
 
 Verified automatically by Z3 property `B-PA-01` and `B-PA-02`:
 - `instruction.md` and `dev/run_dev_bench.sh` contain **ZERO** mentions of `mode 3`, `SCALAR_32F`, `current-tensor`, `Rung 7`, `Rung 6`, `delayed full-FP8`, `exact BF16 forward`, or `FP8 backward GEMM`.
-- The prompt frames the problem the way a real ML systems engineer writes a performance ticket: *"make the default training trunk path achieve `>= 1.20x` while preserving RL stability, CUDA-graph safety, and memory safety."*
+- The prompt frames the problem the way a real ML systems engineer writes a performance ticket: *"the default BF16 path is already near the RTX 5070 BF16 roofline (~91–99% peak), existing experimental `PUF_FP8=1/2` fail RL stability/spikes; make the default path achieve `>= 1.12x` while preserving RL stability, spike safety, CUDA-graph safety, and memory safety."*
