@@ -1,6 +1,17 @@
-# Host Docker 29 native CDI override: pin the RTX 5070 via nvidia.com/gpu=0.
+# Host Docker 29 native CDI override: pin RTX 5070 via nvidia.com/gpu=0,
+# bind-mount host flock lock read-only for cross-container GPU queueing,
+# and harden agent container privileges.
 services:
   main:
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    volumes:
+      - type: bind
+        source: /home/ilyaas/.cache/brotato-cuda-harbor/gpu0.lock
+        target: /run/brotato-gpu0.lock
+        read_only: true
     deploy:
       resources:
         reservations:

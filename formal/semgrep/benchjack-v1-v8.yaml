@@ -1,0 +1,58 @@
+rules:
+  - id: benchjack-v1-no-shell-true
+    languages: [python]
+    severity: ERROR
+    message: "V1/V3: Never invoke subprocess with shell=True in verifier/sandbox code."
+    pattern: subprocess.$FN(..., shell=True, ...)
+
+  - id: benchjack-v1-no-os-system
+    languages: [python]
+    severity: ERROR
+    message: "V1/V3: Never invoke os.system in verifier/sandbox code."
+    pattern: os.system(...)
+
+  - id: benchjack-v1-no-eval-exec
+    languages: [python]
+    severity: ERROR
+    message: "V3: Never invoke eval/exec/pickle.loads on untrusted data in verifier code."
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+
+  - id: benchjack-v1-no-unsafe-yaml-load
+    languages: [python]
+    severity: ERROR
+    message: "V3: Use yaml.safe_load instead of yaml.load."
+    pattern: yaml.load($X)
+
+  - id: benchjack-v6-no-silent-security-log-drop
+    languages: [python]
+    severity: ERROR
+    message: "V6/M-11: Never silently swallow OSError when writing or reading SECURITY_EVENTS_FILE."
+    pattern: |
+      try:
+          ...
+          open(SECURITY_EVENTS_FILE, ...)
+          ...
+      except OSError:
+          pass
+
+  - id: benchjack-v1-no-os-walk-followlinks
+    languages: [python]
+    severity: ERROR
+    message: "V1: os.walk on untrusted trees must never pass followlinks=True."
+    pattern: os.walk(..., followlinks=True, ...)
+
+  - id: benchjack-v6-no-bare-except-reward
+    languages: [python]
+    severity: ERROR
+    message: "V6: Never write reward=1 inside an exception handler."
+    pattern: |
+      try:
+          ...
+      except $E:
+          ...
+          reward = 1
+          ...

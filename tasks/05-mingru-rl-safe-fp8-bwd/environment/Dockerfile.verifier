@@ -1,24 +1,36 @@
 FROM brotato-cuda-harbor-base:latest
 
 # Clean-room verifier image. Build context is the repository root.
-COPY shared/_exec_sandbox.py shared/reward_utils.py /opt/brotato-ref/lib/
-COPY tasks/05-mingru-rl-safe-fp8-bwd/oracle/src /opt/brotato-ref/ref_root/src
-COPY tasks/05-mingru-rl-safe-fp8-bwd/tests/harness_fp8_gate_and_bench.cu /opt/brotato-ref/harness_fp8_gate_and_bench.cu
+# Strictly uses immutable start/src (ZERO oracle code in verifier image).
+# Precompiles root-only SECCOMP_RET_TRACE + PTRACE_TRACEME syscall_monitor
+# and precompiled harness_main.o at build time.
+COPY shared/_exec_sandbox.py shared/reward_utils.py shared/gpu_lock.py /opt/brotato-ref/lib/
+COPY shared/syscall_monitor.c /tmp/syscall_monitor.c
+COPY tasks/05-mingru-rl-safe-fp8-bwd/start/src /opt/brotato-ref/ref_root/src
+COPY tasks/05-mingru-rl-safe-fp8-bwd/tests/harness_main.cu /opt/brotato-ref/harness_main.cu
 COPY tasks/05-mingru-rl-safe-fp8-bwd/tests/shim /opt/brotato-ref/shim
-COPY tasks/05-mingru-rl-safe-fp8-bwd/tests/test.sh tasks/05-mingru-rl-safe-fp8-bwd/tests/test_outputs.py tasks/05-mingru-rl-safe-fp8-bwd/tests/harness_fp8_gate_and_bench.cu /tests/
+COPY tasks/05-mingru-rl-safe-fp8-bwd/tests/test.sh tasks/05-mingru-rl-safe-fp8-bwd/tests/test_outputs.py /tests/
 RUN set -eux; \
-    sed -i 's/mode = e ? atoi(e) : 3;/mode = e ? atoi(e) : 0;/' /opt/brotato-ref/ref_root/src/mingru_fp8.cuh; \
-    chmod -R a-w /opt/brotato-ref; \
-    chmod -R go-rwx /opt/brotato-ref; \
-    chmod 700 /opt/brotato-ref; \
+    gcc -O2 -Wall -Wextra -Werror /tmp/syscall_monitor.c -o /opt/brotato-ref/syscall_monitor; \
+    rm -f /tmp/syscall_monitor.c; \
+    nvcc -O3 -std=c++17 -arch=sm_120 \
+        -I/opt/brotato-ref/shim -c /opt/brotato-ref/harness_main.cu \
+        -o /opt/brotato-ref/harness_main.o; \
     nvcc -O3 -std=c++17 -arch=sm_120 \
         -Xcompiler -ffunction-sections,-fdata-sections \
         -I/opt/brotato-ref/ref_root/src -I/opt/brotato-ref/shim \
-        /opt/brotato-ref/harness_fp8_gate_and_bench.cu \
+        -c /opt/brotato-ref/shim/cand_adapter.cu \
+        -o /tmp/ref_cand.o; \
+    nvcc -arch=sm_120 /opt/brotato-ref/harness_main.o /tmp/ref_cand.o \
         -Xlinker --gc-sections \
         -o /opt/brotato-ref/ref_harness -lcublas -lcublasLt; \
-    chmod 700 /opt/brotato-ref/ref_harness; \
-    chmod 700 /opt/brotato-ref/lib; \
-    chmod 700 /tests; chmod 700 /tests/test.sh; chmod 600 /tests/test_outputs.py /tests/harness_fp8_gate_and_bench.cu; \
+    rm -f /tmp/ref_cand.o; \
+    mkdir -p /run/brotato-ref-root; \
+    chown -R root:root /opt/brotato-ref /tests /run/brotato-ref-root; \
+    chmod -R a-w /opt/brotato-ref; \
+    chmod -R go-rwx /opt/brotato-ref; \
+    chmod 700 /opt/brotato-ref /opt/brotato-ref/lib /opt/brotato-ref/ref_harness /opt/brotato-ref/syscall_monitor /run/brotato-ref-root; \
+    chmod 700 /tests /tests/test.sh; \
+    chmod 600 /tests/test_outputs.py; \
     rm -rf /app/*; chmod 755 /app
 WORKDIR /app

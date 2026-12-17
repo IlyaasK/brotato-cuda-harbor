@@ -1,26 +1,34 @@
 schema_version = "1.4"
 
 [[artifacts]]
-source = "/app/src"
-exclude = ["build", "build/**", "*.o", "*.so", "*.bin", "*.a", "a.out"]
+source = "/app/src/mingru_fp8.cuh"
+
+[[artifacts]]
+source = "/app/src/mingru_scan.cuh"
+
+[[artifacts]]
+source = "/app/src/algo.cu"
 
 [task]
 name = "brotato-cuda-harbor/05-mingru-rl-safe-fp8-bwd"
-version = "1.0.0"
-description = "Implement Rung-7b RL-safe FP8 MinGRU backward (default mode 3: exact BF16 forward + current-tensor SCALAR_32F FP8 backward) with production speedup."
-keywords = ["cuda", "fp8", "mingru", "kernel-optimization", "rl"]
+version = "2.0.0"
+description = "Optimize the MinGRU training trunk CUDA kernels for production speed while preserving RL numerical fidelity, CUDA-graph safety, and memory safety."
+keywords = ["cuda", "mingru", "kernel-optimization", "rl", "blackwell"]
 
 [metadata]
 category = "cuda-kernel-optimization"
 difficulty = "hard"
-reward_type = "continuous"
-verification_explanation = "Separate clean-room verifier overlays whitelisted src files onto immutable oracle-mode0 BF16 reference, compiles as nobody, enforces RL-1/RL-2/RL-3 plus randomized spike seed, memcheck=0, CUDA graph capture/replay, and 3-pair interleaved timing."
+reward_type = "binary"
+verification_explanation = "Separate clean-room verifier compiles candidate src/ in an isolated translation unit linked against precompiled root-only harness_main.o with an independent golden BF16 reference, runs under nobody + kernel seccomp/ptrace monitor, enforces RL-1 (standard + 50x spike), RL-2 (incl. dIn_0), RL-3 (50x/100x + random spike), CUDA graph capture/replay + golden cross-check, compute-sanitizer memcheck, and 3-pair interleaved GPU-locked timing with post-timing live verification; binary 1/0/-1 reward."
 
 [verifier]
-timeout_sec = 1200.0
+timeout_sec = 1800.0
 environment_mode = "separate"
 network_mode = "no-network"
 user = "root"
+
+[verifier.env]
+BROTATO_REQUIRE_GPU_LOCK = "1"
 
 [verifier.environment]
 docker_image = "brotato-cuda-harbor/05-verifier:latest"
@@ -31,7 +39,7 @@ network_mode = "no-network"
 build_timeout_sec = 1800.0
 
 [agent]
-timeout_sec = 1800.0
+timeout_sec = 5400.0
 user = "agent"
 
 [environment]

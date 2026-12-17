@@ -4,6 +4,7 @@ __pycache__/
 *.so
 *.bin
 build/
+formal/kani/target/
 jobs/
 *.log
 .DS_Store

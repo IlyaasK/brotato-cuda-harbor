@@ -1,0 +1,46 @@
+{
+  "benchmark": "brotato-cuda-harbor",
+  "task": "05-mingru-rl-safe-fp8-bwd",
+  "version": "2.0.0",
+  "live_checked": true,
+  "pass": true,
+  "passed_count": 7,
+  "total_count": 7,
+  "checks": [
+    {
+      "name": "harbor_14_schema_and_artifacts",
+      "pass": true,
+      "detail": "clean (schema 1.4, separate, no-network verifier, binary, exact 3 files)"
+    },
+    {
+      "name": "secret_and_key_leakage_scan",
+      "pass": true,
+      "detail": "clean (0 API keys / secrets in tracked files)"
+    },
+    {
+      "name": "z3_formal_properties",
+      "pass": true,
+      "detail": "Z3 SUMMARY: 33/33 properties UNSAT-verified"
+    },
+    {
+      "name": "lean4_machine_checked_proofs",
+      "pass": true,
+      "detail": "0 errors, 0 warnings, 0 sorryAx"
+    },
+    {
+      "name": "kani_mirror_unit_tests",
+      "pass": true,
+      "detail": "7/7 cargo tests passing (0 warnings)"
+    },
+    {
+      "name": "live_redteam_report",
+      "pass": true,
+      "detail": "42/42 passed, 0 bypassed"
+    },
+    {
+      "name": "live_docker_sandbox_isolation",
+      "pass": true,
+      "detail": "ok_uid=1001"
+    }
+  ]
+}

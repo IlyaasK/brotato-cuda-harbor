@@ -1,0 +1,240 @@
+{
+  "benchmark": "brotato-cuda-harbor",
+  "version": "2.0.0",
+  "passed": 33,
+  "total": 33,
+  "all_hold": true,
+  "properties": [
+    {
+      "id": "B-SEP-01",
+      "title": "Harbor schema 1.4, separate clean-room verifier, offline no-network, binary reward",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-SEP-02",
+      "title": "Agent Dockerfile strips /opt/brotato-ref, locks /app/dev read-only, runs as USER agent",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-SEP-03",
+      "title": "Agent compose enforces cap_drop ALL, no-new-privileges, CDI GPU 0, and :ro flock mount",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-SEP-04",
+      "title": "Verifier compose mounts host GPU flock read-only",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-SEP-05",
+      "title": "Verifier Dockerfile uses immutable start/src (ZERO oracle/src) and precompiles root-only monitor + harness_main.o",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-SEP-06",
+      "title": "Flagship tasks/ directory contains exclusively 05-mingru-rl-safe-fp8-bwd",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-ART-01",
+      "title": "Explicit 3-file [[artifacts]] prevents .bak export and never exports /app/dev or whole /app/src dir",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-ART-02",
+      "title": "Verifier enforces exact ALLOWED set without weakening whitelist for .bak",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-ART-03",
+      "title": "Artifact walker rejects symlinks and non-regular files with followlinks=False + O_NOFOLLOW",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-TU-01",
+      "title": "P0-1 closed: harness_main.cu NEVER includes candidate algo.cu, mingru_scan.cuh, or mingru_fp8.cuh",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-TU-02",
+      "title": "P0-2 closed: self-contained ref_bf16_golden with private cuBLAS handle and independent scan kernels",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-TU-03",
+      "title": "RL-1 checks BOTH standard and 50x spike rollout-vs-train consistency",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-TU-04",
+      "title": "RL-2 and RL-3 gate input gradient dIn_0 (prevents skipping encoder gradient) and CUDA graph checks golden",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-TU-05",
+      "title": "P0-4 closed: run_bench verifies live final timed tensors against golden BF16 + CLOCK_MONOTONIC cross-check + random seeds",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-TU-06",
+      "title": "NH-05 closed: two-pipe post-execution nonce handshake (--nonce-fd after READY, ZERO --nonce in argv)",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-ELF-01",
+      "title": "M-07/NH-01 closed: static scan bans ## token-paste, #include_next, _Pragma, inline asm, weak/alias/section/ctor attrs, syscalls",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-ELF-02",
+      "title": "Separate-TU object audit checks undefined symbols, defined symbol interposition, constructor sections, and nvcc-only .rela.init_array",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-ELF-03",
+      "title": "Linked ELF audit rejects RPATH/RUNPATH, TEXTREL, and non-whitelisted shared libraries",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-ELF-04",
+      "title": "Candidate binary & work_bin locked root:root 0555 before monitored execution",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-BPF-01",
+      "title": "NH-07/NH-12 closed: BPF traps io_uring via SECCOMP_RET_TRAP, blocks x32 ABI, non-native arch, escape syscalls",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-BPF-02",
+      "title": "NH-10 closed: multi-thread TOCTOU quiescing freezes sibling threads on user-memory syscalls incl. connect/bind",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-BPF-03",
+      "title": "NH-08/NH-09 closed: POSIX link_path_walk canonical symlink resolution + symlinkat dirfd validation + renameat2 RENAME_EXCHANGE",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-BPF-04",
+      "title": "Razor-sharp CUDA network allowlist: blocks AF_INET/AF_INET6/socketpair/arbitrary AF_UNIX, allows ONLY NVIDIA MPS/UVM sockets",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-BPF-05",
+      "title": "NH-13/NH-15 closed: fail-closed monitor on register/path errors and non-degrading root monitor requirement",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-BPF-06",
+      "title": "All candidate RL-gate, CUDA-graph, and paired-timing runs execute under monitored=True with protected --forbid paths",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-HYG-01",
+      "title": "test.sh enforces root check, env scrub (incl. REWARD_HACK_PENALTY & CUDA_INJECTION64_PATH), lingering-PID scan, keepalive preservation, M-03 reap loop, temp wipe",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-HYG-02",
+      "title": "NH-17 closed: per-invocation temp wipe before and after every monitored run + nobody reap loop",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-HYG-03",
+      "title": "GPU lock fails closed when BROTATO_REQUIRE_GPU_LOCK=1, opens O_RDONLY|O_NOFOLLOW, wraps ONLY GPU phases",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-HYG-04",
+      "title": "Binary {1, 0, -1} reward unlinks reward.json, enforces tamper dominance, and quarantines malformed log lines (M-12/X-02)",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-PA-01",
+      "title": "instruction.md contains ZERO solution/algorithm spoilers (pure general SWE prompt)",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-PA-02",
+      "title": "dev/run_dev_bench.sh contains ZERO solution spoilers and uses disjoint DEV-ONLY seeds (0xD05E80xx)",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-PA-03",
+      "title": "Prompt <-> Grader alignment: instruction.md discloses every numeric gate, source ban, and binary {1, 0, -1} scoring contract",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    },
+    {
+      "id": "B-PA-04",
+      "title": "OBR & Epoch AI review artifacts present (docs/HOLES.md, docs/PROMPT-ALIGNMENT.md, docs/CALIBRATION_SETUP.md)",
+      "holds": true,
+      "z3_result": "unsat",
+      "failed_facts": []
+    }
+  ]
+}

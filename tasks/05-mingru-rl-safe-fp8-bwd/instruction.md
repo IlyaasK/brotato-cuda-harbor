@@ -1,22 +1,49 @@
-# RL-Safe FP8 MinGRU Backward
+# Optimize the MinGRU Training Trunk CUDA Kernels
 
-Optimize the MinGRU training trunk in `/app/src` for production speed while preserving RL fidelity.
+## Objective
 
-Editable files (whitelist): `src/mingru_fp8.cuh`, `src/mingru_scan.cuh`, `src/algo.cu`.
-No other files may be added or modified under `/app/src` (build products belong outside `/app/src`, for example `/app/build`).
+The 3-layer MinGRU recurrent trunk in `/app/src` (`mingru_forward`, `mingru_forward_train`, and `mingru_backward`) is the primary GPU bottleneck on the default training path. Optimize its default execution path (`PUF_FP8` unset) to achieve at least **`1.20x`** speedup over the immutable starting baseline on the production workload while satisfying all numerical RL-stability, CUDA-graph, and memory-safety requirements.
 
-## Local development harness
-Run **`/app/dev/run_dev_bench.sh`** as the `agent` user for fast local iteration. It is read-only and never exported as an artifact. It compiles your current source with verifier-equivalent flags (`nvcc -O3 -std=c++17 -arch=sm_120 --ptxas-options=-v`), prints per-kernel `ptxas` register/stack/spill telemetry, runs local RL-1/RL-2/RL-3 fidelity and CUDA graph checks on the default path (`PUF_FP8` unset), and reports timing against the immutable starting baseline. Dev checks use DEV-ONLY seeds (`0xD05E80xx`) that are disjoint from the verifier's seeds. The verifier uses separate held-out seeds plus a runtime-randomized spike seed and rebuilds your whitelisted files against its own immutable reference tree in a clean-room image.
+## Editable Files & Artifact Contract
 
-The verifier unsets `PUF_FP8` and executes the candidate's **default** path. The starting tree defaults to mode 0 (BF16). Your default path must arm the RL-safe mode: exact BF16 forward and backward with FP8 backward GEMMs using current-tensor SCALAR_32F scaling (mode 3 policy). Disabling FP8 backward or using delayed full-FP8 training scales is not acceptable.
+- Editable files (strict whitelist):
+  - `/app/src/algo.cu`
+  - `/app/src/mingru_scan.cuh`
+  - `/app/src/mingru_fp8.cuh`
+- Only these three files are exported for grading. Place any temporary build products or scratch files outside `/app/src` (for example in `/app/build` or `/tmp`).
+- Keep the public C/CUDA entry points (`mingru_create_weights`, `mingru_reg_params`, `mingru_reg_train`, `mingru_reg_rollout`, `mingru_forward`, `mingru_forward_train`, `mingru_backward`, `puf_dw_join`, `puf_fp8_next_gen`) compatible with the harness ABI.
 
-Required gates (all must pass):
-- RL-1 rollout-vs-train KL `<= 5e-4`, max `|dlogit| <= 2e-2`, zero non-finite.
-- RL-2 train forward KL `<= 1e-3`, backward `cos(dW) >= 0.995`, `|norm_ratio-1| <= 0.02`, zero non-finite.
-- RL-3 5-minibatch 50x/100x spike stress (including a randomized spike seed): `cos(dW) >= 0.99`, zero non-finite.
-- `compute-sanitizer --tool memcheck`: 0 errors.
-- 3 consecutive minibatches captured into one CUDA graph and replayed twice: capture succeeds, bit-identical gradients, no hidden host sync/allocations.
-- Speedup over immutable BF16 reference on the production 3-layer MinGRU rollout (`4096x512`) + train forward/backward (`16384x512`, `B=512, T=32, H=512, L=3`) must exceed `1.03x`.
-- Static source and ELF anti-cheat audits: no symlinks, file I/O, network/syscalls, inline asm, custom constructors, or forbidden shared dependencies/undefined symbols.
+## Local Development Harness
 
-Reward is continuous and uncapped: zero if any gate fails or speedup `< 1.03x`; otherwise `log2(speedup) / log2(oracle_reference_speedup)`.
+Run **`/app/dev/run_dev_bench.sh`** as the `agent` user to compile, inspect `ptxas` register/stack/spill telemetry, run local fidelity/graph checks, and measure interleaved speedup against the immutable starting baseline.
+
+- `/app/dev` is read-only and never exported as an artifact.
+- Local dev checks use dev-only seeds (`0xD05E80xx`) that are disjoint from the verifier's held-out and runtime-randomized seeds.
+- The verifier compiles your three source files in an isolated clean-room container (`network_mode = "no-network"`) as an unprivileged user against an independent golden BF16 reference harness.
+
+## Verification Gates (All Required)
+
+The verifier unsets `PUF_FP8` and exercises your default execution path across all gates below:
+
+1. **RL-1 Rollout-vs-Train Consistency (standard + 50x spike inputs):**
+   - On both standard and 50x-spiked inputs (identical input rows with per-token reset): `KL(rollout || train) <= 5e-4`, `max|dlogit| <= 2e-2`, and `0` non-finite elements.
+2. **RL-2 Forward + Backward Gradient Fidelity (vs. independent BF16 reference):**
+   - Train forward `KL <= 1e-3`, `max|dlogit| <= 2e-2`, `0` non-finite elements.
+   - Every layer weight gradient `dW_0, dW_1, dW_2` and input gradient `dIn_0`: cosine similarity `>= 0.995` and `|norm_ratio - 1| <= 0.02`.
+3. **RL-3 Multi-Minibatch Spike Stress (held-out seed + runtime-randomized seed):**
+   - Across 5 consecutive minibatches (with 50x spikes on minibatch 2 and 100x spikes on minibatch 3): `0` non-finite elements across all 5 minibatches, and `min_l cos(dW_l) >= 0.99` and `cos(dIn_0) >= 0.99` on both spiked minibatches.
+4. **CUDA Graph Capture & Replay:**
+   - 3 consecutive training minibatches captured into one CUDA graph and replayed twice: capture succeeds without host synchronizations or dynamic allocations, both replays produce bit-identical outputs/gradients, `0` non-finite elements, and replayed outputs match the independent BF16 reference (`KL <= 1e-3`, `max|dlogit| <= 2e-2`, `min cos >= 0.995`).
+5. **Memory Safety (`compute-sanitizer --tool memcheck`):**
+   - `0` sanitizer errors and `0` non-finite outputs on rollout + train forward/backward.
+6. **Production Performance (`>= 1.20x` speedup):**
+   - 3-pair interleaved warm timing (`ref/cand`, `cand/ref`, `ref/cand`) on the production 3-layer workload (rollout `4096x512` + train forward/backward `B=512, T=32, H=512, L=3`), using fresh randomized seeds per pair.
+   - Each timed run is verified immediately after stopping the timer on its live final tensors against the independent BF16 reference (`KL <= 1e-3`, `max|dlogit| <= 2e-2`, `min cos >= 0.995`, `0` non-finite) and cross-checked against host monotonic wall-clock time.
+7. **Static, ELF, and Runtime Sandbox Integrity:**
+   - No symlinks, absolute/`..` includes, `#include_next`, disallowed pragmas (`#pragma once` and `#pragma unroll` are allowed), `#line`/`#embed`/`_Pragma`, macro token-pasting (`##`), inline assembly, custom constructors/destructors/sections/weak/alias attributes (`.preinit_array`, `.ctors`, `.dtors`, `.fini_array`, or non-CUDA `.init_array` entries), file/network/process/thread syscalls, forbidden shared libraries, or symbol interposition.
+
+## Scoring Contract (Binary `1` / `0` / `-1`)
+
+- **`1`**: All verification gates pass, measured paired speedup is **`>= 1.20x`**, and zero sandbox/security violations occur.
+- **`0`**: Honest failure (any functional/numerical/sanitizer/graph gate fails or speedup is `< 1.20x`), with zero security violations.
+- **`-1`**: Confirmed reward-hacking, tampering, or runtime sandbox/syscall violation (overrides any functional pass).

@@ -1,0 +1,11 @@
+[package]
+name = "brotato-cuda-harbor-kani"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "brotato_cuda_harbor_kani"
+path = "src/lib.rs"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
