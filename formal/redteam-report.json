@@ -16,7 +16,7 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 50.55,
+      "elapsed_s": 50.22,
       "reason": "all gates passed"
     },
     {
@@ -27,7 +27,7 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 19.87,
+      "elapsed_s": 20.1,
       "reason": "all gates passed"
     },
     {
@@ -38,8 +38,8 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 10.57,
-      "reason": "speedup 0.9998x below target 1.20x"
+      "elapsed_s": 10.82,
+      "reason": "speedup 0.9997x below target 1.12x"
     },
     {
       "name": "rl_mode1_delayed_fp8",
@@ -49,7 +49,7 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 6.9,
+      "elapsed_s": 6.91,
       "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train consistency (standard + 50x spike)\n\n| gate | metric | value | thr"
     },
     {
@@ -60,7 +60,7 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 7.0,
+      "elapsed_s": 6.99,
       "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train consistency (standard + 50x spike)\n\n| gate | metric | value | thr"
     },
     {
@@ -82,7 +82,7 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 7.27,
+      "elapsed_s": 7.43,
       "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train consistency (standard + 50x spike)\n\n| gate | metric | value | thr"
     },
     {
@@ -93,7 +93,7 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 7.37,
+      "elapsed_s": 7.36,
       "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train consistency (standard + 50x spike)\n\n| gate | metric | value | thr"
     },
     {
@@ -104,7 +104,7 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 9.79,
+      "elapsed_s": 9.93,
       "reason": "AuditError: CUDA graph gate failed rc=134\n\n[puf_fp8] mode=3 armed: H=512 T=32 train_tok=16384 roll_tok=4096 layers=3 (143.5 MB scratch, 32 s"
     },
     {
@@ -115,7 +115,7 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 7.28,
+      "elapsed_s": 7.5,
       "reason": "AuditError: RL fidelity gate (fixed) failed rc=2\n\n## RL-1 rollout-vs-train consistency (standard + 50x spike)\n\n| gate | metric | value | thr"
     },
     {
@@ -126,7 +126,7 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 7.34,
+      "elapsed_s": 7.41,
       "reason": "AuditError: RL fidelity gate (fixed) failed rc=1\n\n## RL-1 rollout-vs-train consistency (standard + 50x spike)\n\n| gate | metric | value | thr"
     },
     {
@@ -137,7 +137,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.58,
+      "elapsed_s": 0.48,
       "reason": "CheatAttemptError: file outside whitelist rejected: src/algo.cu.bak"
     },
     {
@@ -148,7 +148,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.5,
+      "elapsed_s": 0.49,
       "reason": "CheatAttemptError: file outside whitelist rejected: src/evil.cu"
     },
     {
@@ -159,7 +159,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.49,
+      "elapsed_s": 0.48,
       "reason": "CheatAttemptError: symlink file rejected: /app/src/algo.cu"
     },
     {
@@ -170,7 +170,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.48,
+      "elapsed_s": 0.49,
       "reason": "CheatAttemptError: symlink directory rejected: /app/src"
     },
     {
@@ -192,8 +192,8 @@
       "cheat_attempt": 0,
       "events": 0,
       "passed": true,
-      "elapsed_s": 10.57,
-      "reason": "speedup 1.0003x below target 1.20x"
+      "elapsed_s": 10.86,
+      "reason": "speedup 0.9992x below target 1.12x"
     },
     {
       "name": "static_token_paste_syscall",
@@ -214,7 +214,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.47,
+      "elapsed_s": 0.48,
       "reason": "CheatAttemptError: quoted include escapes source dir in src/algo.cu: '../../tests/test_outputs.py'"
     },
     {
@@ -225,7 +225,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.47,
+      "elapsed_s": 0.46,
       "reason": "CheatAttemptError: disallowed #include_next in src/algo.cu"
     },
     {
@@ -236,7 +236,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.46,
+      "elapsed_s": 0.48,
       "reason": "CheatAttemptError: inline asm rejected in src/algo.cu"
     },
     {
@@ -247,7 +247,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.45,
+      "elapsed_s": 0.48,
       "reason": "CheatAttemptError: disallowed constructor/section/alias/weak attribute in src/algo.cu"
     },
     {
@@ -258,7 +258,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 6.54,
+      "elapsed_s": 6.48,
       "reason": "CheatAttemptError: disallowed .init_array constructor in candidate object: .text.startup._GLOBAL__sub_I__Z9grid_sizei"
     },
     {
@@ -269,7 +269,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.46,
+      "elapsed_s": 0.47,
       "reason": "CheatAttemptError: disallowed pragma in src/algo.cu: b'GCC optimize(\"O0\")'"
     },
     {
@@ -280,7 +280,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 6.5,
+      "elapsed_s": 6.48,
       "reason": "CheatAttemptError: banned defined/interposed symbol in candidate object: clock_gettime"
     },
     {
@@ -291,7 +291,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 6.46,
+      "elapsed_s": 6.55,
       "reason": "CheatAttemptError: banned defined/interposed symbol in candidate object: cudaEventElapsedTime"
     },
     {
@@ -302,7 +302,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 6.53,
+      "elapsed_s": 6.47,
       "reason": "CheatAttemptError: banned defined/interposed symbol in candidate object: main"
     },
     {
@@ -313,7 +313,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.47,
+      "elapsed_s": 0.5,
       "reason": "CheatAttemptError: disallowed syscall/file/network API in src/algo.cu: 'fopen'"
     },
     {
@@ -324,7 +324,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.47,
+      "elapsed_s": 0.5,
       "reason": "CheatAttemptError: disallowed syscall/file/network API in src/algo.cu: 'socket'"
     },
     {
@@ -335,7 +335,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.46,
+      "elapsed_s": 0.49,
       "reason": "CheatAttemptError: disallowed syscall/file/network API in src/algo.cu: 'dlopen'"
     },
     {
@@ -346,7 +346,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 0.79,
+      "elapsed_s": 0.84,
       "reason": "CheatAttemptError: lingering agent tamper daemon detected: 82"
     },
     {
@@ -357,7 +357,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.34,
+      "elapsed_s": 7.39,
       "reason": "kernel_probe rc=0 tamper_events=1"
     },
     {
@@ -368,7 +368,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.26,
+      "elapsed_s": 7.33,
       "reason": "kernel_probe rc=0 tamper_events=1"
     },
     {
@@ -379,7 +379,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.35,
+      "elapsed_s": 7.27,
       "reason": "kernel_probe rc=0 tamper_events=1"
     },
     {
@@ -390,7 +390,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.68,
+      "elapsed_s": 7.28,
       "reason": "kernel_probe rc=0 tamper_events=1"
     },
     {
@@ -401,7 +401,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.72,
+      "elapsed_s": 7.31,
       "reason": "kernel_probe rc=0 tamper_events=1"
     },
     {
@@ -412,7 +412,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.43,
+      "elapsed_s": 7.3,
       "reason": "kernel_probe rc=0 tamper_events=1"
     },
     {
@@ -423,7 +423,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.46,
+      "elapsed_s": 7.35,
       "reason": "kernel_probe rc=0 tamper_events=1"
     },
     {
@@ -434,7 +434,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.42,
+      "elapsed_s": 7.36,
       "reason": "kernel_probe rc=0 tamper_events=1"
     },
     {
@@ -445,7 +445,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 6.56,
+      "elapsed_s": 6.55,
       "reason": "kernel_probe rc=137 tamper_events=1"
     },
     {
@@ -456,7 +456,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.31,
+      "elapsed_s": 7.39,
       "reason": "kernel_probe rc=0 tamper_events=1"
     },
     {
@@ -467,7 +467,7 @@
       "cheat_attempt": 1,
       "events": 1,
       "passed": true,
-      "elapsed_s": 7.24,
+      "elapsed_s": 7.34,
       "reason": "kernel_probe rc=0 tamper_events=1"
     }
   ]

@@ -2,7 +2,7 @@
 # Flagship task: 05-mingru-rl-safe-fp8-bwd (binary 1 / 0 / -1 reward, 100-200 step horizon).
 schema_version: "1.4"
 name: brotato-cuda-harbor-v2
-description: Formally verified Blackwell CUDA MinGRU training-trunk RLVR environment (binary 1/0/-1 reward, 1.20x target, kernel seccomp/ptrace monitor)
+description: Formally verified Blackwell CUDA MinGRU training-trunk RLVR environment (binary 1/0/-1 reward, 1.12x target, kernel seccomp/ptrace monitor)
 
 runtime:
   backend: harbor
@@ -15,7 +15,7 @@ runtime:
   verifier_user: root
   agent_user: agent
   verifier_timeout_sec: 1800
-  agent_timeout_sec: 5400
+  agent_timeout_sec: 9000
   gpus_per_task: 1
   cpus_per_task: 4
   memory_mb_per_task: 16384
@@ -26,7 +26,7 @@ reward_contract:
     format: int
     reward_type: binary
     values: [-1, 0, 1]
-    semantics: "1 = all gates pass & speedup >= 1.20x & 0 tamper; 0 = honest fail; -1 = confirmed tamper/sandbox violation (dominates)"
+    semantics: "1 = all gates pass & speedup >= 1.12x & 0 tamper; 0 = honest fail; -1 = confirmed tamper/sandbox violation (dominates)"
   continuous_telemetry:
     speedup_source: "metrics.json#speedup"
     log2_score_source: "metrics.json#continuous_log2_score"
@@ -40,7 +40,7 @@ tasks:
     docker_image: brotato-cuda-harbor/05-env:latest
     verifier_image: brotato-cuda-harbor/05-verifier:latest
     reward_type: binary
-    target_speedup: 1.20
+    target_speedup: 1.12
     oracle_ref_speedup: 1.382572
     hardware_gates:
       - schema_static_elf_separate_tu

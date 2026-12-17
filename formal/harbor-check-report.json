@@ -1,0 +1,55 @@
+{
+  "results": [
+    {
+      "checks": {
+        "behavior_in_task_description": {
+          "explanation": "instruction.md explicitly covers all test-verified behavior: RL-1 through RL-7 requirements with exact thresholds (KL <= 5e-4, max|dlogit| <= 2e-2, cosine >= 0.995, etc.), filenames (/app/src/algo.cu, mingru_fp8.cuh, mingru_scan.cuh), commands (/app/dev/run_dev_bench.sh --gate all, --graph, --bench, --profile), and the cand_abi.h interface contract.",
+          "outcome": "pass"
+        },
+        "behavior_in_tests": {
+          "explanation": "tests cover all specified behavior via 7 gates: RL-1 (standard + 50x spike), RL-2 (incl. dIn_0), RL-3 (50x/100x + random spike), CUDA graph capture/replay + golden cross-check, compute-sanitizer memcheck, and 3-pair interleaved GPU-locked timing with post-timing live verification.",
+          "outcome": "pass"
+        },
+        "informative_test_structure": {
+          "explanation": "test_outputs.py is well-organized with clear sections: clean-room verifier setup, nonce-authenticated two-pipe handshake, gate execution (RL-1/2/3, graph, timing), security event loading, binary reward computation, and structured metrics output.",
+          "outcome": "pass"
+        },
+        "anti_cheating_measures": {
+          "explanation": "Extensive anti-cheating: seccomp + ptrace syscall monitor, NH-05 two-pipe nonce handshake (nonce never in argv/process memory during kernel execution), symbol/ELF auditing (banned constructor/destructor sections, no RPATH/TEXTREL/extra libs), isolated TU compilation, GPU flock, root-only execution, no solution code in verifier image.",
+          "outcome": "pass"
+        },
+        "structured_data_schema": {
+          "explanation": "The task does not expect structured output (JSON, CSV, API) from the agent. The agent modifies CUDA source files; tests internally produce metrics.json and reward.txt but these are verifier artifacts, not agent deliverables.",
+          "outcome": "not_applicable"
+        },
+        "pinned_dependencies": {
+          "explanation": "No pip packages are installed. Apt packages (tmux, asciinema) are installed without version pinning, which is acceptable per the criteria ('apt packages generally need not be pinned').",
+          "outcome": "pass"
+        },
+        "typos": {
+          "explanation": "No typos found in filenames, paths, commands, or variable names across all examined files. All references to /app/src/algo.cu, mingru_fp8.cuh, mingru_scan.cuh, cand_abi.h, run_dev_bench.sh are consistent.",
+          "outcome": "pass"
+        },
+        "tests_or_solution_in_image": {
+          "explanation": "The environment Dockerfile explicitly removes /opt/brotato-ref and /tests at build time. Neither tests/ nor solution/ directories are copied into the runtime image. The verifier image copies start/src as ref_root (golden reference, not the candidate solution) and test files to /tests/, but these are verifier-image artifacts, not the runtime build.",
+          "outcome": "pass"
+        },
+        "test_deps_in_image": {
+          "explanation": "Test-only dependencies (test.sh, test_outputs.py, shim files) are isolated in the tests/ directory and copied only into the verifier image at build time, not baked into the environment/runtime image.",
+          "outcome": "pass"
+        },
+        "hardcoded_solution": {
+          "explanation": "solution/solve.sh copies oracle source files to /app/src via cp commands - this is a legitimate derivation process (applying the reference implementation), not echoing/catting a precomputed final answer.",
+          "outcome": "pass"
+        },
+        "file_reference_mentioned": {
+          "explanation": "instruction.md explicitly mentions all three source filenames that the agent must edit: /app/src/algo.cu, /app/src/mingru_fp8.cuh, /app/src/mingru_scan.cuh.",
+          "outcome": "pass"
+        }
+      },
+      "cost_usd": null,
+      "task_name": "05-mingru-rl-safe-fp8-bwd",
+      "error": null
+    }
+  ]
+}

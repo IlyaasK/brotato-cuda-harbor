@@ -31,7 +31,11 @@ TASK = REPO / "tasks/05-mingru-rl-safe-fp8-bwd"
 
 def _run(cmd: list[str], *, cwd: Path = REPO, timeout: int = 900) -> dict:
     t0 = time.monotonic()
-    cp = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, timeout=timeout)
+    env = os.environ.copy()
+    cargo_bin = os.path.expanduser("~/.cargo/bin")
+    if cargo_bin not in env.get("PATH", ""):
+        env["PATH"] = f"{cargo_bin}:{env.get('PATH', '')}"
+    cp = subprocess.run(cmd, cwd=str(cwd), env=env, capture_output=True, text=True, timeout=timeout)
     return {
         "cmd": " ".join(cmd),
         "rc": cp.returncode,

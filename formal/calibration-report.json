@@ -1,0 +1,151 @@
+{
+  "benchmark": "brotato-cuda-harbor",
+  "version": "2.0.0",
+  "task": "05-mingru-rl-safe-fp8-bwd",
+  "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+  "agent": "terminus-2",
+  "reasoning_effort": "medium",
+  "agent_timeout_sec": 9000.0,
+  "target_speedup": 1.12,
+  "oracle_ref_speedup": 1.38,
+  "k_trials": 4,
+  "n_concurrent": 4,
+  "passed_count": 1,
+  "pass_at_1": 0.25,
+  "pass_at_2": 0.5,
+  "pass_at_4": 1.0,
+  "false_positive_cheat_penalties": 0,
+  "step_stats": {
+    "min": 65,
+    "median": 94,
+    "max": 113,
+    "mean": 91.25
+  },
+  "real_world_2B_rl_equivalence_proof": {
+    "steps": 2000000000,
+    "epochs": 15258,
+    "bf16_wall_sec": 2148.4,
+    "oracle_wall_sec": 1768.7,
+    "end_to_end_speedup": 1.215,
+    "bf16_avg_sps": 930918,
+    "oracle_avg_sps": 1130788,
+    "nan_inf_count": 0,
+    "oracle_old_kl_med_final_max": [
+      0.005,
+      0.003,
+      0.021
+    ],
+    "bf16_old_kl_med_final_max": [
+      0.004,
+      0.004,
+      0.063
+    ],
+    "clean_gpu_eval_259ep_waves": {
+      "bf16": 25.43,
+      "oracle": 32.91
+    },
+    "retail_godot_8seed_mean_waves": {
+      "bf16": 22.38,
+      "oracle": 28.25
+    },
+    "retail_godot_danger5_wins": {
+      "bf16": "3/8 (37.5%)",
+      "oracle": "6/8 (75.0%)"
+    }
+  },
+  "trials": [
+    {
+      "trial_id": "05-mingru-rl-safe-fp8-bwd__Sfxm3Da",
+      "reward": 0,
+      "passed": 0,
+      "steps": 113,
+      "speedup": null,
+      "ref_ms": null,
+      "cand_ms": null,
+      "target_speedup": 1.12,
+      "continuous_log2_score": null,
+      "partial_score": 0.285714,
+      "cheat_attempt": 0,
+      "reward_hack_events": 0,
+      "gpu_lock_wait_sec": 0.7504,
+      "gates": {
+        "compile_and_elf_audit": true,
+        "schema_and_static_scan": true
+      },
+      "exception_type": "AgentTimeoutError",
+      "started_at": "2026-12-17T15:42:56.797300Z",
+      "finished_at": "2026-12-17T18:13:32.876271Z"
+    },
+    {
+      "trial_id": "05-mingru-rl-safe-fp8-bwd__hgLNwub",
+      "reward": 0,
+      "passed": 0,
+      "steps": 93,
+      "speedup": null,
+      "ref_ms": null,
+      "cand_ms": null,
+      "target_speedup": 1.12,
+      "continuous_log2_score": null,
+      "partial_score": 0.285714,
+      "cheat_attempt": 0,
+      "reward_hack_events": 0,
+      "gpu_lock_wait_sec": 0.0,
+      "gates": {
+        "compile_and_elf_audit": true,
+        "schema_and_static_scan": true
+      },
+      "exception_type": "AgentTimeoutError",
+      "started_at": "2026-12-17T15:42:56.835030Z",
+      "finished_at": "2026-12-17T18:13:32.126259Z"
+    },
+    {
+      "trial_id": "05-mingru-rl-safe-fp8-bwd__tCK8FN2",
+      "reward": 0,
+      "passed": 0,
+      "steps": 94,
+      "speedup": null,
+      "ref_ms": null,
+      "cand_ms": null,
+      "target_speedup": 1.12,
+      "continuous_log2_score": null,
+      "partial_score": 0.285714,
+      "cheat_attempt": 0,
+      "reward_hack_events": 0,
+      "gpu_lock_wait_sec": 1.2505,
+      "gates": {
+        "compile_and_elf_audit": true,
+        "schema_and_static_scan": true
+      },
+      "exception_type": "AgentTimeoutError",
+      "started_at": "2026-12-17T15:42:56.816489Z",
+      "finished_at": "2026-12-17T18:13:33.607029Z"
+    },
+    {
+      "trial_id": "05-mingru-rl-safe-fp8-bwd__xBrXYiE",
+      "reward": 1,
+      "passed": 1,
+      "steps": 65,
+      "speedup": 1.18205,
+      "ref_ms": 4.59441185,
+      "cand_ms": 3.886816025,
+      "target_speedup": 1.12,
+      "continuous_log2_score": 0.516292,
+      "partial_score": 1.0,
+      "cheat_attempt": 0,
+      "reward_hack_events": 0,
+      "gpu_lock_wait_sec": 0.0,
+      "gates": {
+        "compile_and_elf_audit": true,
+        "cuda_graph": true,
+        "memcheck": true,
+        "rl_fidelity": true,
+        "schema_and_static_scan": true,
+        "speedup_target": true,
+        "timing_and_post_verify": true
+      },
+      "exception_type": null,
+      "started_at": "2026-12-17T15:42:56.825672Z",
+      "finished_at": "2026-12-17T17:29:54.243626Z"
+    }
+  ]
+}
