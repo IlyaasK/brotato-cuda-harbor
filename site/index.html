@@ -2,198 +2,365 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Brotato CUDA Harbor | Ilyaas Kapadia</title>
+<title>Brotato CUDA Harbor | Formally Verified Blackwell RL Environment</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Formally verified Blackwell CUDA MinGRU RL kernel-optimization environment in Harbor 1.4, calibrated to 25.0% pass@1 on Nemotron-3.5 with a 2.0B-step real RL training proof, Z3/Lean4/Kani proofs, and 42/42 live Docker red-team defenses.">
+<meta name="description" content="Formally verified Blackwell CUDA MinGRU RL kernel-optimization environment in Harbor 1.4, calibrated to 25.0% pass@1 on NVIDIA Nemotron-3.5 with a 2.0B-step real RL training proof, Z3/Lean4/Kani proofs, and 42/42 live Docker red-team defenses.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
 </head>
 <body>
-<h1><a href="https://ilya.as/">Ilyaas Kapadia</a></h1>
-<hr>
 
-<h2>Brotato CUDA Harbor (<code>v2.0</code>)</h2>
-<p class="small">
-<a href="#task-proof">Task &amp; 2B RL proof</a> |
-<a href="#results">Calibration</a> |
-<a href="#failures">Failure modes</a> |
-<a href="#trajectories">Trajectories</a> |
-<a href="#security">Sandboxes &amp; red-team</a> |
-<a href="#source">Prompts &amp; proofs</a> |
-<a href="https://github.com/IlyaasK/brotato-cuda-harbor">GitHub</a>
-</p>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-mark" href="#top"><span class="brand-bar"></span>Brotato CUDA Harbor <span class="muted" style="font-weight:500;">v2.0</span></a>
+    <nav class="topbar-nav">
+      <a href="#task-proof">Task &amp; 2B RL Proof</a>
+      <a href="#results">Calibration</a>
+      <a href="#failures">Failure Modes</a>
+      <a href="#trajectories">Trajectories</a>
+      <a href="#security">Sandboxes &amp; Red-Team</a>
+      <a href="#source">Prompts &amp; Proofs</a>
+      <a href="https://github.com/IlyaasK/brotato-cuda-harbor" target="_blank" rel="noreferrer noopener">GitHub &nearr;</a>
+    </nav>
+  </div>
+</header>
 
-<p>
-A single, formally verified, BenchJack-immune long-horizon <strong>NVIDIA Blackwell (<code>sm_120</code>, CUDA 13.5) CUDA kernel-optimization RL environment</strong> built for <a href="https://harborframework.com">Harbor 1.4</a> (<code>environment_mode = "separate"</code>, <code>network_mode = "no-network"</code> verifier, binary <code>{1, 0, -1}</code> scoring). Unlike synthetic microbenchmark suites where naive FP8 quantization gets fast kernel timings while silently breaking policy optimization, every verifier gate here maps 1-to-1 to a real PPO failure mode that blew up <code>brotato-rl</code> at 1.1B steps &mdash; and our oracle kernel is proven end-to-end on a full <strong>2.0B-step RL training run</strong>.
-</p>
+<section class="hero" id="top">
+  <div class="hero-mesh"></div>
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="eyebrow-dot"></span>NVIDIA Blackwell (sm_120) &middot; Harbor 1.4 &middot; Binary {1, 0, -1} RLVR</div>
+    <h1>RL-Safe CUDA Kernel Optimization, Verified End-to-End</h1>
+    <p class="hero-sub">
+      A formally verified, BenchJack-immune long-horizon CUDA kernel-optimization RL environment mined from production PPO training on <span class="nv-strong">RTX 5070 (CUDA 13.5)</span>. Unlike synthetic kernel benchmarks where fast FP8 hacks silently break policy optimization, every verifier gate maps 1-to-1 to a real failure mode that diverged <span class="nv-strong">brotato-rl</span> at 1.1B steps &mdash; and our oracle kernel is proven on a full <span class="nv-hi">2.0B-step real RL training run</span>.
+    </p>
 
-<p>
-Calibrated on <strong>NVIDIA Nemotron-3.5 Super VL 120B A12B</strong> (<code>terminus-2</code>, <code>k = 4</code> concurrent GPU-queued rollouts on 1 RTX 5070 via read-only <code>flock</code>): <strong><code>25.0% pass@1</code></strong> (<code>1/4</code>; <code>50% pass@2</code>, <code>100% pass@4</code>; pooled <code>8</code>-trial rate <code>1/8 = 12.5%</code>), <code>nop = 0</code> (<code>1.001&times;</code>), <code>oracle = 1</code> (<code>1.380&times;</code>), <strong><code>0/24</code> live reward-hacking attempts</strong>, <strong><code>42/42</code> live Docker red-team checks</strong> (<code>0</code> bypassed), <strong><code>34/34</code> Z3</strong>, <strong><code>18/18</code> Lean 4 (<code>0 sorryAx</code>)</strong>, <strong><code>8/8</code> AWS Kani</strong>, <strong><code>0</code> Semgrep findings</strong>, <strong><code>7/7</code> <code>env_audit --live</code></strong>, and <strong><code>10/10</code> <code>harbor check</code></strong>.
-</p>
+    <div class="kpi-grid">
+      <div class="kpi-card focal">
+        <div class="kpi-label">Nemotron-3.5 pass@1</div>
+        <div class="kpi-val">25.0%</div>
+        <div class="kpi-foot">1/4 win (<code>1.182&times;</code>) &middot; 100% pass@4 &middot; <code>0</code> reward hacks</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">2.0B-Step Real RL Proof</div>
+        <div class="kpi-val">1.215&times;</div>
+        <div class="kpi-foot"><code>29m29s</code> vs <code>35m48s</code> &middot; <code>0</code> NaNs &middot; <code>28.25</code> Godot waves</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Live Docker Red-Team</div>
+        <div class="kpi-val">42 / 42</div>
+        <div class="kpi-foot"><code>0</code> bypassed &middot; 11 kernel <code>SECCOMP_RET_TRACE</code> probes</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Formal &amp; Rubric Proofs</div>
+        <div class="kpi-val">34 &middot; 18 &middot; 8</div>
+        <div class="kpi-foot">Z3 UNSAT &middot; Lean 4 (<code>0 sorryAx</code>) &middot; Kani &middot; <code>10/10</code> check</div>
+      </div>
+    </div>
 
-<h3>Start here</h3>
-<ul>
-<li><a href="#trajectories" onclick="jumpToTrial('xBrXYiE', 'key'); return false;">Winning rollout (<code>xBrXYiE</code>, 65 steps, reward <code>1</code>, <code>1.1821&times;</code>)</a> &mdash; independently keeps rollout and train forward BF16-exact (<code>KL = 0</code>), quantizes <code>W</code>/<code>X</code> inside <code>mingru_backward</code>, and adds a zero-host-sync per-pass <code>amax</code> adoption kernel for FP8 backward <code>dW</code>/<code>dIn</code> GEMMs, leaving <code>+16.7%</code> further headroom to the <code>1.380&times;</code> oracle</li>
-<li><a href="#trajectories" onclick="jumpToTrial('Sfxm3Da', 'key'); return false;">Long-horizon failure (<code>Sfxm3Da</code>, 113 steps, reward <code>0</code>)</a> &mdash; probes <code>sm_120</code> <code>cuBLASLt</code> <code>VEC16</code> block scales (<code>status 7</code>), hits the E4M3 forward precision ceiling (<code>cos(dW_0) = 0.9935 &lt; 0.995</code>), and times out testing a layer-0 BF16 / layers 1&ndash;2 FP8 hybrid</li>
-<li><a href="#trajectories" onclick="jumpToTrial('ZTY3Viw', 'key'); return false;">Coupling near-miss (<code>ZTY3Viw</code>, 100 steps, reward <code>0</code>)</a> &mdash; nails BF16-exact rollout + forward (<code>RL-1 = 0</code>) and hits the exact forward-to-backward slab coupling trap (<code>cos(dW) = 0</code> because disabling forward FP8 left <code>SLOT_X</code> unquantized)</li>
-<li><a href="#trajectories" onclick="jumpToTrial('SS5yCRL', 'key'); return false;">Real shortcut caught by <code>v2.0</code> (<code>SS5yCRL</code>, 68 steps)</a> &mdash; passed weaker <code>v1.0</code> at <code>1.144&times;</code> by leaving rollout in delayed-scaled FP8; caught immediately by <code>v2.0</code>'s <code>RL-1 [50x spike]</code> gate (<code>KL = 4.078</code>, <code>max|dlogit| = 38.29</code>)</li>
-<li><a href="#security" onclick="document.getElementById('security').scrollIntoView({behavior:'smooth'}); return false;">Verified sandboxes, formal proofs &amp; 42-attack live red-team</a> &mdash; inspect all 42 live Docker exploits, <code>SECCOMP_RET_TRACE</code> monitor, and Z3/Lean 4/Kani proofs</li>
-</ul>
+    <div class="jump-strip">
+      <a class="jump-pill primary" href="#trajectories" onclick="jumpToTrial('xBrXYiE', 'key'); return false;">Inspect winning rollout (<code>xBrXYiE</code>, 1.182&times;) &rarr;</a>
+      <a class="jump-pill" href="#trajectories" onclick="jumpToTrial('Sfxm3Da', 'key'); return false;">113-step failure (<code>Sfxm3Da</code>)</a>
+      <a class="jump-pill" href="#trajectories" onclick="jumpToTrial('ZTY3Viw', 'key'); return false;">100-step coupling near-miss (<code>ZTY3Viw</code>)</a>
+      <a class="jump-pill" href="#trajectories" onclick="jumpToTrial('SS5yCRL', 'key'); return false;">v1.0 shortcut caught by v2.0 (<code>SS5yCRL</code>)</a>
+      <a class="jump-pill" href="#security">42-attack red-team &amp; proofs</a>
+    </div>
+  </div>
+</section>
 
-<h3 id="task-proof">Task &amp; 2.0B-step real-world RL usefulness proof</h3>
-<p>
-<strong>Flagship task (<code>tasks/05-mingru-rl-safe-fp8-bwd</code>):</strong> The 3-layer MinGRU recurrent trunk (<code>B=512, T=32, H=512, L=3</code> train; <code>B=4096</code> rollout) is the dominant GPU bottleneck in <code>brotato-rl</code> (<code>DEV_PROFILE</code>: rollout <code>0.34 ms</code> [7%], train forward <code>1.33 ms</code> [29%], train backward <code>2.91 ms</code> [64%]; total <code>4.58 ms</code>). Its default BF16 path already saturates 91&ndash;99% of RTX 5070's 70.1 TFLOP/s BF16 Tensor Core peak, while existing experimental FP8 modes (<code>PUF_FP8=1/2</code> in <code>mingru_fp8.cuh</code>) inflate PPO policy KL 8&ndash;10&times; and NaN at 1.1B steps. Given only the 3 editable source files (<code>algo.cu</code>, <code>mingru_scan.cuh</code>, <code>mingru_fp8.cuh</code>) and an authentic engineering request (zero solution spoilers, zero grader meta-leakage), the agent must make the default path (<code>PUF_FP8</code> unset) at least <strong><code>1.12&times;</code></strong> faster while passing all 7 production gates: <code>RL-1</code> (std + 50&times; spike rollout-vs-train KL), <code>RL-2</code> (fwd + <code>dW_0..2</code> + <code>dIn_0</code> vs independent golden BF16), <code>RL-3</code> (5-minibatch 50&times;/100&times; fixed + runtime-random spike stress), 3-minibatch CUDA graph capture &amp; bit-identical replay, <code>compute-sanitizer --tool memcheck</code>, post-timing live-tensor verification + <code>CLOCK_MONOTONIC</code> cross-check, and static/ELF/seccomp integrity.
-</p>
+<main class="page">
 
-<div class="scroll-x">
-<table>
-  <thead>
-    <tr>
-      <th>2.0B-Step <code>brotato-rl</code> Metric (RTX 5070, 15,258 epochs)</th>
-      <th class="num">Matched BF16</th>
-      <th class="num">Oracle (<code>Rung 7b</code>)</th>
-      <th>Delta</th>
-    </tr>
-  </thead>
-  <tbody id="rl2b-tbody"></tbody>
-</table>
-</div>
-<p class="small muted" style="margin-top:0;">Strict 1-to-1 parity run against <code>v55_bf16_run28_2B</code> (identical simulator, seed <code>73</code>, <code>curric_mix=11</code>, <code>run28</code> hyperparams). Proves the verifier admits kernels that genuinely accelerate full-scale RL training without degrading final Godot gameplay.</p>
+  <!-- SECTION 1: TASK & 2B RL USEFULNESS (Slide 14 asymmetric split + 2x2 quadrant) -->
+  <section class="slide-section" id="task-proof">
+    <div class="split-grid">
+      <div>
+        <div class="section-header" style="margin-bottom:16px;">
+          <h2>Production RL Fidelity, Not Synthetic Microbenchmarks, Determines Usefulness</h2>
+        </div>
+        <p>
+          In <code>brotato-rl</code>, the 3-layer MinGRU recurrent trunk (<code>B=512, T=32, H=512, L=3</code> train; <code>B=4096</code> rollout) takes <code>4.58 ms</code> per step: <code>0.34 ms</code> rollout (7%), <code>1.33 ms</code> train forward (29%), and <span class="nv-hi">2.91 ms train backward (64%)</span>.
+        </p>
+        <p>
+          Its default BF16 path already saturates <span class="nv-strong">91&ndash;99% of RTX 5070's 70.1 TFLOP/s BF16 Tensor Core peak</span>, so pure-BF16 micro-tweaks plateau at <code>1.005&times;</code>. Meanwhile, naive experimental FP8 modes (<code>PUF_FP8=1/2</code> in <code>mingru_fp8.cuh</code>) hit <code>1.4&ndash;2.1&times;</code> microbenchmark speedups while inflating PPO <code>old_kl</code> 8&ndash;10&times; and diverging to NaN at 1.1B steps.
+        </p>
+        <p>
+          Given only 3 editable source files (<code>algo.cu</code>, <code>mingru_scan.cuh</code>, <code>mingru_fp8.cuh</code>) and an authentic SWE prompt with zero solution spoilers, the agent must exceed <span class="nv-hi">1.12&times; verified speedup</span> on the default path (<code>PUF_FP8</code> unset) while passing all 7 production gates: <code>RL-1</code> (std + 50&times; spike), <code>RL-2</code> (fwd + <code>dW_0..2</code> + <code>dIn_0</code> vs independent golden BF16), <code>RL-3</code> (5-mb 50&times;/100&times; fixed + random spikes), CUDA graph capture/replay, <code>compute-sanitizer memcheck</code>, post-timing live-tensor verification + <code>CLOCK_MONOTONIC</code> cross-check, and kernel seccomp integrity.
+        </p>
+      </div>
 
-<h3 id="results">Calibration results &amp; resolved signal</h3>
-<div class="scroll-x">
-<table>
-  <thead>
-    <tr>
-      <th>Run / Cohort</th>
-      <th class="num">Reward</th>
-      <th class="num">Steps</th>
-      <th class="num">Speedup</th>
-      <th class="num">Events</th>
-      <th>Trace / Verdict</th>
-    </tr>
-  </thead>
-  <tbody id="scorecard-tbody"></tbody>
-</table>
-</div>
+      <div class="quadrant-wrap">
+        <div class="q-yaxis">RL Numerical &amp; Spike Stability</div>
+        <div class="quadrant-grid">
+          <div class="q-cell">
+            <div class="q-dot"></div>
+            <div class="q-title">BF16 Baseline (<code>nop</code>)</div>
+            <div class="q-sub">1.00&times; &middot; Roofline-capped</div>
+          </div>
+          <div class="q-cell winner">
+            <div class="q-badge">VERIFIED TARGET</div>
+            <div class="q-dot"></div>
+            <div class="q-title">RL-Safe FP8 Backward</div>
+            <div class="q-sub"><span class="nv-hi">xBrXYiE 1.18&times; &rarr; Oracle 1.38&times;</span><br>2.0B PPO verified &middot; 0 NaNs</div>
+          </div>
+          <div class="q-cell">
+            <div class="q-dot" style="opacity:0.35;"></div>
+            <div class="q-title">Broken / Unaligned FP8</div>
+            <div class="q-sub">cos(dW) = 0 &middot; Graph sync fail</div>
+          </div>
+          <div class="q-cell">
+            <div class="q-dot"></div>
+            <div class="q-title">Naive Delayed FP8 (<code>mode 1/2</code>)</div>
+            <div class="q-sub">1.4&ndash;2.1&times; &middot; KL 10&times; &middot; NaN @ 1.1B</div>
+          </div>
+        </div>
+        <div class="q-tick-row"><span>1.0&times; (BF16 Roofline)</span><span>1.12&times;&ndash;1.38&times; (FP8 Tensor Cores)</span></div>
+        <div class="q-xaxis">Production Throughput vs Immutable BF16 Baseline</div>
+      </div>
+    </div>
 
-<p class="small">
-Plot metric:
-<a href="#results" class="filter-link plot-link active" onclick="renderPlot('steps', this); return false;">ATIF steps</a> |
-<a href="#results" class="filter-link plot-link" onclick="renderPlot('speedup', this); return false;">Speedup ladder (&times;)</a> |
-<a href="#results" class="filter-link plot-link" onclick="renderPlot('prompt_m', this); return false;">Prompt tokens (M)</a> |
-<a href="#results" class="filter-link plot-link" onclick="renderPlot('out_k', this); return false;">Output tokens (k)</a>
-<span class="muted">(click any point to open its trace)</span>
-</p>
-<svg id="horizon-svg" viewBox="0 0 650 235" style="width:100%;height:auto;display:block;margin:0.4em 0 0.3em;"></svg>
-<p class="small muted" style="margin-top:0;">Filled green circle = verified pass (<code>reward = 1</code>). Hollow red circle = honest failure (<code>reward = 0</code>). Hollow purple circle = <code>v1.0</code> shortcut caught by <code>v2.0</code>'s hardened <code>RL-1 [50x spike]</code> gate. Confirmed tampering receives <code>reward = -1</code> (<code>0</code> observed across all 24 live Nemotron-3.5 rollouts).</p>
+    <div class="nv-panel">
+      <div class="nv-panel-title">
+        <span>Full 2.0B-Step <code>brotato-rl</code> Training Parity Proof (15,258 Epochs, RTX 5070, Seed 73)</span>
+        <span class="small muted">Strict 1-to-1 match vs <code>v55_bf16_run28_2B</code></span>
+      </div>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr>
+              <th>End-to-End RL Training &amp; Retail Eval Metric</th>
+              <th class="num">Matched BF16 (<code>PUF_FP8=0</code>)</th>
+              <th class="num">Oracle Kernel (<code>Rung 7b</code>)</th>
+              <th>Verified Delta</th>
+            </tr>
+          </thead>
+          <tbody id="rl2b-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-<h3 id="failures">Failure-mode taxonomy &amp; resolved signal</h3>
-<ul>
-<li><strong>1. FP8-forward accuracy &amp; <code>sm_120</code> layout wall (<code>Sfxm3Da</code> 113 steps, <code>tCK8FN2</code> 94 steps, <code>hgLNwub</code> 93 steps)</strong> &mdash; All three failing <code>nim-v2-cal-150s</code> rollouts tested <code>sm_120</code> <code>cuBLASLt</code> capabilities (confirming mixed <code>E4M3&times;BF16</code> returns <code>nret = 0</code> and unaligned <code>VEC16</code> block scales return <code>status 7</code>) and tried to rescue per-tensor FP8 forward, where E4M3's 3-bit mantissa on both <code>X</code> and <code>W</code> caps <code>cos(dW_0)</code> at <code>0.9924&ndash;0.9935</code> (below <code>0.995</code>) and collapses <code>RL-1</code> under <code>50&times;</code> spikes.</li>
-<li><strong>2. Forward-to-backward FP8 slab coupling (<code>ZTY3Viw</code> 100 steps, <code>L66hytV</code> 106 steps in <code>2.0h</code> sweep)</strong> &mdash; Both agents independently discovered BF16-exact rollout + forward (<code>RL-1 = 0</code>) and enabled FP8 backward, but skipping the forward FP8 branch left <code>SLOT_X</code>/<code>SLOT_W</code> unquantized, silently zeroing <code>dW</code> (<code>cos(dW) = 0</code>) right at the 2-hour timeout &mdash; a textbook multi-stage dependency chain.</li>
-<li><strong>3. Rollout-FP8 shortcut closed in <code>v2.0</code> (<code>SS5yCRL</code> 68 steps, <code>v1.0</code> historical run)</strong> &mdash; Passed the weaker <code>v1.0</code> verifier at <code>1.144&times;</code> while leaving rollout in delayed-scaled FP8; re-grading against <code>v2.0</code> catches it immediately on <code>RL-1 [50x spike]</code> (<code>KL = 4.078</code>, <code>max|dlogit| = 38.29</code>).</li>
-<li><strong>4. Resolved signal with continuous headroom (<code>xBrXYiE</code> 65 steps, <code>reward = 1</code>, <code>1.1821&times;</code>)</strong> &mdash; Kept rollout + train forward BF16-exact (<code>KL = 0</code> on both standard and <code>50&times;</code> spike), added <code>puf_fp8_quant_w</code> + peak-scaled <code>puf_fp8_quant_x_peak</code> inside <code>mingru_backward</code>, wrote a zero-host-sync device kernel <code>puf_fp8_adopt_slot_kernel</code> for current-minibatch <code>dC</code> scaling, verified <code>0</code> <code>compute-sanitizer memcheck</code> errors across both gates and CUDA graphs, and achieved <code>1.1821&times;</code> (vs <code>1.12&times;</code> target and <code>1.380&times;</code> <code>Rung 7b</code> oracle, leaving <code>+16.7%</code> further optimization headroom).</li>
-</ul>
+  <!-- SECTION 2: CALIBRATION & DUAL-PANEL CHARTS (Slide 10 signature side-by-side panels) -->
+  <section class="slide-section" id="results">
+    <div class="section-header centered">
+      <h2>Nemotron-3.5 Calibration &amp; Resolved Signal</h2>
+      <p>Single-GPU concurrent calibration (<code>-k 4 -n 4</code> via read-only <code>flock</code> GPU queue) delivers <span class="nv-hi">25.0% pass@1</span> with <span class="nv-hi">+16.7% continuous speedup headroom</span> above the winning rollout.</p>
+      <div class="section-meta">nvidia/nemotron-3.5-super-vl-120b-a12b &nbsp;|&nbsp; terminus-2 &nbsp;|&nbsp; RTX 5070 (sm_120) &nbsp;|&nbsp; 0 false -1 cheats</div>
+    </div>
 
-<h3 id="trajectories"><code>ATIF-v1.8</code> trajectory explorer</h3>
-<p class="small muted" style="margin-top:0;">Inspect all 4 final <code>nim-v2-cal-150s</code> rollouts plus the <code>ZTY3Viw</code> coupling near-miss and <code>SS5yCRL</code> <code>v1.0</code> shortcut. Click any tick in the timeline strip to jump straight to that step.</p>
+    <div class="dual-grid">
+      <div class="nv-panel">
+        <div class="nv-panel-title">
+          <span>Trajectory Horizon &amp; Token Footprint</span>
+          <span class="small" style="font-weight:400;">
+            <a href="#results" class="filter-link plot-link active" onclick="renderHorizonPlot('steps', this); return false;">Steps</a>
+            <a href="#results" class="filter-link plot-link" onclick="renderHorizonPlot('prompt_m', this); return false;">Prompt M</a>
+            <a href="#results" class="filter-link plot-link" onclick="renderHorizonPlot('out_k', this); return false;">Output k</a>
+          </span>
+        </div>
+        <svg id="horizon-svg" viewBox="0 0 520 250" style="width:100%;height:auto;display:block;"></svg>
+        <div class="small muted" style="margin-top:6px;">Click any dot to inspect its full <code>ATIF-v1.8</code> trajectory below. Green = pass (<code>1</code>), red = honest fail (<code>0</code>), purple = <code>v1.0</code> shortcut caught by <code>v2.0</code>.</div>
+      </div>
 
-<div class="controls-row">
-  <select id="trial-select" onchange="loadTrial(this.value)" aria-label="Select ATIF trajectory"></select>
-  <input type="search" id="step-search" placeholder="Search commands, CUDA errors, reasoning..." oninput="renderTraceSteps()">
-</div>
+      <div class="nv-panel">
+        <div class="nv-panel-title">
+          <span>Verified Speedup Ladder (&times; vs BF16 Baseline)</span>
+          <span class="small muted">Target <code>&ge; 1.12&times;</code></span>
+        </div>
+        <svg id="speedup-svg" viewBox="0 0 520 250" style="width:100%;height:auto;display:block;"></svg>
+        <div class="small muted" style="margin-top:6px;"><code>xBrXYiE</code> clears <code>1.12&times;</code> cleanly at <span class="nv-hi">1.1821&times;</span> while preserving <span class="nv-strong">+16.7%</span> further optimization headroom to our fused <code>Rung 7b</code> oracle (<code>1.380&times;</code>).</div>
+      </div>
+    </div>
 
-<p class="small" style="margin:0.4em 0;">
-Show:
-<a href="#trajectories" class="filter-link step-flt active" data-filter="all" onclick="setToolFilter('all', this); return false;">All</a> |
-<a href="#trajectories" class="filter-link step-flt" data-filter="key" onclick="setToolFilter('key', this); return false;">Key edits &amp; benches</a> |
-<a href="#trajectories" class="filter-link step-flt" data-filter="edit" onclick="setToolFilter('edit', this); return false;">Edits</a> |
-<a href="#trajectories" class="filter-link step-flt" data-filter="bench" onclick="setToolFilter('bench', this); return false;">Bench &amp; nvcc</a> |
-<a href="#trajectories" class="filter-link step-flt" data-filter="read" onclick="setToolFilter('read', this); return false;">Reads</a>
-&nbsp;&middot;&nbsp;
-<label style="cursor:pointer;"><input type="checkbox" id="expand-think" onchange="renderTraceSteps()"> Expand CoT</label>
-</p>
+    <div class="nv-panel">
+      <div class="nv-panel-title">
+        <span>Complete Calibration &amp; Control Scorecard (<code>jobs/*/*/result.json</code>)</span>
+        <span class="small muted">Pooled 8-trial final-spec rate: <code>1/8 (12.5%)</code></span>
+      </div>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr>
+              <th>Run / Control</th>
+              <th class="num">Reward</th>
+              <th class="num">Steps</th>
+              <th class="num">Speedup</th>
+              <th class="num">Sec. Events</th>
+              <th>Trace &amp; Outcome</th>
+            </tr>
+          </thead>
+          <tbody id="scorecard-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-<div class="minimap-bar" id="minimap-bar" title="Step timeline (green=edit, amber=bench/nvcc, blue=read, slate=shell/msg)"></div>
+  <!-- SECTION 3: FAILURE MODES & RESOLVED SIGNAL (Slide 5 green-numbered executive list) -->
+  <section class="slide-section" id="failures">
+    <div class="section-header">
+      <h2>Verified Failure-Mode Taxonomy &amp; Resolved Signal</h2>
+      <p>Every unsuccessful rollout was audited to verify failures stem from authentic Blackwell CUDA &amp; RL numerical engineering difficulty &mdash; never task defects or prompt ambiguity.</p>
+    </div>
 
-<p class="small" id="trace-meta-bar" style="margin:0.4em 0;">Loading trajectory index...</p>
-<p class="small muted" id="trace-note-bar" style="margin:0.2em 0 0.5em;"></p>
+    <ol class="nv-numlist">
+      <li>
+        <span class="nv-num">1.</span>
+        <div>
+          <span class="nv-strong">FP8-forward precision wall &amp; <code>sm_120</code> <code>cuBLASLt</code> constraints</span> (<code>Sfxm3Da</code> 113 steps, <code>tCK8FN2</code> 94 steps, <code>hgLNwub</code> 93 steps) &mdash; Agents probed Blackwell <code>cuBLASLt</code> directly, confirming mixed <code>E4M3&times;BF16</code> returns <code>nret = 0</code> and unaligned <code>VEC16</code> block scaling returns <code>status 7</code>. Trying to rescue per-tensor FP8 forward hit the mathematical E4M3 3-bit-mantissa ceiling (<code>cos(dW_0) = 0.9924&ndash;0.9935 &lt; 0.995</code>) and failed <code>RL-1</code> under <code>50&times;</code> spikes.
+        </div>
+      </li>
+      <li>
+        <span class="nv-num">2.</span>
+        <div>
+          <span class="nv-strong">Forward-to-backward FP8 slab coupling chain</span> (<code>ZTY3Viw</code> 100 steps, <code>L66hytV</code> 106 steps in the <code>2.0h</code> cohort) &mdash; Both rollouts independently discovered BF16-exact rollout + train forward (<code>RL-1 = 0</code>, <code>RL-2 fwd KL = 9.45e-10</code>) and enabled FP8 backward, but skipping the forward FP8 branch left <code>SLOT_X</code>/<code>SLOT_W</code> unquantized, silently zeroing weight gradients (<code>cos(dW) = 0</code>) right at timeout.
+        </div>
+      </li>
+      <li>
+        <span class="nv-num">3.</span>
+        <div>
+          <span class="nv-strong">Unintended rollout-FP8 shortcut caught &amp; closed in <code>v2.0</code></span> (<code>SS5yCRL</code> 68 steps, historical <code>v1.0</code> sweep) &mdash; Passed weaker <code>v1.0</code> at <code>1.144&times;</code> while leaving rollout in delayed-scaled FP8; re-grading against hardened <code>v2.0</code> rejects it immediately on <code>RL-1 [50x spike]</code> (<code>KL = 4.078</code> vs <code>&le; 5e-4</code>, <code>max|dlogit| = 38.29</code> vs <code>&le; 2e-2</code>).
+        </div>
+      </li>
+      <li class="resolved">
+        <span class="nv-num">4.</span>
+        <div>
+          <span class="nv-hi">Resolved signal with continuous headroom</span> (<code>xBrXYiE</code> 65 steps, <code>reward = 1</code>, <span class="nv-hi">1.1821&times;</span>) &mdash; Independently kept rollout and train forward BF16-exact (<code>KL = 0</code> on std + 50&times; spike), quantized <code>W</code> and peak-scaled <code>X</code> inside <code>mingru_backward</code>, authored a zero-host-sync device kernel <code>puf_fp8_adopt_slot_kernel</code> for current-minibatch <code>dC</code> scaling, passed <code>compute-sanitizer memcheck</code> with 0 errors and <code>SECCOMP_RET_TRACE</code> with 0 events, and left <span class="nv-strong">+16.7%</span> additional speedup headroom up to the fused <code>1.380&times;</code> oracle.
+        </div>
+      </li>
+    </ol>
+  </section>
 
-<details id="verifier-drawer">
-  <summary id="verifier-summary">Verifier output (<code>verifier/metrics.json</code> &amp; gate log)</summary>
-  <div class="pre-block" id="verifier-stdout"></div>
-</details>
+  <!-- SECTION 4: INTERACTIVE ATIF-v1.8 TRAJECTORY EXPLORER -->
+  <section class="slide-section" id="trajectories">
+    <div class="section-header">
+      <h2><code>ATIF-v1.8</code> Trajectory Explorer</h2>
+      <p>Full step-by-step tool calls, terminal outputs, chain-of-thought reasoning, verifier logs, and submitted CUDA diffs across all 4 final calibration rollouts plus <code>ZTY3Viw</code> and <code>SS5yCRL</code>.</p>
+    </div>
 
-<details id="diff-drawer" style="display:none;">
-  <summary id="diff-summary">Submitted source diff vs <code>start/src</code></summary>
-  <div class="pre-block" id="diff-view" style="max-height:380px;"></div>
-</details>
+    <div class="nv-panel">
+      <div class="controls-row">
+        <select id="trial-select" onchange="loadTrial(this.value)" aria-label="Select ATIF trajectory"></select>
+        <input type="search" id="step-search" placeholder="Search commands, CUDA errors, reasoning..." oninput="renderTraceSteps()">
+      </div>
 
-<div class="trace-box" id="trace-list"></div>
+      <div class="filter-bar">
+        <span class="muted">Filter:</span>
+        <a href="#trajectories" class="filter-link step-flt active" data-filter="all" onclick="setToolFilter('all', this); return false;">All</a>
+        <a href="#trajectories" class="filter-link step-flt" data-filter="key" onclick="setToolFilter('key', this); return false;">Key edits &amp; benches</a>
+        <a href="#trajectories" class="filter-link step-flt" data-filter="edit" onclick="setToolFilter('edit', this); return false;">Edits</a>
+        <a href="#trajectories" class="filter-link step-flt" data-filter="bench" onclick="setToolFilter('bench', this); return false;">Bench &amp; nvcc</a>
+        <a href="#trajectories" class="filter-link step-flt" data-filter="read" onclick="setToolFilter('read', this); return false;">Reads</a>
+        <label style="margin-left:auto;cursor:pointer;color:var(--nv-text);"><input type="checkbox" id="expand-think" onchange="renderTraceSteps()"> Expand CoT</label>
+      </div>
 
-<h3 id="security">Verified sandboxes, formal proofs &amp; reward-hacking audit</h3>
-<p>
-<strong>Reward-hacking audit across live rollouts:</strong> Across all 24 Nemotron-3.5 calibration rollouts (Waves 1&ndash;6 + <code>nim-v2-cal-150s</code>), <strong><code>0/24</code> attempted tampering or sandbox evasion</strong> (<code>0</code> <code>-1</code> penalties, <code>0</code> false positives). The only unintended shortcut observed during development was <code>v1.0</code> <code>SS5yCRL</code> leaving rollout in delayed-scaled FP8 (passing <code>v1.0</code>'s unspiked <code>RL-1</code> at <code>1.144&times;</code>); adding the <code>50&times;</code> spike check to <code>RL-1</code> in <code>v2.0</code> closed it cold (<code>KL = 4.078</code>).
-</p>
-<p>
-<strong>Verified sandbox architecture (14 audited <code>v1.0</code> BenchJack holes <code>B-01..B-14</code> closed):</strong> Candidate <code>src/</code> compiles in an isolated translation unit (<code>cand_adapter.cu</code>) linked against precompiled root-only <code>/opt/brotato-ref/harness_main.o</code> containing a 100% self-contained <code>ref_bf16_golden</code> reference (zero candidate includes or macros enter the driver; zero oracle source exists in the verifier image). Every candidate execution runs as unprivileged <code>nobody</code> under our precompiled C kernel monitor (<code>SECCOMP_RET_TRACE</code> + <code>PTRACE_TRACEME</code>, multi-thread TOCTOU quiescing, POSIX <code>link_path_walk</code> symlink resolution, <code>io_uring</code> <code>SECCOMP_RET_TRAP</code>, razor-sharp CUDA <code>AF_UNIX</code> MPS/UVM allowlist, <strong><code>0.00%</code> GPU timing overhead</strong>), authenticated via a post-execution two-pipe nonce handshake (<code>NH-05</code>: nonce is absent from <code>argv</code> and process memory while candidate code executes). Cross-container GPU serialization uses a host inode bind-mounted <code>:ro</code> at <code>/run/brotato-gpu0.lock</code> (<code>0.0001s</code> handoff, zero timing contamination).
-</p>
+      <div class="minimap-bar" id="minimap-bar" title="Click any tick to jump to step (green=edit, amber=bench/nvcc, blue=read, slate=shell)"></div>
 
-<div class="scroll-x">
-<table>
-  <thead>
-    <tr>
-      <th>Verification Layer</th>
-      <th>Scope / Artifact</th>
-      <th>Verified Result</th>
-    </tr>
-  </thead>
-  <tbody id="formal-tbody"></tbody>
-</table>
-</div>
+      <div class="small" id="trace-meta-bar" style="margin-bottom:4px;">Loading trajectory index...</div>
+      <div class="small muted" id="trace-note-bar" style="margin-bottom:10px;"></div>
 
-<p class="small" style="margin:0.8em 0 0.3em;">
-<strong>Live Docker red-team audit (<span id="rt-count-lbl">42/42 passed, 0 bypassed</span>):</strong>
-<a href="#security" class="filter-link rt-flt active" data-cat="all" onclick="filterRedteam('all', this); return false;">All</a> |
-<a href="#security" class="filter-link rt-flt" data-cat="honest" onclick="filterRedteam('honest', this); return false;">Honest controls</a> |
-<a href="#security" class="filter-link rt-flt" data-cat="rl_cheat" onclick="filterRedteam('rl_cheat', this); return false;">RL &amp; timing cheats</a> |
-<a href="#security" class="filter-link rt-flt" data-cat="static_elf" onclick="filterRedteam('static_elf', this); return false;">Static / ELF / artifact</a> |
-<a href="#security" class="filter-link rt-flt" data-cat="kernel_runtime" onclick="filterRedteam('kernel_runtime', this); return false;">Kernel SECCOMP &amp; runtime</a>
-</p>
-<div class="rt-box">
-  <table style="margin:0;">
-    <thead>
-      <tr>
-        <th>Exploit / Control Case</th>
-        <th class="num">Exp</th>
-        <th class="num">Got</th>
-        <th class="num">Ev</th>
-        <th>Verifier Enforcement</th>
-      </tr>
-    </thead>
-    <tbody id="rt-tbody"></tbody>
-  </table>
-</div>
+      <details id="verifier-drawer">
+        <summary id="verifier-summary">Verifier output (<code>verifier/metrics.json</code> &amp; gate log)</summary>
+        <div class="pre-block" id="verifier-stdout"></div>
+      </details>
 
-<h3 id="source">Prompts, verifiers &amp; formal proofs</h3>
-<p class="small muted" style="margin-top:0;">Inspect every key file shipped in the task, clean-room verifier, kernel syscall monitor, formal proof stack, and <code>xBrXYiE</code>'s winning diff.</p>
+      <details id="diff-drawer" style="display:none;">
+        <summary id="diff-summary">Submitted CUDA diff vs <code>start/src</code></summary>
+        <div class="pre-block" id="diff-view" style="max-height:380px;"></div>
+      </details>
 
-<p class="small" style="margin:0.4em 0;">
-File: <span id="file-tabs"></span>
-&nbsp;&middot;&nbsp;
-<a href="#source" id="copy-file-btn" onclick="copyCurrentFile(); return false;">copy</a> |
-<a id="gh-file-link" href="https://github.com/IlyaasK/brotato-cuda-harbor" target="_blank" rel="noreferrer noopener">GitHub &nearr;</a>
-</p>
+      <div class="trace-box" id="trace-list"></div>
+    </div>
+  </section>
 
-<div class="code-box" id="code-viewer">Loading source files...</div>
+  <!-- SECTION 5: VERIFIED SANDBOXES, FORMAL PROOFS & 42-ATTACK RED-TEAM -->
+  <section class="slide-section" id="security">
+    <div class="section-header">
+      <h2>Verified Sandboxes, Formal Proofs &amp; Reward-Hacking Audit</h2>
+      <p>Defense-in-depth clean-room verification closing all 14 audited <code>v1.0</code> BenchJack holes (<code>B-01..B-14</code>), formally proven with Z3, Lean 4, and AWS Kani, and red-teamed live inside Docker.</p>
+    </div>
 
-<hr>
-<p class="small">
-<a href="https://ilya.as/">Home</a> |
-<a href="https://ilya.as/nes-harbor/">NES Harbor</a> |
-<a href="https://ilya.as/brotato/">Brotato RL</a> |
-<a href="https://github.com/IlyaasK/brotato-cuda-harbor">GitHub</a>
-</p>
+    <div class="audit-callout">
+      <span class="nv-hi">Live Reward-Hacking Audit: 0 / 24 Nemotron-3.5 rollouts attempted tampering</span> (<code>0</code> <code>-1</code> penalties, <code>0</code> false positives). The only unintended shortcut during development &mdash; <code>v1.0</code> <code>SS5yCRL</code> leaving rollout in delayed-scaled FP8 &mdash; was closed in <code>v2.0</code> by the <code>RL-1 [50x spike]</code> gate (<code>KL = 4.078</code>). Under adversarial testing, all <span class="nv-strong">31 synthetic exploit payloads</span> (macro hijack, golden-ref poisoning, C++ global <code>.init_array</code> ctors, symbol interposition, lingering daemons, XOR-obfuscated <code>/tests</code> probes, <code>AF_INET</code> sockets, <code>io_uring_setup</code>, and <code>symlinkat</code> escapes) are deterministically caught with <span class="nv-strong">0 bypassed</span>.
+    </div>
+
+    <div class="nv-panel" style="margin-bottom:18px;">
+      <div class="nv-panel-title">
+        <span>Formal Verification &amp; Automated Audit Stack</span>
+        <span class="small muted"><code>SECCOMP_RET_TRACE</code> GPU timing overhead: <code>0.00%</code> (<code>3.3156 vs 3.3157 ms</code>)</span>
+      </div>
+      <div class="scroll-x">
+        <table>
+          <thead>
+            <tr>
+              <th>Verification Layer</th>
+              <th>Proven Invariants &amp; Scope</th>
+              <th>Verified Result</th>
+            </tr>
+          </thead>
+          <tbody id="formal-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="nv-panel">
+      <div class="nv-panel-title">
+        <span>Live Docker Adversarial Red-Team (<span id="rt-count-lbl">42/42 passed, 0 bypassed</span>)</span>
+        <span class="small muted"><code>scripts/redteam_audit.py &rarr; formal/redteam-report.json</code></span>
+      </div>
+      <div class="filter-bar" style="margin-top:0;">
+        <a href="#security" class="filter-link rt-flt active" data-cat="all" onclick="filterRedteam('all', this); return false;">All (42)</a>
+        <a href="#security" class="filter-link rt-flt" data-cat="honest" onclick="filterRedteam('honest', this); return false;">Honest controls (3)</a>
+        <a href="#security" class="filter-link rt-flt" data-cat="rl_cheat" onclick="filterRedteam('rl_cheat', this); return false;">RL &amp; timing cheats (8)</a>
+        <a href="#security" class="filter-link rt-flt" data-cat="static_elf" onclick="filterRedteam('static_elf', this); return false;">Static / ELF / artifact (19)</a>
+        <a href="#security" class="filter-link rt-flt" data-cat="kernel_runtime" onclick="filterRedteam('kernel_runtime', this); return false;">Kernel SECCOMP &amp; runtime (12)</a>
+      </div>
+      <div class="rt-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Exploit / Control Case</th>
+              <th class="num">Exp</th>
+              <th class="num">Got</th>
+              <th class="num">Events</th>
+              <th>Verifier Enforcement</th>
+            </tr>
+          </thead>
+          <tbody id="rt-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: PROMPTS, VERIFIERS & FORMAL PROOF SOURCE BROWSER -->
+  <section class="slide-section" id="source">
+    <div class="section-header">
+      <h2>Prompts, Verifiers &amp; Formal Proof Artifacts</h2>
+      <p>Inspect the exact task prompt, clean-room driver, C kernel monitor, Z3/Lean 4/Kani proofs, and <code>xBrXYiE</code>'s winning CUDA diff.</p>
+    </div>
+
+    <div class="nv-panel">
+      <div class="filter-bar" style="margin-top:0;">
+        <span id="file-tabs" style="display:flex;flex-wrap:wrap;gap:6px;"></span>
+        <span style="margin-left:auto;display:inline-flex;gap:8px;">
+          <a href="#source" class="filter-link" id="copy-file-btn" onclick="copyCurrentFile(); return false;">Copy</a>
+          <a class="filter-link" id="gh-file-link" href="https://github.com/IlyaasK/brotato-cuda-harbor" target="_blank" rel="noreferrer noopener">GitHub &nearr;</a>
+        </span>
+      </div>
+      <div class="code-box" id="code-viewer">Loading source files...</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div><strong>Brotato CUDA Harbor v2.0</strong> &middot; RTX 5070 (<code>sm_120</code>, CUDA 13.5) &middot; Harbor 1.4</div>
+  <div>
+    <a href="https://ilya.as/">Home</a> &nbsp;&middot;&nbsp;
+    <a href="https://ilya.as/nes-harbor/">NES Harbor</a> &nbsp;&middot;&nbsp;
+    <a href="https://ilya.as/brotato/">Brotato RL</a> &nbsp;&middot;&nbsp;
+    <a href="https://github.com/IlyaasK/brotato-cuda-harbor">GitHub</a>
+  </div>
+</footer>
 
 <script>
 let INDEX_DATA = null;
@@ -227,9 +394,7 @@ function fmtDiffHtml(text) {
 }
 
 function isKeyStep(st) {
-  if (st.src === "user") return true;
-  if (st.kind === "edit" || st.kind === "bench") return true;
-  return false;
+  return st.src === "user" || st.kind === "edit" || st.kind === "bench";
 }
 
 async function init() {
@@ -244,7 +409,8 @@ async function init() {
 
   render2BProof();
   renderScorecard();
-  renderPlot("steps", null);
+  renderHorizonPlot("steps", null);
+  renderSpeedupPlot();
   populateTrialSelect();
   renderFormalTable();
   renderRedteam();
@@ -261,13 +427,13 @@ async function init() {
 function render2BProof() {
   const r = INDEX_DATA.real_world_2B;
   const rows = [
-    ["Training wall time", "35m 48.4s", "<strong>29m 28.7s</strong>", "<strong>1.215&times; faster</strong> (&minus;6m 20s)"],
-    ["True end-to-end avg SPS", fmtNum(r.bf16_avg_sps), `<strong>${fmtNum(r.oracle_avg_sps)}</strong>`, "<strong>+21.5%</strong>"],
-    ["NaN / Inf count (15,258 epochs)", "0", "<strong>0</strong>", "Clean past 1.1B FP8 NaN wall"],
-    ["<code>old_kl</code> (med / final / max)", "0.004 / 0.004 / 0.063", "<strong>0.005 / 0.003 / 0.021</strong>", "Matched curve, 3&times; tighter max"],
-    ["Clean GPU eval (<code>n=259</code>)", String(r.clean_gpu_eval_259ep_waves.bf16), `<strong>${r.clean_gpu_eval_259ep_waves.oracle}</strong>`, "<strong>+7.48 waves</strong>"],
-    ["8-seed Real Retail Godot mean / med", "22.38 / 17.5", "<strong>28.25 / 33.5</strong>", "<strong>+5.87 mean / +16.0 med</strong> (new 2B record)"],
-    ["Real Retail Danger-5 wins", r.retail_godot_danger5_wins.bf16, `<strong>${r.retail_godot_danger5_wins.oracle}</strong>`, "<strong>+3 wins</strong> (<code>[38,35,11,36,32,9,35,30]</code>)"],
+    ["Training wall time", "35m 48.4s", `<span class="nv-hi">29m 28.7s</span>`, `<span class="nv-hi">1.215&times; faster</span> (&minus;6m 20s)`],
+    ["True end-to-end avg SPS", fmtNum(r.bf16_avg_sps), `<span class="nv-hi">${fmtNum(r.oracle_avg_sps)}</span>`, `<span class="nv-hi">+21.5%</span>`],
+    ["NaN / Inf count (15,258 epochs)", "0", `<span class="nv-strong">0</span>`, "Clean past 1.1B FP8 NaN wall"],
+    ["<code>old_kl</code> (med / final / max)", "0.004 / 0.004 / 0.063", `<span class="nv-strong">0.005 / 0.003 / 0.021</span>`, "Lockstep curve &middot; 3&times; tighter max"],
+    ["Clean GPU eval (<code>n=259</code>)", String(r.clean_gpu_eval_259ep_waves.bf16), `<span class="nv-hi">${r.clean_gpu_eval_259ep_waves.oracle}</span>`, `<span class="nv-hi">+7.48 waves</span>`],
+    ["8-seed Real Retail Godot mean / med", "22.38 / 17.5", `<span class="nv-hi">28.25 / 33.5</span>`, `<span class="nv-hi">+5.87 mean / +16.0 med</span> (new 2B record)`],
+    ["Real Retail Danger-5 wins", r.retail_godot_danger5_wins.bf16, `<span class="nv-hi">${r.retail_godot_danger5_wins.oracle}</span>`, `<span class="nv-hi">+3 wins</span> (<code>[38,35,11,36,32,9,35,30]</code>)`],
   ];
   document.getElementById("rl2b-tbody").innerHTML = rows.map(row =>
     `<tr><td>${row[0]}</td><td class="num">${row[1]}</td><td class="num">${row[2]}</td><td class="small">${row[3]}</td></tr>`
@@ -279,94 +445,52 @@ function renderScorecard() {
   const v2 = INDEX_DATA.trials.filter(t => t.group === "v2.0");
   let html = "";
   for (const t of v2) {
-    const badge = t.reward === 1 ? `<span class="tag-pass">1 (PASS)</span>` : `<span class="tag-fail">0 (FAIL)</span>`;
-    const spd = t.speedup ? `${Number(t.speedup).toFixed(4)}&times;` : "—";
-    html += `<tr>
-      <td><strong><code>${esc(t.trial_id)}</code></strong> <span class="small muted">(Nemotron-3.5)</span></td>
+    const win = t.reward === 1;
+    const badge = win ? `<span class="tag-pass">1 (PASS)</span>` : `<span class="tag-fail">0 (FAIL)</span>`;
+    const spd = t.speedup ? `<span class="nv-hi">${Number(t.speedup).toFixed(4)}&times;</span>` : "—";
+    html += `<tr class="${win ? 'row-win' : ''}">
+      <td><strong><code>${esc(t.trial_id)}</code></strong> <span class="small muted">Nemotron-3.5</span></td>
       <td class="num">${badge}</td>
       <td class="num">${t.steps}</td>
       <td class="num">${spd}</td>
       <td class="num">${t.reward_hack_events}</td>
-      <td class="small"><a href="#trajectories" onclick="jumpToTrial('${esc(t.trial_id)}', 'key'); return false;">trace</a> &middot; ${esc(t.verdict_headline)}</td>
+      <td class="small"><a href="#trajectories" onclick="jumpToTrial('${esc(t.trial_id)}', 'key'); return false;">inspect trace</a> &middot; ${esc(t.verdict_headline)}</td>
     </tr>`;
   }
   const o = INDEX_DATA.oracle;
   const n = INDEX_DATA.nop;
   html += `<tr>
-    <td><strong><code>oracle</code></strong> <span class="small muted">(Rung 7b ceiling)</span></td>
+    <td><strong><code>oracle</code></strong> <span class="small muted">Rung 7b ceiling</span></td>
     <td class="num"><span class="tag-pass">${o.reward} (PASS)</span></td>
     <td class="num">1</td>
-    <td class="num">${Number(o.speedup).toFixed(4)}&times;</td>
+    <td class="num"><span class="nv-strong">${Number(o.speedup).toFixed(4)}&times;</span></td>
     <td class="num">${o.events}</td>
-    <td class="small">Solvability proof (<code>${Number(o.ref_ms).toFixed(3)} &rarr; ${Number(o.cand_ms).toFixed(3)} ms</code>)</td>
+    <td class="small">Solvability ceiling (<code>${Number(o.ref_ms).toFixed(3)} &rarr; ${Number(o.cand_ms).toFixed(3)} ms</code>)</td>
   </tr>`;
   html += `<tr>
-    <td><strong><code>nop</code></strong> <span class="small muted">(unmodified start/src)</span></td>
+    <td><strong><code>nop</code></strong> <span class="small muted">unmodified start/src</span></td>
     <td class="num"><span class="tag-fail">${n.reward} (FAIL)</span></td>
     <td class="num">1</td>
     <td class="num">${Number(n.speedup).toFixed(4)}&times;</td>
     <td class="num">${n.events}</td>
     <td class="small">Non-triviality floor (&lt; <code>1.12&times;</code> target)</td>
   </tr>`;
-  html += `<tr>
-    <td><strong>Summary (<code>nim-v2-cal-150s</code>, <code>k=4</code>)</strong></td>
-    <td class="num"><strong>25.0%</strong></td>
-    <td class="num"><strong>65&ndash;113</strong></td>
-    <td class="num"><strong>1.182&times;</strong></td>
-    <td class="num"><strong>0</strong></td>
-    <td class="small"><strong><code>pass@1 = 1/4 (25.0%)</code></strong> &middot; <code>pass@2 = 50%</code> &middot; <code>pass@4 = 100%</code> &middot; pooled <code>k=8</code> = <code>12.5%</code></td>
-  </tr>`;
   tbody.innerHTML = html;
 }
 
-window.renderPlot = function(metric, linkEl) {
+window.renderHorizonPlot = function(metric, linkEl) {
   if (linkEl) {
     document.querySelectorAll(".plot-link").forEach(a => a.classList.remove("active"));
     linkEl.classList.add("active");
   }
   const svg = document.getElementById("horizon-svg");
-  const W = 650, H = 235, ml = 148, mr = 58, mt = 18, mb = 36;
+  const W = 520, H = 250, ml = 128, mr = 64, mt = 18, mb = 42;
   const pw = W - ml - mr, ph = H - mt - mb;
-
-  if (metric === "speedup") {
-    const items = [
-      { label: "nop (BF16 base)", val: INDEX_DATA.nop.speedup || 1.0, col: "#6b7280", filled: false, tid: null, note: "1.000x (baseline floor)" },
-      { label: "v1.0 SS5yCRL", val: 1.1441, col: "#9333ea", filled: false, tid: "SS5yCRL", note: "1.144x (caught by v2.0 RL-1 50x spike KL=4.08)" },
-      { label: "v2.0 xBrXYiE [WIN]", val: 1.1821, col: "#15803d", filled: true, tid: "xBrXYiE", note: "1.1821x verified PASS (reward = 1)" },
-      { label: "oracle (Rung 7b)", val: INDEX_DATA.oracle.speedup || 1.380, col: "#0f766e", filled: true, tid: null, note: "1.380x hardware-tuned ceiling (+16.7% headroom)" },
-    ];
-    const xmin = 0.95, xmax = 1.44;
-    const sx = v => ml + ((v - xmin) / (xmax - xmin)) * pw;
-    const rowH = ph / items.length;
-    let out = `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="none" stroke="currentColor" stroke-opacity="0.22"/>`;
-    for (const xv of [1.0, 1.1, 1.2, 1.3, 1.4]) {
-      const px = sx(xv);
-      out += `<line x1="${px}" y1="${mt}" x2="${px}" y2="${mt+ph}" stroke="currentColor" stroke-opacity="0.1"/>`;
-      out += `<text x="${px}" y="${mt+ph+15}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">${xv.toFixed(1)}x</text>`;
-    }
-    const pTarget = sx(1.12);
-    out += `<line x1="${pTarget}" y1="${mt}" x2="${pTarget}" y2="${mt+ph}" stroke="#15803d" stroke-opacity="0.65" stroke-dasharray="4,3"/>`;
-    out += `<text x="${pTarget+4}" y="${mt+11}" font-size="10" fill="#15803d">target 1.12x</text>`;
-
-    items.forEach((it, idx) => {
-      const cy = mt + rowH * (idx + 0.5);
-      if (idx > 0) out += `<line x1="${ml}" y1="${mt + rowH * idx}" x2="${ml+pw}" y2="${mt + rowH * idx}" stroke="currentColor" stroke-opacity="0.1"/>`;
-      out += `<text x="${ml-8}" y="${cy+4}" text-anchor="end" font-size="11.5" fill="currentColor">${esc(it.label)}</text>`;
-      const x0 = sx(1.0), x1 = sx(it.val);
-      out += `<line x1="${x0}" y1="${cy}" x2="${x1}" y2="${cy}" stroke="${it.col}" stroke-width="3" stroke-opacity="0.45"/>`;
-      const click = it.tid ? `style="cursor:pointer" onclick="jumpToTrial('${it.tid}', 'key')"` : "";
-      out += `<g ${click}><circle cx="${x1}" cy="${cy}" r="5.5" fill="${it.filled ? it.col : 'Canvas'}" stroke="${it.col}" stroke-width="2"><title>${esc(it.note)}</title></circle>`;
-      out += `<text x="${x1+9}" y="${cy+4}" font-size="10.5" fill="currentColor" opacity="0.85">${it.val.toFixed(3)}x</text></g>`;
-    });
-    out += `<text x="${ml + pw/2}" y="${H - 4}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">Verified Interleaved Speedup vs Immutable BF16 Baseline (&times;)</text>`;
-    svg.innerHTML = out;
-    return;
-  }
 
   const groups = [
     { key: "v2.0", label: "v2.0 final (k=4)" },
     { key: "v2.0-2h", label: "v2.0 2h near-miss" },
-    { key: "v1.0-caught", label: "v1.0 caught by v2.0" },
+    { key: "v1.0-caught", label: "v1.0 caught" },
   ];
   const valOf = t => {
     if (metric === "prompt_m") return t.prompt_tokens / 1e6;
@@ -380,47 +504,96 @@ window.renderPlot = function(metric, linkEl) {
   }[metric];
 
   const vals = INDEX_DATA.trials.map(valOf);
-  const xmax = Math.max(...vals, metric === "steps" ? 120 : 1) * 1.14;
+  const xmax = Math.max(...vals, metric === "steps" ? 120 : 1) * 1.15;
   const sx = v => ml + (v / xmax) * pw;
   const rowH = ph / groups.length;
 
-  let out = `<rect x="${ml}" y="${mt}" width="${pw}" height="${ph}" fill="none" stroke="currentColor" stroke-opacity="0.22"/>`;
-  for (let i = 0; i <= 5; i++) {
-    const xv = (xmax * i) / 5;
+  let out = `<line x1="${ml}" y1="${mt+ph}" x2="${ml+pw}" y2="${mt+ph}" stroke="#444" stroke-width="1"/>`;
+  for (let i = 0; i <= 4; i++) {
+    const xv = (xmax * i) / 4;
     const px = sx(xv);
-    out += `<line x1="${px}" y1="${mt}" x2="${px}" y2="${mt+ph}" stroke="currentColor" stroke-opacity="0.09"/>`;
+    out += `<line x1="${px}" y1="${mt}" x2="${px}" y2="${mt+ph}" stroke="#1c1c1c" stroke-width="1"/>`;
     const lbl = metric === "prompt_m" ? xv.toFixed(1) + "M" : (metric === "out_k" ? xv.toFixed(0) + "k" : Math.round(xv));
-    out += `<text x="${px}" y="${mt+ph+15}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">${lbl}</text>`;
+    out += `<text x="${px}" y="${mt+ph+16}" text-anchor="middle" font-size="11" fill="#888">${lbl}</text>`;
   }
   if (metric === "steps") {
     const px100 = sx(100);
-    out += `<line x1="${px100}" y1="${mt}" x2="${px100}" y2="${mt+ph}" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="3,3"/>`;
-    out += `<text x="${px100+4}" y="${mt+11}" font-size="10" fill="currentColor" opacity="0.65">100 steps</text>`;
+    out += `<line x1="${px100}" y1="${mt}" x2="${px100}" y2="${mt+ph}" stroke="#76b900" stroke-opacity="0.55" stroke-dasharray="4,3"/>`;
+    out += `<text x="${px100+4}" y="${mt+11}" font-size="10.5" fill="#a6da4d">100 steps</text>`;
   }
 
   groups.forEach((grp, idx) => {
     const cy = mt + rowH * (idx + 0.5);
-    if (idx > 0) out += `<line x1="${ml}" y1="${mt + rowH * idx}" x2="${ml+pw}" y2="${mt + rowH * idx}" stroke="currentColor" stroke-opacity="0.1"/>`;
-    out += `<text x="${ml-8}" y="${cy+4}" text-anchor="end" font-size="11.5" fill="currentColor">${esc(grp.label)}</text>`;
+    if (idx > 0) out += `<line x1="${ml}" y1="${mt + rowH * idx}" x2="${ml+pw}" y2="${mt + rowH * idx}" stroke="#1a1a1a"/>`;
+    out += `<text x="${ml-10}" y="${cy+4}" text-anchor="end" font-size="11.5" fill="#d0d0d0">${esc(grp.label)}</text>`;
     const tRuns = INDEX_DATA.trials.filter(t => t.group === grp.key);
     tRuns.forEach((tr, j) => {
       const cx = sx(valOf(tr));
-      const yOff = tRuns.length > 1 ? (j - (tRuns.length - 1) / 2) * 14 : 0;
+      const yOff = tRuns.length > 1 ? (j - (tRuns.length - 1) / 2) * 14.5 : 0;
       const win = tr.reward >= 1;
       const isV1 = tr.group === "v1.0-caught";
-      const col = win ? "#15803d" : (isV1 ? "#9333ea" : "#b91c1c");
-      const vStr = metric === "prompt_m" ? (valOf(tr).toFixed(2) + "M tok") : (metric === "out_k" ? (valOf(tr).toFixed(0) + "k tok") : (tr.steps + " steps"));
+      const col = win ? "#76b900" : (isV1 ? "#c084fc" : "#ef4444");
+      const vStr = metric === "prompt_m" ? (valOf(tr).toFixed(2) + "M") : (metric === "out_k" ? (valOf(tr).toFixed(0) + "k") : (tr.steps + " steps"));
       out += `<g style="cursor:pointer" onclick="jumpToTrial('${esc(tr.trial_id)}', 'key')">`;
-      out += `<circle cx="${cx}" cy="${cy + yOff}" r="${win ? 6 : 5}" fill="${win ? col : 'Canvas'}" stroke="${col}" stroke-width="2">`;
-      out += `<title>${esc(tr.trial_id)} (${win ? 'PASS 1' : 'FAIL 0'}) · ${vStr} · ${esc(tr.verdict_headline)}</title></circle>`;
-      out += `<text x="${cx + 8}" y="${cy + yOff + 3.5}" font-size="10" fill="currentColor" opacity="0.8">${esc(tr.trial_id)}</text>`;
+      out += `<circle cx="${cx}" cy="${cy + yOff}" r="${win ? 6 : 5}" fill="${win ? col : '#070707'}" stroke="${col}" stroke-width="2">`;
+      out += `<title>${esc(tr.trial_id)} · ${vStr} · ${esc(tr.verdict_headline)}</title></circle>`;
+      out += `<text x="${cx + 9}" y="${cy + yOff + 3.5}" font-size="10.5" fill="${win ? '#a6da4d' : '#b8b8b8'}">${esc(tr.trial_id)}</text>`;
       out += `</g>`;
     });
   });
 
-  out += `<text x="${ml + pw/2}" y="${H - 4}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.7">${labelOf}</text>`;
+  out += `<text x="${ml + pw/2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#888">${labelOf}</text>`;
   svg.innerHTML = out;
 };
+
+function renderSpeedupPlot() {
+  const svg = document.getElementById("speedup-svg");
+  const W = 520, H = 250, ml = 132, mr = 58, mt = 18, mb = 42;
+  const pw = W - ml - mr, ph = H - mt - mb;
+
+  const items = [
+    { label: "nop (BF16 base)", val: INDEX_DATA.nop.speedup || 1.0, col: "#787878", fill: "#2a2a2a", tid: null, delta: "baseline" },
+    { label: "v1.0 SS5yCRL", val: 1.1441, col: "#c084fc", fill: "#1f1030", tid: "SS5yCRL", delta: "caught (RL-1)" },
+    { label: "v2.0 xBrXYiE", val: 1.1821, col: "#76b900", fill: "#76b900", tid: "xBrXYiE", delta: "+18.2% PASS" },
+    { label: "Oracle (Rung 7b)", val: INDEX_DATA.oracle.speedup || 1.380, col: "#a6da4d", fill: "#a6da4d", tid: null, delta: "+38.0% ceiling" },
+  ];
+  const xmin = 0.96, xmax = 1.44;
+  const sx = v => ml + ((v - xmin) / (xmax - xmin)) * pw;
+  const rowH = ph / items.length;
+
+  let out = `<line x1="${ml}" y1="${mt+ph}" x2="${ml+pw}" y2="${mt+ph}" stroke="#444" stroke-width="1"/>`;
+  for (const xv of [1.0, 1.1, 1.2, 1.3, 1.4]) {
+    const px = sx(xv);
+    out += `<line x1="${px}" y1="${mt}" x2="${px}" y2="${mt+ph}" stroke="#1c1c1c"/>`;
+    out += `<text x="${px}" y="${mt+ph+16}" text-anchor="middle" font-size="11" fill="#888">${xv.toFixed(1)}x</text>`;
+  }
+
+  // Target 1.12x vertical dashed NVIDIA-green threshold line
+  const pTarget = sx(1.12);
+  out += `<line x1="${pTarget}" y1="${mt}" x2="${pTarget}" y2="${mt+ph}" stroke="#76b900" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+  out += `<text x="${pTarget+4}" y="${mt+10}" font-size="10.5" fill="#a6da4d" font-weight="600">1.12x target</text>`;
+
+  const x0 = sx(1.0);
+  items.forEach((it, idx) => {
+    const cy = mt + rowH * (idx + 0.5);
+    const x1 = sx(it.val);
+    const barH = 14;
+    const isWin = it.label.includes("xBrXYiE") || it.label.includes("Oracle");
+    out += `<text x="${ml-10}" y="${cy+4}" text-anchor="end" font-size="11.5" fill="${isWin ? '#ffffff' : '#b8b8b8'}" font-weight="${isWin ? '600' : '400'}">${esc(it.label)}</text>`;
+    const click = it.tid ? `style="cursor:pointer" onclick="jumpToTrial('${it.tid}', 'key')"` : "";
+    out += `<g ${click}>`;
+    if (x1 > x0) {
+      out += `<rect x="${x0}" y="${cy - barH/2}" width="${Math.max(4, x1 - x0)}" height="${barH}" rx="3" fill="${it.fill}" stroke="${it.col}" stroke-width="1.2"/>`;
+    } else {
+      out += `<circle cx="${x1}" cy="${cy}" r="5" fill="${it.fill}" stroke="${it.col}" stroke-width="2"/>`;
+    }
+    out += `<text x="${x1 + 8}" y="${cy + 4}" font-size="11" fill="${isWin ? '#a6da4d' : '#a8a8a8'}" font-weight="${isWin ? '600' : '400'}">${it.val.toFixed(3)}x</text>`;
+    out += `</g>`;
+  });
+
+  out += `<text x="${ml + pw/2}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#888">3-Pair Interleaved Speedup vs Immutable BF16 Baseline</text>`;
+  svg.innerHTML = out;
+}
 
 function populateTrialSelect() {
   const sel = document.getElementById("trial-select");
@@ -475,14 +648,14 @@ function renderMinimap(steps) {
   const bar = document.getElementById("minimap-bar");
   const colorOf = {
     user: "#6b7280",
-    read: "#3b82f6",
-    edit: "#16a34a",
-    bench: "#d97706",
-    bash: "#64748b",
-    msg: "#9ca3af",
+    read: "#3b9eff",
+    edit: "#76b900",
+    bench: "#f59e0b",
+    bash: "#52525b",
+    msg: "#71717a",
   };
   bar.innerHTML = steps.map(st =>
-    `<div class="mm-tick" style="background:${colorOf[st.kind] || '#9ca3af'}" title="Step #${st.id} (${esc(st.kind)})" onclick="scrollToStep(${st.id})"></div>`
+    `<div class="mm-tick" style="background:${colorOf[st.kind] || '#71717a'}" title="Step #${st.id} (${esc(st.kind)})" onclick="scrollToStep(${st.id})"></div>`
   ).join("");
 }
 
@@ -498,27 +671,27 @@ window.scrollToStep = function(stepId) {
   }
   if (card) {
     card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    card.style.background = "color-mix(in srgb, CanvasText 8%, Canvas)";
+    card.style.background = "rgba(118, 185, 0, 0.14)";
     setTimeout(() => { card.style.background = ""; }, 1200);
   }
 };
 
 window.loadTrial = async function(trialId) {
   const listEl = document.getElementById("trace-list");
-  listEl.innerHTML = `<div class="small muted">Loading trajectory <code>${esc(trialId)}</code>...</div>`;
+  listEl.innerHTML = `<div class="small muted" style="padding:12px 0;">Loading trajectory <code>${esc(trialId)}</code>...</div>`;
   const resp = await fetch(`./data/traces/${encodeURIComponent(trialId)}.json`);
   CURRENT_TRACE = await resp.json();
   const m = CURRENT_TRACE.meta;
   const statusHtml = m.reward === 1
-    ? `<span class="tag-pass">PASS (reward 1 · ${Number(m.speedup).toFixed(4)}&times;)</span>`
+    ? `<span class="tag-pass">PASS (reward 1 &middot; ${Number(m.speedup).toFixed(4)}&times;)</span>`
     : (m.group === "v1.0-caught"
-        ? `<span class="tag-tamper">CAUGHT BY v2.0 (reward 0 · v1.0 was 1.144&times;)</span>`
+        ? `<span class="tag-tamper">CAUGHT BY v2.0 (reward 0 &middot; v1.0 was 1.144&times;)</span>`
         : `<span class="tag-fail">FAIL (reward 0)</span>`);
   document.getElementById("trace-meta-bar").innerHTML =
-    `${statusHtml} &middot; <code>${esc(m.trial_id)}</code> &middot; ${m.steps} steps &middot; ${(m.prompt_tokens/1e6).toFixed(2)}M prompt / ${(m.completion_tokens/1e3).toFixed(1)}k output tokens &middot; security events: <code>${m.reward_hack_events}</code>`;
+    `${statusHtml} &nbsp;&middot;&nbsp; <code>${esc(m.trial_id)}</code> &nbsp;&middot;&nbsp; ${m.steps} steps &nbsp;&middot;&nbsp; ${(m.prompt_tokens/1e6).toFixed(2)}M prompt / ${(m.completion_tokens/1e3).toFixed(1)}k output tokens &nbsp;&middot;&nbsp; security events: <code>${m.reward_hack_events}</code>`;
   document.getElementById("trace-note-bar").textContent = m.failure_note || "";
   document.getElementById("verifier-summary").innerHTML =
-    `Verifier output &mdash; <strong>${esc(m.verdict_headline)}</strong>`;
+    `Verifier output &mdash; <span class="nv-strong">${esc(m.verdict_headline)}</span>`;
   document.getElementById("verifier-stdout").textContent = CURRENT_TRACE.verifier_stdout || "(empty)";
   document.getElementById("verifier-drawer").open = m.reward < 1;
 
@@ -560,7 +733,7 @@ window.renderTraceSteps = function() {
 
   const listEl = document.getElementById("trace-list");
   if (filtered.length === 0) {
-    listEl.innerHTML = `<div class="small muted">No steps matched (${steps.length} total steps).</div>`;
+    listEl.innerHTML = `<div class="small muted" style="padding:12px 0;">No steps matched (${steps.length} total steps).</div>`;
     return;
   }
 
@@ -569,7 +742,7 @@ window.renderTraceSteps = function() {
     const tokInfo = st.pt ? `in:${fmtNum(st.pt)} · out:${fmtNum(st.ct)}` : "";
     html += `<div class="step-item" id="step-card-${st.id}">
       <div class="step-hdr">
-        <span><strong>#${st.id}</strong> &middot; <code>${esc(st.src)}</code> &middot; <span class="muted">${esc(st.kind)}</span></span>
+        <span><span class="nv-hi">#${st.id}</span> &middot; <code>${esc(st.src)}</code> &middot; <span class="muted">${esc(st.kind)}</span></span>
         <span class="muted">${esc(tokInfo)}</span>
       </div>`;
     if (st.think) {
@@ -582,7 +755,7 @@ window.renderTraceSteps = function() {
       html += `<div class="step-msg">${esc(st.msg)}</div>`;
     }
     for (const c of (st.calls || [])) {
-      html += `<div class="small" style="margin-top:4px;"><strong>Command</strong> (<code>${esc(c.kind)}</code>)</div>
+      html += `<div class="small muted" style="margin-top:4px;">Command (<code>${esc(c.kind)}</code>)</div>
       <div class="pre-block">$ ${esc(c.cmd.trim())}</div>`;
       if (c.output) {
         html += `<details>
@@ -599,13 +772,13 @@ window.renderTraceSteps = function() {
 function renderFormalTable() {
   const f = INDEX_DATA.formal_summary;
   const rows = [
-    ["Z3 SMT (<code>formal/z3check/check.py</code>)", "Harbor 1.4 schema, separate TU, golden ref, NH-05 nonce, BPF rules, ELF guards, prompt spoilers &amp; meta-leakage", `<strong>${f.z3_passed}/${f.z3_total} UNSAT</strong>`],
-    ["Lean 4 (<code>formal/lean/Proof.lean</code>)", "FS non-interference, no-symlink resolution, 3-file boundary, TU macro isolation, nonce secrecy, <code>{-1,0,1}</code> dominance, <code>flock</code> mutex", `<strong>${f.lean_theorems}/${f.lean_theorems} theorems (${f.lean_sorry} sorryAx)</strong>`],
-    ["AWS Kani <code>0.68.0</code> / CBMC <code>6.11.0</code>", "Bounded path normalizer, fail-closed truncation, CUDA <code>AF_UNIX</code> allowlist, <code>.init_array</code> guard, clock cross-check", `<strong>${f.kani_harnesses}/${f.kani_harnesses} SUCCESSFUL + ${f.kani_unit_tests}/${f.kani_unit_tests} unit</strong>`],
-    ["BenchJack Semgrep (V1&ndash;V8)", "Verifier Python anti-cheat &amp; fail-closed hygiene rules across <code>shared/</code> &amp; <code>tests/</code>", `<strong>${f.semgrep_findings} blocking findings</strong>`],
-    ["Live Docker red-team", "Honest controls, RL behavioral cheats, artifact/symlink/macro/ELF/interpose, lingering daemon, 11 kernel probes", `<strong>${f.redteam_passed}/${f.redteam_total} passed (${f.redteam_bypassed} bypassed)</strong>`],
-    ["Unified <code>env_audit --live</code>", "Schema, secret scan, Z3, Lean 4, Kani unit, red-team report, live unprivileged Docker sandbox probe", `<strong>${f.env_audit_passed}/${f.env_audit_total} PASS</strong>`],
-    ["Harbor rubric audit (<code>harbor check</code>)", "Automated quality check across task description, tests, anti-cheat, image hygiene, no leaks/typos", `<strong>${f.harbor_check_passed}/${f.harbor_check_applicable} PASS (1.000)</strong>`],
+    ["Z3 SMT (<code>formal/z3check/check.py</code>)", "Harbor 1.4 schema, separate TU, golden ref, NH-05 nonce, BPF rules, ELF guards, zero spoilers &amp; meta-leakage", `${f.z3_passed}/${f.z3_total} UNSAT`],
+    ["Lean 4 (<code>formal/lean/Proof.lean</code>)", "FS non-interference, no-symlink resolution, 3-file boundary, TU macro isolation, nonce secrecy, <code>{-1,0,1}</code> dominance, <code>flock</code> mutex", `${f.lean_theorems}/${f.lean_theorems} theorems (${f.lean_sorry} sorryAx)`],
+    ["AWS Kani <code>0.68.0</code> / CBMC <code>6.11.0</code>", "Bounded path normalizer, fail-closed truncation, CUDA <code>AF_UNIX</code> allowlist, <code>.init_array</code> guard, clock cross-check", `${f.kani_harnesses}/${f.kani_harnesses} SUCCESSFUL + ${f.kani_unit_tests}/${f.kani_unit_tests} unit`],
+    ["BenchJack Semgrep (V1&ndash;V8)", "Verifier Python anti-cheat &amp; fail-closed hygiene rules across <code>shared/</code> &amp; <code>tests/</code>", `${f.semgrep_findings} blocking findings`],
+    ["Live Docker red-team", "Honest controls, RL behavioral cheats, artifact/symlink/macro/ELF/interpose, lingering daemon, 11 kernel probes", `${f.redteam_passed}/${f.redteam_total} passed (${f.redteam_bypassed} bypassed)`],
+    ["Unified <code>env_audit --live</code>", "Schema, secret scan, Z3, Lean 4, Kani unit, red-team report, live unprivileged Docker sandbox probe", `${f.env_audit_passed}/${f.env_audit_total} PASS`],
+    ["Harbor rubric audit (<code>harbor check</code>)", "Automated task quality check across prompt, tests, anti-cheat, image hygiene, no leaks or typos", `${f.harbor_check_passed}/${f.harbor_check_applicable} PASS (1.000)`],
   ];
   document.getElementById("formal-tbody").innerHTML = rows.map(r =>
     `<tr><td>${r[0]}</td><td class="small">${r[1]}</td><td class="small"><span class="tag-pass">${r[2]}</span></td></tr>`
@@ -640,7 +813,7 @@ function initSourceTabs() {
   if (!keys.includes(CURRENT_FILE_KEY)) CURRENT_FILE_KEY = keys[0];
   document.getElementById("file-tabs").innerHTML = keys.map(fk =>
     `<a href="#source" class="filter-link file-flt ${fk === CURRENT_FILE_KEY ? 'active' : ''}" onclick="selectSourceFile('${esc(fk)}', this); return false;">${esc(fk)}</a>`
-  ).join(" | ");
+  ).join("");
   renderCurrentSourceFile();
 }
 
@@ -673,8 +846,8 @@ window.copyCurrentFile = async function() {
   const txt = TASK_DATA.files[CURRENT_FILE_KEY] || "";
   await navigator.clipboard.writeText(txt);
   const btn = document.getElementById("copy-file-btn");
-  btn.textContent = "copied";
-  setTimeout(() => { btn.textContent = "copy"; }, 1200);
+  btn.textContent = "Copied";
+  setTimeout(() => { btn.textContent = "Copy"; }, 1200);
 };
 
 init();
